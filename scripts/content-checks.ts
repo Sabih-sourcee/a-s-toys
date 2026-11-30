@@ -129,3 +129,44 @@ export function assertNoTrailingSlash(distDir: string): void {
     throw new Error(`Trailing-slash URL in prerendered output:\n${hits.join('\n')}`);
   }
 }
+
+const BANNED_PRERENDER = ['TODO: delivery charges', 'TODO: courier', 'TODO: 7-day exchange policy'];
+
+/** Homepage trust copy, return policy, and the single-toy order URL must be real. */
+export function assertPrerenderTrust(distDir: string): void {
+  const hits: string[] = [];
+  const htmlFiles = walk(distDir).filter((file) => file.endsWith('.html'));
+  for (const file of htmlFiles) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const phrase of BANNED_PRERENDER) {
+      if (text.includes(phrase)) hits.push(`${path.relative(distDir, file)}: ${phrase}`);
+    }
+    if (text.includes('FreeReturn')) hits.push(`${path.relative(distDir, file)}: FreeReturn`);
+    if (text.includes("You're on the list")) hits.push(`${path.relative(distDir, file)}: fake newsletter`);
+    if (/WELCOME10|KARACHIJOY|TOYLOVE/.test(text)) hits.push(`${path.relative(distDir, file)}: coupon code`);
+  }
+  const homePath = path.join(distDir, 'index.html');
+  const home = fs.existsSync(homePath) ? fs.readFileSync(homePath, 'utf8') : '';
+  if (!/Rs\.?\s*250/.test(home)) hits.push('index.html missing Rs 250');
+  if (!home.includes('TCS/Leopards')) hits.push('index.html missing TCS/Leopards');
+  if (!home.includes('7-day replacement for transit damage')) hits.push('index.html missing exchange note');
+  const policy = path.join(distDir, 'return-policy', 'index.html');
+  if (!fs.existsSync(policy)) hits.push('return-policy not prerendered');
+  const sitemapPath = path.join(distDir, 'sitemap.xml');
+  const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
+  if (!sitemap.includes('/return-policy')) hits.push('sitemap missing /return-policy');
+  const sample = path.join(distDir, 'products', 'hungry-turtle-game', 'index.html');
+  if (!fs.existsSync(sample)) {
+    hits.push('sample product page missing');
+  } else {
+    const productHtml = fs.readFileSync(sample, 'utf8');
+    if (!/Rs\.?\s*250/.test(productHtml) || !productHtml.includes('2-5 days') || !productHtml.includes('Order this toy (COD)')) {
+      hits.push('product page missing delivery facts next to the COD order link');
+    }
+  }
+  const order = path.join(distDir, 'order', 'hungry-turtle-game', 'index.html');
+  if (!fs.existsSync(order)) hits.push('order URL not prerendered');
+  if (hits.length) {
+    throw new Error(`Prerender trust check:\n${hits.join('\n')}`);
+  }
+}

@@ -6,6 +6,11 @@ import { Product } from '../types';
 
 export const BRAND = 'A & S Toys';
 
+export const RETURN_POLICY_PATH = '/return-policy';
+export const RETURN_POLICY_TITLE = 'Return and replacement policy | A & S Toys';
+export const RETURN_POLICY_DESCRIPTION =
+  '7-day replacement for a wrong item or transit damage. Claim with photos on WhatsApp. No walk-in address. Return shipping is not promised free.';
+
 const lowestCatalogPrice = Math.min(...PRODUCTS.map((product) => product.price));
 const highestCatalogPrice = Math.max(...PRODUCTS.map((product) => product.price));
 
@@ -278,14 +283,18 @@ function isoUtcDate(now: Date, yearsAhead = 0): string {
   return date.toISOString().slice(0, 10);
 }
 
-function merchantReturnPolicy() {
+/**
+ * Matches /return-policy. No FreeReturn: the page does not promise free return
+ * shipping, and it does not say the customer pays it either.
+ */
+function merchantReturnPolicy(siteUrl: string) {
   return {
     '@type': 'MerchantReturnPolicy',
     applicableCountry: 'PK',
     returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
     merchantReturnDays: 7,
-    returnMethod: 'https://schema.org/ReturnByMail',
-    returnFees: 'https://schema.org/FreeReturn',
+    url: absolutePageUrl(siteUrl, RETURN_POLICY_PATH),
+    description: RETURN_POLICY_DESCRIPTION,
   };
 }
 
@@ -343,7 +352,7 @@ export function productJsonLd(product: Product, siteUrl: string) {
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
       shippingDetails: offerShippingDetails(),
-      hasMerchantReturnPolicy: merchantReturnPolicy(),
+      hasMerchantReturnPolicy: merchantReturnPolicy(siteUrl),
       seller: { '@id': organizationId(siteUrl) },
     },
   };
@@ -391,7 +400,7 @@ export function organizationJsonLd(siteUrl: string) {
     ],
     disambiguatingDescription:
       'Pakistani toy shop based in Karachi that sells its own A & S toys at usmanitoys.com',
-    hasMerchantReturnPolicy: merchantReturnPolicy(),
+    hasMerchantReturnPolicy: merchantReturnPolicy(siteUrl),
   };
   if (config.googleBusinessProfileUrl) store.hasMap = config.googleBusinessProfileUrl;
   if (sameAs.length) store.sameAs = sameAs;
@@ -522,4 +531,20 @@ export function homeJsonLd(_siteUrl: string) {
 /** FAQ and order steps live on /about, so this schema is only emitted there. */
 export function aboutPageJsonLd() {
   return [faqPageJsonLd(), howToOrderJsonLd()];
+}
+
+export function returnPolicyJsonLd(siteUrl: string) {
+  return [
+    breadcrumbJsonLd(siteUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Return and replacement policy', path: RETURN_POLICY_PATH },
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: RETURN_POLICY_TITLE,
+      description: RETURN_POLICY_DESCRIPTION,
+      url: absolutePageUrl(siteUrl, RETURN_POLICY_PATH),
+    },
+  ];
 }

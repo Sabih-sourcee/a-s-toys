@@ -2,22 +2,25 @@ import React, { useEffect, useState } from 'react';
 import { X, Check, ShieldCheck, Truck, Lock, ChevronDown } from 'lucide-react';
 import { CartItem, CustomerDetails, Order, PaymentMethod } from '../types';
 import { PAKISTANI_CITIES } from '../data/products';
-import { config, shippingQuote } from '../config';
+import { config, deliveryFeeLabel, freeDeliveryLabel, shippingQuote } from '../config';
 import { paymentLabel, submitOrder } from '../lib/orders';
 import { productPhotoAlt } from '../lib/seo';
+import { DeliveryFacts } from './DeliveryFacts';
 
 interface CheckoutModalProps {
   isOpen: boolean;
   onClose: () => void;
   cartItems: CartItem[];
   onOrderPlaced: (order: Order) => void;
+  /** Page variant is the shareable /order/:slug form. It does not cover the site as a modal. */
+  variant?: 'modal' | 'page';
 }
 
 const PAYMENT_OPTIONS: { id: PaymentMethod; title: string; detail: string }[] = [
   {
     id: 'cod',
     title: 'Cash on Delivery',
-    detail: `Pay cash to the ${config.courier} rider when the parcel arrives.`,
+    detail: `Default. Pay cash to the ${config.courier} rider when the parcel arrives.`,
   },
   {
     id: 'jazzcash',
@@ -50,7 +53,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onClose,
   cartItems,
   onOrderPlaced,
+  variant = 'modal',
 }) => {
+  const isPage = variant === 'page';
   const [customer, setCustomer] = useState<CustomerDetails>({
     fullName: '',
     phone: '',
@@ -67,13 +72,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [summaryOpen, setSummaryOpen] = useState(false);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (isPage || !isOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = previous;
     };
-  }, [isOpen]);
+  }, [isOpen, isPage]);
 
   const subtotal = cartItems.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
@@ -170,7 +175,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     }
   };
 
-  if (!isOpen) return null;
+  if (!isPage && !isOpen) return null;
 
   const summaryLines = (
     <div className="space-y-2 text-xs text-[#3A4250]">
@@ -239,8 +244,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         {config.address ? <li>Address: {config.address}.</li> : null}
         <li>Exchange: {config.exchangePolicy}.</li>
         <li>
-          Delivery: <span className="money">Rs. {Number(config.deliveryCharges).toLocaleString('en-PK')}</span>, free over{' '}
-          <span className="money">Rs. {Number(config.freeShippingOver).toLocaleString('en-PK')}</span>. Courier: {config.courier}.
+          Delivery: <span className="money">{deliveryFeeLabel()}</span>, free over{' '}
+          <span className="money">{freeDeliveryLabel()}</span>, in {config.deliveryDays}. Courier: {config.courier}.
         </li>
         <li>Pay by cash on delivery, JazzCash, EasyPaisa, or bank transfer.</li>
       </ul>
@@ -266,10 +271,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[#F6F3EC] lg:overflow-y-auto lg:bg-black/60">
-      <div className="flex h-full min-h-0 flex-col lg:min-h-full lg:items-center lg:justify-center lg:p-4">
+    <div className={isPage ? 'px-4 sm:px-6 pb-16 md:pb-10' : 'fixed inset-0 z-50 overflow-hidden bg-[#F6F3EC] lg:overflow-y-auto lg:bg-black/60'}>
+      <div className={isPage ? '' : 'flex h-full min-h-0 flex-col lg:min-h-full lg:items-center lg:justify-center lg:p-4'}>
       <div
-        className="flex h-full min-h-0 w-full flex-col bg-[#F6F3EC] lg:my-auto lg:h-auto lg:max-w-4xl lg:overflow-hidden lg:rounded-[6px] lg:border lg:border-[#DCD7CC] lg:shadow-[0px_4px_0px_rgba(24,34,50,0.2)]"
+        className={isPage
+          ? 'mx-auto flex w-full max-w-4xl flex-col overflow-hidden rounded-[6px] border border-[#DCD7CC] bg-[#F6F3EC]'
+          : 'flex h-full min-h-0 w-full flex-col bg-[#F6F3EC] lg:my-auto lg:h-auto lg:max-w-4xl lg:overflow-hidden lg:rounded-[6px] lg:border lg:border-[#DCD7CC] lg:shadow-[0px_4px_0px_rgba(24,34,50,0.2)]'}
         role="dialog"
         aria-modal="true"
         aria-labelledby="checkout-title"
@@ -280,25 +287,37 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <Lock aria-hidden="true" className="h-5 w-5 shrink-0 text-[#E84A27]" />
             <div className="min-w-0">
               <h2 id="checkout-title" className="truncate font-headline text-lg font-extrabold tracking-tight sm:text-xl">
-                Complete Your Order
+                {isPage ? 'Order this toy (COD)' : 'Complete Your Order'}
               </h2>
               <p className="truncate text-xs text-[#C8CFD8]">
-                Karachi-based online store · {config.courier} nationwide
+                {isPage && cartItems[0]
+                  ? `Quantity 1 · Rs. ${cartItems[0].product.price.toLocaleString('en-PK')}`
+                  : `Karachi-based online store · ${config.courier} nationwide`}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-            aria-label="Cancel checkout"
-            id="btn-close-checkout"
+            className={`flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-white/80 transition-colors hover:bg-white/10 hover:text-white ${isPage ? 'px-3' : 'w-11'}`}
+            aria-label={isPage ? 'Back to the toy' : 'Cancel checkout'}
+            id={isPage ? 'btn-order-back' : 'btn-close-checkout'}
           >
-            <X aria-hidden="true" className="h-5 w-5" />
+            {isPage ? <span className="font-headline text-xs font-bold">Back</span> : <X aria-hidden="true" className="h-5 w-5" />}
           </button>
         </div>
 
+        {isPage && cartItems[0] ? (
+          <div className="border-b border-[#DCD7CC] bg-white px-4 py-4 sm:px-6">
+            <p className="font-headline text-base font-bold text-[#182232]">{cartItems[0].product.title}</p>
+            <p className="mt-1 text-sm text-[#211F1C]">
+              Quantity 1 at the catalog price, Rs. {cartItems[0].product.price.toLocaleString('en-PK')}.
+            </p>
+            <DeliveryFacts id="order-delivery-facts" />
+          </div>
+        ) : null}
+
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col" noValidate>
-          <div className="min-h-0 flex-1 overflow-y-auto lg:grid lg:max-h-[80vh] lg:grid-cols-12">
+          <div className={isPage ? 'lg:grid lg:grid-cols-12' : 'min-h-0 flex-1 overflow-y-auto lg:grid lg:max-h-[80vh] lg:grid-cols-12'}>
             <div className="border-b border-[#DCD7CC] bg-[#EDE8DD] lg:hidden">
               <button
                 type="button"
@@ -420,11 +439,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     </div>
 
                     <div>
-                      <span className={labelClass}>Fulfillment hub</span>
+                      <span className={labelClass}>Delivery</span>
                       <div className="flex min-h-11 items-center rounded-[6px] border border-[#182232]/20 bg-[#EDE8DD] px-3.5 text-sm font-semibold text-[#182232]">
-                        {customer.city === 'Karachi'
-                          ? 'Same-day / next-day delivery'
-                          : 'TCS Air Express (2–3 days)'}
+                        {deliveryFeeLabel()} · {config.deliveryDays} · {config.courier}
                       </div>
                     </div>
                   </div>

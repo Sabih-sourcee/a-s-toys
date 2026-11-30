@@ -46,6 +46,8 @@ export const config = {
   /** A number such as 250. A TODO placeholder adds no fee. */
   deliveryCharges: env('VITE_DELIVERY_CHARGES', '250'),
   courier: env('VITE_COURIER', 'TCS/Leopards'),
+  /** Stated transit window. Not an env override, so the product page cannot drift from the shop note. */
+  deliveryDays: '2-5 days',
   /** Subtotal at which delivery becomes free. Empty disables the offer. */
   freeShippingOver: env('VITE_FREE_SHIPPING_OVER', '3500'),
   /** TODO: Google Business Profile URL. Left empty until the real profile link is confirmed. */
@@ -93,4 +95,38 @@ export function shippingQuote(subtotal: number): {
     return { fee: 0, label: 'Free', freeOver };
   }
   return { fee: feeNum, label: `Rs. ${feeNum.toLocaleString('en-PK')}`, freeOver };
+}
+
+function rupeeAmount(raw: string): number | null {
+  const trimmed = raw.trim();
+  if (!trimmed || /^todo\b/i.test(trimmed)) return null;
+  const parsed = Number(trimmed.replace(/[^0-9.]/g, ''));
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+/** Rs. 250 style. Falls back to the raw config string when it is not a number. */
+export function rsLabel(amount: number): string {
+  return `Rs. ${amount.toLocaleString('en-PK')}`;
+}
+
+export function deliveryFeeLabel(): string {
+  const amount = rupeeAmount(config.deliveryCharges);
+  return amount == null ? config.deliveryCharges : rsLabel(amount);
+}
+
+export function freeDeliveryLabel(): string {
+  const amount = rupeeAmount(config.freeShippingOver);
+  return amount == null ? config.freeShippingOver : rsLabel(amount);
+}
+
+/** Facts shown under the price and next to the buy buttons. All values come from config. */
+export function deliveryFactLines(): string[] {
+  return [
+    'Cash on delivery',
+    `Delivery ${deliveryFeeLabel()}`,
+    config.deliveryDays,
+    `Free over ${freeDeliveryLabel()}`,
+    config.exchangePolicy,
+    `Courier ${config.courier}`,
+  ];
 }

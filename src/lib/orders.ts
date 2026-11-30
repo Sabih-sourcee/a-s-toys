@@ -1,11 +1,45 @@
-import { config } from '../config';
-import { PaymentMethod } from '../types';
+import { config, freeDeliveryLabel, rsLabel } from '../config';
+import { Order, PaymentMethod } from '../types';
 
 export function paymentLabel(method: PaymentMethod): string {
   if (method === 'jazzcash') return 'JazzCash';
   if (method === 'easypaisa') return 'EasyPaisa';
   if (method === 'bank_transfer') return 'Bank transfer';
   return 'COD';
+}
+
+/** Same summary shown on the confirmation and sent to WhatsApp. */
+export function orderSummaryText(order: Order): string {
+  const items = order.items
+    .map(
+      (item) =>
+        `${item.quantity}x ${item.product.title} (Rs. ${item.product.price.toLocaleString('en-PK')})`
+    )
+    .join('\n');
+  const delivery =
+    order.shippingFee > 0
+      ? `Delivery: ${rsLabel(order.shippingFee)}`
+      : `Delivery: free (subtotal is ${freeDeliveryLabel()} or more)`;
+  const payment = order.paymentMethod === 'cod' ? 'Cash on Delivery' : paymentLabel(order.paymentMethod);
+  return [
+    `Assalam-o-Alaikum! I placed order ${order.id} on A & S Toys.`,
+    '',
+    items,
+    `Subtotal: Rs. ${order.subtotal.toLocaleString('en-PK')}`,
+    delivery,
+    `Total: Rs. ${order.total.toLocaleString('en-PK')}`,
+    `Payment: ${payment}`,
+    `Name: ${order.customer.fullName}`,
+    `Phone: ${order.customer.phone}`,
+    `City: ${order.customer.city}`,
+    `Address: ${order.customer.address}`,
+    order.customer.email ? `Email: ${order.customer.email}` : '',
+    order.customer.notes ? `Notes: ${order.customer.notes}` : '',
+    '',
+    'We will confirm on WhatsApp or phone.',
+  ]
+    .filter((line) => line !== '')
+    .join('\n');
 }
 
 export interface OrderPayload {

@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { X, Trash2, ShoppingBag, ArrowRight, ShieldCheck, Tag, MessageCircle, Truck } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { X, Trash2, ShoppingBag, ArrowRight, ShieldCheck, MessageCircle, Truck } from 'lucide-react';
 import { CartItem } from '../types';
 import { config, shippingQuote } from '../config';
 import { productPhotoAlt } from '../lib/seo';
@@ -24,12 +24,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onProceedToCheckout,
   onExploreShop,
 }) => {
-  const [promoCode, setPromoCode] = useState('');
-  const [discountPercent, setDiscountPercent] = useState(0);
-  const [promoError, setPromoError] = useState('');
-  const [promoSuccess, setPromoSuccess] = useState('');
-  const [couponOpen, setCouponOpen] = useState(false);
-
   useEffect(() => {
     if (!isOpen) return;
     const previous = document.body.style.overflow;
@@ -48,31 +42,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
   const shipping = shippingQuote(subtotal);
   const shippingFee = cartItems.length === 0 ? 0 : shipping.fee;
-  const discountAmount = Math.round((subtotal * discountPercent) / 100);
-  const total = Math.max(0, subtotal - discountAmount + shippingFee);
+  const total = subtotal + shippingFee;
   const freeOver = shipping.freeOver;
   const amountNeededForFreeShipping = freeOver ? Math.max(0, freeOver - subtotal) : 0;
   const shippingProgress = freeOver ? Math.min(100, Math.round((subtotal / freeOver) * 100)) : 0;
   const freeShippingUnlocked = Boolean(freeOver && shippingFee === 0 && subtotal >= freeOver);
 
-  const handleApplyPromo = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPromoError('');
-    setPromoSuccess('');
-
-    const clean = promoCode.trim().toUpperCase();
-    if (clean === 'WELCOME10' || clean === 'PAKISTAN' || clean === 'KARACHIJOY') {
-      setDiscountPercent(10);
-      setPromoSuccess('10% discount applied successfully!');
-    } else if (clean === 'TOYLOVE') {
-      setDiscountPercent(15);
-      setPromoSuccess('15% VIP discount applied!');
-    } else {
-      setPromoError('Invalid coupon code. Try WELCOME10 or PAKISTAN');
-    }
-  };
-
-  // WhatsApp Order formatted text
   const whatsappCartMessage =
     `Assalam-o-Alaikum! I want to order the following toys from A & S Toys:\n\n` +
       cartItems
@@ -85,7 +60,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         .join('\n') +
       `\n\nSubtotal: Rs. ${subtotal.toLocaleString()}` +
       `\nShipping: ${shippingFee === 0 ? 'FREE' : `Rs. ${shippingFee}`}` +
-      (discountAmount > 0 ? `\nDiscount: -Rs. ${discountAmount.toLocaleString()}` : '') +
       `\n*Total Amount:* Rs. ${total.toLocaleString()}` +
       `\nPayment: Cash on Delivery (COD)`;
 
@@ -251,50 +225,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
           {cartItems.length > 0 && (
             <div className="shrink-0 space-y-2.5 border-t border-[#DCD7CC] bg-[#F6F3EC] px-4 py-3 sm:px-5">
-              <div>
-                <button
-                  type="button"
-                  id="btn-toggle-coupon"
-                  aria-expanded={couponOpen}
-                  aria-controls="cart-coupon-panel"
-                  onClick={() => setCouponOpen((open) => !open)}
-                  className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 font-headline text-sm font-bold text-[#182232] underline decoration-[#182232]/40 underline-offset-2"
-                >
-                  <Tag aria-hidden="true" className="h-3.5 w-3.5" />
-                  Have a coupon?
-                </button>
-
-                {couponOpen && (
-                  <form id="cart-coupon-panel" onSubmit={handleApplyPromo} className="mt-2 flex gap-2">
-                    <div className="relative flex-1">
-                      <label htmlFor="cart-promo-input" className="sr-only">Coupon code</label>
-                      <Tag aria-hidden="true" className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5A6270]" />
-                      <input
-                        id="cart-promo-input"
-                        type="text"
-                        placeholder="WELCOME10"
-                        value={promoCode}
-                        onChange={(e) => setPromoCode(e.target.value)}
-                        className="h-11 w-full rounded-[6px] border border-[#DCD7CC] bg-white pl-8 pr-3 font-body text-base uppercase text-[#182232] outline-none focus:border-[#182232]"
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      className="h-11 cursor-pointer rounded-[6px] bg-[#182232] px-4 font-headline text-xs font-bold text-white transition-colors hover:bg-[#182232]"
-                    >
-                      Apply
-                    </button>
-                  </form>
-                )}
-
-                {promoSuccess && (
-                  <p className="mt-1.5 text-[11px] font-bold text-[#182232]">{promoSuccess}</p>
-                )}
-                {promoError && (
-                  <p className="mt-1.5 text-[11px] font-bold text-[#E84A27]">{promoError}</p>
-                )}
-              </div>
-
               <div className="space-y-1 border-t border-[#EDE8DD] pt-2 font-body text-xs text-[#5A6270]">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="min-w-0">Subtotal</span>
@@ -312,12 +242,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     )}
                   </span>
                 </div>
-                {discountAmount > 0 && (
-                  <div className="flex items-baseline justify-between gap-3 font-bold text-[#182232]">
-                    <span className="min-w-0">Discount ({discountPercent}%)</span>
-                    <span className="money shrink-0">-Rs. {discountAmount.toLocaleString()}</span>
-                  </div>
-                )}
                 <div className="flex items-baseline justify-between gap-3 border-t border-[#DCD7CC] pt-2 font-headline text-sm">
                   <span className="font-extrabold text-[#182232]">Total (PKR)</span>
                   <span className="money text-xl font-black text-[#182232]">
