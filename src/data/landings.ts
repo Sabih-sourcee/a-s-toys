@@ -67,7 +67,7 @@ const waterDispenserPage: LandingPage = {
   updated: '2026-11-26',
   productSlugs: [miniDispenser.slug, animalDispenser.slug, kitchenDispenser.slug],
   paragraphs: [
-    `A & S Toys lists three water dispenser toys. They are pretend-play pieces from a Karachi shop, and shop prices start from Rs 300. You can pay cash on delivery, and the parcel goes across Pakistan.`,
+    `Parents looking for a kids water dispenser, or a kids dispenser, will find three pretend-play toys from A & S Toys in Karachi. Shop prices start from Rs 300. You can pay cash on delivery, and the parcel goes across Pakistan.`,
     `The ${miniDispenser.title} is ${rupees(miniDispenser.price)}. It is a mini water dispenser toy in a window box. One photo shows it out of the box. The other photos show the same pack. It sits in Pretend Play, beside a toy kitchen, not packed inside that kitchen.`,
     `The ${animalDispenser.title} is ${rupees(animalDispenser.price)}. It is a water dispenser toy with an animal face on the front of the pack. The other photos show that box from the side and the back. The record does not name the animal.`,
     `The ${kitchenDispenser.title} is ${rupees(kitchenDispenser.price)}. It is a water dispenser toy with a tap and a kitchen-style body, packed like a small appliance. The photos are four sides of the same window box. The record does not list a tank size.`,
@@ -79,6 +79,10 @@ const waterDispenserPage: LandingPage = {
     `Line a dispenser up with the toy kitchen if you want a pretend corner. Or keep the order to one toy. The mini, the animal face, and the tap are three looks, not three sizes of the same box.`,
   ],
   faqs: [
+    {
+      question: 'Which water dispenser toy is good for kids?',
+      answer: `The ${miniDispenser.title} is ${rupees(miniDispenser.price)}. The ${kitchenDispenser.title} is ${rupees(kitchenDispenser.price)}. The ${animalDispenser.title} is ${rupees(animalDispenser.price)}. You can pay cash on delivery.`,
+    },
     {
       question: 'Can I pay cash on delivery?',
       answer: 'Yes. Cash on delivery is available. Checkout also lists JazzCash, EasyPaisa, and bank transfer.',
@@ -209,7 +213,7 @@ const dinosaurPage: LandingPage = {
     '/toys-price-list-pakistan',
     '/toys-for-kids-pakistan',
   ],
-  intro: `The ${dinosaurSet.title} is ${rupees(dinosaurSet.price)}. It is dinosaur figures in a mesh bag, packed in a window box. Cash on delivery from A & S Toys in Karachi, with delivery across Pakistan in 2-5 days.`,
+  intro: `The dino toy on this page, for dinosaur sets for kids, is the ${dinosaurSet.title}, at ${rupees(dinosaurSet.price)}. It is dinosaur figures in a mesh bag, packed in a window box. Cash on delivery from A & S Toys in Karachi, with delivery across Pakistan in 2-5 days.`,
   sections: [
     {
       heading: 'The dinosaur set',
@@ -246,6 +250,10 @@ const dinosaurPage: LandingPage = {
     },
   ],
   faqs: [
+    {
+      question: 'What is the dino toy price in Pakistan?',
+      answer: `The ${dinosaurSet.title} is ${rupees(dinosaurSet.price)}.`,
+    },
     {
       question: 'What is the dinosaur toy price?',
       answer: `The ${dinosaurSet.title} is ${rupees(dinosaurSet.price)}.`,
