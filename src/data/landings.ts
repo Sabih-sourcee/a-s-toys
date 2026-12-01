@@ -198,7 +198,7 @@ const dinosaurPage: LandingPage = {
   navLabel: 'Dinosaur toys',
   title: `Dinosaur Toys Price in Pakistan from ${rupees(dinosaurSet.price)} | Cash on Delivery | A & S Toys`,
   description: `The ${dinosaurSet.title} is ${rupees(dinosaurSet.price)}. Dinosaur figures in a mesh bag, packed in a window box. Cash on delivery from A & S Toys in Karachi.`,
-  h1: 'Dinosaur toys price in Pakistan',
+  h1: 'Dinosaur Toys Price in Pakistan',
   kind: 'guide',
   updated: '2026-11-26',
   paragraphs: [],
