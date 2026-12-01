@@ -561,7 +561,7 @@ export const blocksGuide: LandingPage = {
     { name: 'Building blocks price', path: '/building-blocks-toys-pakistan' },
   ],
   related: ['/toys-price-list-pakistan', '/kitchen-set-toys-pakistan', '/toys-online-karachi'],
-  intro: `Parents looking for block toys for kids will see other listings from Rs 249 for a block bag to past Rs 3,449 for a large set, ${LISTINGS}. The block set for kids on this page is the ${carry.title}, at ${rupees(carry.price)}. The ${bag.title} is ${rupees(bag.price)}. Compare the photos, not a piece count.`,
+  intro: `Parents looking for block toys for kids will see other listings from Rs 249 for a block bag to past Rs 3,449 for a large set, ${LISTINGS}. The Blocks Price in Pakistan for the block set for kids on this page, the ${carry.title}, is ${rupees(carry.price)}. The ${bag.title} is ${rupees(bag.price)}. Compare the photos, not a piece count.`,
   sections: [
     {
       heading: 'Price tiers',
