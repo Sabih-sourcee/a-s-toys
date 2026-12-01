@@ -1,4 +1,4 @@
-import { config } from '../config';
+import { config, deliveryFeeLabel, freeDeliveryLabel } from '../config';
 
 /** Facts already stated on the site. No street address is listed. */
 export const SHOP = {
@@ -10,10 +10,10 @@ export const SHOP = {
   phoneTel: config.phoneTel,
   whatsapp: config.whatsappPhone,
   email: config.email,
-  deliveryFee: 'Rs 250',
-  freeOver: 'Rs 3,500',
-  deliveryTime: '2-5 days',
-  courier: 'TCS/Leopards',
+  deliveryFee: deliveryFeeLabel(),
+  freeOver: freeDeliveryLabel(),
+  deliveryTime: config.deliveryDays,
+  courier: config.courier,
   payment: 'Cash on delivery. Checkout also lists JazzCash, EasyPaisa, and bank transfer.',
   returns: config.exchangePolicy,
   priceFrom: 'Rs 300',
@@ -29,12 +29,12 @@ export const HOME_FAQS = [
   {
     question: 'How do I order from A & S Toys?',
     answer:
-      'Open a product page, add the toy to the bag, and check out, or send a WhatsApp message from the product page. Payment on the website includes cash on delivery.',
+      'Open a product page and choose Order this toy (COD), or add several toys to the bag and check out. You can also send the WhatsApp message on the product page. Payment on the website includes cash on delivery.',
   },
   {
     question: 'What does delivery cost?',
     answer:
-      'A delivery charge applies. Delivery is free when the order total reaches Rs 3,500. The courier named by the shop is TCS/Leopards.',
+      `Delivery is ${deliveryFeeLabel()}, and it is free when the order total reaches ${freeDeliveryLabel()}. The courier named by the shop is ${config.courier}.`,
   },
   {
     question: 'How long does delivery take?',
@@ -46,7 +46,7 @@ export const HOME_FAQS = [
   },
   {
     question: 'What is the return policy?',
-    answer: `The exchange note is a ${config.exchangePolicy}.`,
+    answer: `The exchange note is a ${config.exchangePolicy}. A wrong item or transit damage can be claimed with photos on WhatsApp ${config.whatsappPhone}. There is no walk-in address. The return policy is at /return-policy.`,
   },
   {
     question: 'What is the price range?',
@@ -73,7 +73,7 @@ export const HOME_FAQS = [
 
 export const ORDER_STEPS = [
   'Open the product page for the toy you want.',
-  'Add it to the bag and check out, or send the WhatsApp message on the product page.',
+  'Choose Order this toy (COD), or add several toys to the bag and check out. You can also send the WhatsApp message on the product page.',
   'Pay by cash on delivery, or use JazzCash, EasyPaisa, or bank transfer if you choose those at checkout.',
-  'The shop sends the order across Pakistan. Delivery is free when the order total reaches Rs 3,500.',
+  `The shop sends the order across Pakistan. Delivery is ${deliveryFeeLabel()}, and it is free when the order total reaches ${freeDeliveryLabel()}.`,
 ];

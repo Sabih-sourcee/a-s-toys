@@ -8,6 +8,8 @@ export type AppRoute =
   | { name: 'contact' }
   | { name: 'category'; slug: string }
   | { name: 'product'; slug: string }
+  | { name: 'order'; slug: string }
+  | { name: 'return-policy' }
   | { name: 'landing'; path: string }
   | { name: 'notfound' };
 
@@ -23,12 +25,15 @@ export function parseRoute(pathname: string): AppRoute {
   if (path === '/shop') return { name: 'shop' };
   if (path === '/about') return { name: 'about' };
   if (path === '/contact') return { name: 'contact' };
+  if (path === '/return-policy') return { name: 'return-policy' };
   const landing = LANDINGS.find((page) => page.path === path);
   if (landing) return { name: 'landing', path: landing.path };
   const category = path.match(/^\/category\/([^/]+)$/);
   if (category) return { name: 'category', slug: decodeURIComponent(category[1]) };
   const product = path.match(/^\/products\/([^/]+)$/);
   if (product) return { name: 'product', slug: decodeURIComponent(product[1]) };
+  const order = path.match(/^\/order\/([^/]+)$/);
+  if (order) return { name: 'order', slug: decodeURIComponent(order[1]) };
   return { name: 'notfound' };
 }
 
@@ -39,6 +44,11 @@ export function categoryPath(slug: string): string {
 
 export function productPath(slug: string): string {
   return `/products/${slug.replace(/^\/+|\/+$/g, '')}`;
+}
+
+/** Shareable one-toy COD order. Quantity is 1 at the catalog price. */
+export function orderPath(slug: string): string {
+  return `/order/${slug.replace(/^\/+|\/+$/g, '')}`;
 }
 
 export function useRoute() {

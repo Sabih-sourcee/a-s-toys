@@ -143,6 +143,18 @@ export const AboutView: React.FC<AboutViewProps> = ({ onShopClick, onOpenProduct
         <div className="bg-[#F6F3EC] rounded-[6px] border border-[#DCD7CC] p-6 space-y-3">
           <h2 className="font-headline text-lg font-bold text-[#182232]">Order details</h2>
           <TrustFacts className="space-y-2 text-sm text-[#182232]" />
+          <p className="text-sm">
+            <a
+              href="/return-policy"
+              onClick={(event) => {
+                event.preventDefault();
+                onOpen('/return-policy');
+              }}
+              className="font-headline font-bold text-[#0F3D9C] hover:text-[#E84A27]"
+            >
+              Return and replacement policy
+            </a>
+          </p>
         </div>
 
         <div className="bg-[#EDE8DD] rounded-[6px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">

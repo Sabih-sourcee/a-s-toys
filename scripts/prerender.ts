@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { assertBrandCopy, assertLandingPrices, assertNoTrailingSlash } from './content-checks';
+import { assertBrandCopy, assertLandingPrices, assertNoTrailingSlash, assertPrerenderTrust } from './content-checks';
 import { loadEnv } from 'vite';
 import { LANDINGS, categoryGuideLinks, guidesForProduct, landingJsonLd, landingProducts, pricesCheckedLabel, shopGuideLinks } from '../src/data/landings';
 import { categorySummaries, findProduct, rupees } from '../src/lib/money';
 import { ABOUT_FEATURED_SLUGS, CATEGORIES, PRODUCTS, relatedProducts } from '../src/data/products';
-import { config } from '../src/config';
+import { config, deliveryFactLines } from '../src/config';
 import {
   ABOUT_DESCRIPTION,
   ABOUT_TITLE,
@@ -43,9 +43,18 @@ const phoneTel = config.phoneTel;
 const whatsappPhone = config.whatsappPhone;
 const whatsappUrl = `https://wa.me/${config.whatsappNumber}`;
 const address = env.VITE_SHOP_ADDRESS || '';
-const exchangePolicy = env.VITE_EXCHANGE_POLICY || 'TODO: 7-day exchange policy';
-const deliveryCharges = env.VITE_DELIVERY_CHARGES || 'TODO: delivery charges';
-const courier = env.VITE_COURIER || 'TODO: courier';
+function moneyLabel(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed || /^todo\b/i.test(trimmed)) return trimmed;
+  if (/rs\.?\s*\d/i.test(trimmed)) return trimmed;
+  const amount = Number(trimmed.replace(/[^0-9.]/g, ''));
+  if (Number.isFinite(amount)) return `Rs. ${amount.toLocaleString('en-PK')}`;
+  return trimmed;
+}
+
+const exchangePolicy = (env.VITE_EXCHANGE_POLICY || '').trim() || config.exchangePolicy || SHOP.returns;
+const deliveryCharges = moneyLabel((env.VITE_DELIVERY_CHARGES || '').trim() || config.deliveryCharges);
+const courier = (env.VITE_COURIER || '').trim() || config.courier || SHOP.courier;
 
 const dist = path.resolve('dist');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -56,7 +65,7 @@ function esc(value: string): string {
   ));
 }
 
-function render(opts: { title: string; description: string; urlPath: string; body: string; image?: string; jsonLd?: unknown }): string {
+function render(opts: { title: string; description: string; urlPath: string; body: string; image?: string; jsonLd?: unknown; robots?: string }): string {
   const canonicalHref = absolutePageUrl(siteUrl, opts.urlPath);
   let html = template;
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(opts.title)}</title>`);
@@ -90,7 +99,7 @@ function render(opts: { title: string; description: string; urlPath: string; bod
     `<meta property="og:locale" content="en_PK" />`,
     `<meta name="twitter:title" content="${esc(opts.title)}" />`,
     `<meta name="twitter:description" content="${esc(opts.description)}" />`,
-    `<meta name="robots" content="max-image-preview:large" />`,
+    `<meta name="robots" content="${esc(opts.robots || 'max-image-preview:large')}" />`,
     `<link rel="alternate" type="text/plain" href="${esc(absolutePageUrl(siteUrl, '/llms.txt'))}" title="llms.txt" />`,
     image ? `<meta property="og:image" content="${esc(image)}" />` : '',
     verification ? `<meta name="google-site-verification" content="${esc(verification)}" />` : '',
@@ -102,7 +111,7 @@ function render(opts: { title: string; description: string; urlPath: string; bod
 
   html = html.replace('</head>', `    ${head}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${opts.body}</div>`);
-  const noscript = `<noscript><p>${esc(SHOP.brand)} is a toy shop in ${esc(SHOP.city)}, ${esc(SHOP.country)}. ${esc(SHOP.noWalkIn)} Call ${esc(SHOP.phone)}. WhatsApp ${esc(SHOP.whatsapp)}. Email ${esc(SHOP.email)}. ${esc(SHOP.returns)} Delivery is free over ${esc(SHOP.freeOver)}. Courier: ${esc(SHOP.courier)}.</p><ul>${PRODUCTS.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul></noscript>`;
+  const noscript = `<noscript><p>${esc(SHOP.brand)} is a toy shop in ${esc(SHOP.city)}, ${esc(SHOP.country)}. ${esc(SHOP.noWalkIn)} Call ${esc(SHOP.phone)}. WhatsApp ${esc(SHOP.whatsapp)}. Email ${esc(SHOP.email)}. ${esc(SHOP.returns)} Delivery is ${esc(SHOP.deliveryFee)}, free over ${esc(SHOP.freeOver)}, in ${esc(SHOP.deliveryTime)}. Courier: ${esc(SHOP.courier)}.</p><ul>${PRODUCTS.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul></noscript>`;
   html = html.replace('</body>', `  ${noscript}\n  </body>`);
   return html;
 }
@@ -141,7 +150,7 @@ const trust = `<ul>
   <li>Call: <a href="tel:${esc(phoneTel)}">${esc(phone)}</a></li>
   <li>WhatsApp: <a href="${esc(whatsappUrl)}">${esc(whatsappPhone)}</a></li>${address ? `\n  <li>Address: ${esc(address)}</li>` : ''}
   <li>7-day exchange: ${esc(exchangePolicy)}</li>
-  <li>Delivery charges: ${esc(deliveryCharges)}</li>
+  <li>Delivery charges: ${esc(deliveryCharges)}. Free over ${esc(SHOP.freeOver)}. ${esc(SHOP.deliveryTime)}.</li>
   <li>Courier: ${esc(courier)}</li>
 </ul>`;
 
@@ -165,7 +174,7 @@ writePage('/about', render({
   description: ABOUT_DESCRIPTION,
   urlPath: '/about',
   jsonLd: aboutPageJsonLd(),
-  body: `<main><h1>About A &amp; S Toys Shop, Karachi</h1><p>A &amp; S Toys is a toy shop in Karachi that sells its own A &amp; S toys online and delivers them across Pakistan. There is no walk-in counter. Shop prices are from Rs 300.</p><h2>Who we are</h2><p>A &amp; S Toys is a toy shop in Karachi. It sells its own A &amp; S toys online at usmanitoys.com.</p>${officialProfiles().length ? `<h2>Official profiles</h2><ul>${officialProfiles().map((profile) => `<li><a href="${esc(profile.url)}">${esc(profile.label)}</a></li>`).join('')}</ul>` : ''}<p><a href="/shop">Shop toys from Rs 300</a></p><p><a href="/shop">Shop all toys</a></p><ul>${aboutFeatured.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul>${aboutFacts}<h2>Questions</h2>${aboutFaqs}${aboutOrder}${toyGuides}${catalogIndex}${trust}</main>`,
+  body: `<main><h1>About A &amp; S Toys Shop, Karachi</h1><p>A &amp; S Toys is a toy shop in Karachi that sells its own A &amp; S toys online and delivers them across Pakistan. There is no walk-in counter. Shop prices are from Rs 300.</p><h2>Who we are</h2><p>A &amp; S Toys is a toy shop in Karachi. It sells its own A &amp; S toys online at usmanitoys.com.</p>${officialProfiles().length ? `<h2>Official profiles</h2><ul>${officialProfiles().map((profile) => `<li><a href="${esc(profile.url)}">${esc(profile.label)}</a></li>`).join('')}</ul>` : ''}<p><a href="/shop">Shop toys from Rs 300</a></p><p><a href="/shop">Shop all toys</a></p><ul>${aboutFeatured.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul><p><a href="/return-policy">Return and replacement policy</a></p>${aboutFacts}<h2>Questions</h2>${aboutFaqs}${aboutOrder}${toyGuides}${catalogIndex}${trust}</main>`,
 }));
 
 writePage('/contact', render({
@@ -232,6 +241,8 @@ for (const page of LANDINGS) {
   }));
 }
 
+const factList = `<ul>${deliveryFactLines().map((line) => `<li>${esc(line)}</li>`).join('')}</ul>`;
+
 for (const product of PRODUCTS) {
   writePage(`/products/${product.slug}`, render({
     title: productTitle(product),
@@ -239,15 +250,43 @@ for (const product of PRODUCTS) {
     urlPath: `/products/${product.slug}`,
     image: product.image,
     jsonLd: productJsonLd(product, siteUrl),
-    body: `<article><h1>${esc(product.title)}</h1><p>Rs. ${product.price.toLocaleString('en-PK')} PKR</p><img src="${esc(product.image)}" alt="${esc(productPhotoAlt(product, 0))}" />${product.galleryImages.map((src, index) => `<img src="${esc(src)}" alt="${esc(productPhotoAlt(product, index + 1))}" />`).join('')}${product.lead ? `<p>${esc(product.lead)}</p>` : ''}<p>${esc(product.shortDescription)}</p><p>${esc(product.fullDescription)}</p>${product.faqs?.length ? `<h2>Questions</h2>${product.faqs.map((faq) => `<details><summary>${esc(faq.question)}</summary><p>${esc(faq.answer)}</p></details>`).join('')}` : ''}<p><a href="/category/${esc(product.category)}">${esc(product.categoryName)}</a></p>${guidesForProduct(product.slug).length ? `<p>Guides: ${guidesForProduct(product.slug).map((guide) => `<a href="${esc(guide.href)}">${esc(guide.label)}</a>`).join(', ')}</p>` : ''}<h2>Related toys</h2>${namedLinks(relatedProducts(product).map((item) => ({ href: `/products/${item.slug}`, name: item.title })))}</article>`,
+    body: `<article><h1>${esc(product.title)}</h1><p>Rs. ${product.price.toLocaleString('en-PK')} PKR</p>${factList}<p><a href="/order/${esc(product.slug)}">Order this toy (COD)</a></p>${factList}<img src="${esc(product.image)}" alt="${esc(productPhotoAlt(product, 0))}" />${product.galleryImages.map((src, index) => `<img src="${esc(src)}" alt="${esc(productPhotoAlt(product, index + 1))}" />`).join('')}${product.lead ? `<p>${esc(product.lead)}</p>` : ''}<p>${esc(product.shortDescription)}</p><p>${esc(product.fullDescription)}</p>${product.faqs?.length ? `<h2>Questions</h2>${product.faqs.map((faq) => `<details><summary>${esc(faq.question)}</summary><p>${esc(faq.answer)}</p></details>`).join('')}` : ''}<p><a href="/category/${esc(product.category)}">${esc(product.categoryName)}</a></p>${guidesForProduct(product.slug).length ? `<p>Guides: ${guidesForProduct(product.slug).map((guide) => `<a href="${esc(guide.href)}">${esc(guide.label)}</a>`).join(', ')}</p>` : ''}<h2>Related toys</h2>${namedLinks(relatedProducts(product).map((item) => ({ href: `/products/${item.slug}`, name: item.title })))}</article>`,
   }));
 }
+
+for (const product of PRODUCTS) {
+  writePage(`/order/${product.slug}`, render({
+    title: `Order ${product.title} (COD) | A & S Toys`,
+    description: `Cash on delivery for ${product.title}, quantity 1, at Rs. ${product.price.toLocaleString('en-PK')}.`,
+    urlPath: `/order/${product.slug}`,
+    robots: 'noindex',
+    body: `<main><h1>Order this toy (COD)</h1><p>${esc(product.title)}</p><p>Quantity 1. Catalog price Rs. ${product.price.toLocaleString('en-PK')} PKR.</p>${factList}<p>Required: full name, phone, street address, and city. City defaults to Karachi. Optional: email and notes. Cash on delivery is the default payment.</p><p>We will confirm on WhatsApp or phone.</p><p><a href="/products/${esc(product.slug)}">Back to ${esc(product.title)}</a></p></main>`,
+  }));
+}
+
+writePage('/return-policy', render({
+  title: 'Return and replacement policy | A & S Toys',
+  description: '7-day replacement for a wrong item or transit damage. Claim with photos on WhatsApp. No walk-in address. Return shipping is not promised free.',
+  urlPath: '/return-policy',
+  jsonLd: [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Return and replacement policy', item: `${siteUrl}/return-policy` },
+      ],
+    },
+  ],
+  body: `<main><nav><a href="/">Home</a> / <a href="/return-policy">Return and replacement policy</a></nav><h1>Return and replacement policy</h1><p>A &amp; S Toys offers a 7-day replacement for a wrong item or transit damage. Claim with photos on WhatsApp ${esc(config.whatsappPhone)}. No walk-in address is listed.</p><h2>What is covered</h2><ul><li>A wrong item, different from what was ordered.</li><li>Transit damage.</li><li>The claim window is 7 days.</li></ul><h2>How to claim</h2><p>Send photos of the item on WhatsApp ${esc(config.whatsappPhone)}. There is no walk-in address.</p><p><a href="${esc(whatsappUrl)}">WhatsApp ${esc(config.whatsappPhone)}</a></p><h2>Shipping and payment</h2><p>Cash on delivery is the default payment.</p>${factList}<p>This is a replacement for a wrong item or transit damage. It is not a promise of free return shipping.</p></main>`,
+}));
 
 const urls = [
   '/',
   '/shop',
   '/about',
   '/contact',
+  '/return-policy',
   ...CATEGORIES.map((category) => `/category/${category.slug}`),
   ...LANDINGS.map((page) => page.path),
   ...PRODUCTS.map((product) => `/products/${product.slug}`),
@@ -308,6 +347,7 @@ const llms = [
   `Website: ${SHOP.url}`,
   `About, FAQ, and all toys: ${SHOP.url}/about`,
   `Contact and wholesale: ${SHOP.url}/contact`,
+  `Return policy: ${SHOP.url}/return-policy`,
   `Phone: ${SHOP.phone}`,
   `WhatsApp: ${SHOP.whatsapp}`,
   `Email: ${SHOP.email}`,
@@ -355,4 +395,5 @@ if (fs.existsSync(htaccess)) {
 assertLandingPrices();
 assertBrandCopy(dist);
 assertNoTrailingSlash(dist);
-console.log(`Prerendered ${urls.length} routes, 404.html, sitemap.xml, robots.txt, llms.txt, .htaccess`);
+assertPrerenderTrust(dist);
+console.log(`Prerendered ${urls.length} sitemap routes plus ${PRODUCTS.length} order pages, 404.html, sitemap.xml, robots.txt, llms.txt, .htaccess`);

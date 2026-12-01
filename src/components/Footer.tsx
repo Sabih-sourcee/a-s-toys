@@ -53,6 +53,11 @@ export const Footer: React.FC<FooterProps> = ({
                   Contact / Wholesale
                 </a>
               </li>
+              <li>
+                <a href="/return-policy" onClick={(event) => { event.preventDefault(); onOpenGuide('/return-policy'); }} className="hover:text-[#F6F3EC] transition-colors cursor-pointer text-left">
+                  Return policy
+                </a>
+              </li>
               {LANDINGS.filter((page) => page.path !== '/toys-for-kids-pakistan').map((page) => (
                 <li key={page.path}>
                   <a

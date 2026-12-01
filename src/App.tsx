@@ -19,13 +19,14 @@ import { OrderSuccessModal } from './components/OrderSuccessModal';
 import { OrderTrackerModal } from './components/OrderTrackerModal';
 import { AboutView } from './components/AboutView';
 import { ContactView } from './components/ContactView';
+import { ReturnPolicyView } from './components/ReturnPolicyView';
 import { StoryTeaser } from './components/StoryTeaser';
 import { CATEGORIES, PRODUCTS } from './data/products';
 import { CartItem, Product, Order } from './types';
 import { MessageCircle, ArrowRight, Check } from 'lucide-react';
-import { categoryPath, useRoute } from './lib/router';
+import { categoryPath, orderPath, useRoute } from './lib/router';
 import { WHATSAPP_HELP_MESSAGE } from './lib/whatsapp';
-import { config } from './config';
+import { config, deliveryFeeLabel, freeDeliveryLabel } from './config';
 import {
   ABOUT_DESCRIPTION,
   ABOUT_TITLE,
@@ -43,16 +44,19 @@ import {
   productDescription,
   productJsonLd,
   productTitle,
+  RETURN_POLICY_DESCRIPTION,
+  RETURN_POLICY_PATH,
+  RETURN_POLICY_TITLE,
+  returnPolicyJsonLd,
   shopJsonLd,
 } from './lib/seo';
-
 const CART_STORAGE_KEY = 'as_toys_cart';
 const ORDERS_STORAGE_KEY = 'as_toys_orders';
 
 export default function App() {
   const { pathname, route, navigate } = useRoute();
   const currentView: 'home' | 'shop' | 'about' | 'contact' =
-    route.name === 'about'
+    route.name === 'about' || route.name === 'return-policy'
       ? 'about'
       : route.name === 'contact'
         ? 'contact'
@@ -153,9 +157,9 @@ export default function App() {
     setCartItems((prev) => prev.filter((item) => item.product.id !== productId));
   };
 
-  const handleOrderPlaced = (order: Order) => {
+  const handleOrderPlaced = (order: Order, source: 'cart' | 'page' = 'cart') => {
     setOrders((prev) => [order, ...prev]);
-    setCartItems([]);
+    if (source === 'cart') setCartItems([]);
     setIsCheckoutOpen(false);
     setLastPlacedOrder(order);
   };
@@ -173,6 +177,9 @@ export default function App() {
   const activeProduct = route.name === 'product'
     ? PRODUCTS.find((product) => product.slug === route.slug)
     : undefined;
+  const orderProduct = route.name === 'order'
+    ? PRODUCTS.find((product) => product.slug === route.slug)
+    : undefined;
 
   const activeLanding = route.name === 'landing' ? landingByPath(route.path) : undefined;
 
@@ -183,6 +190,19 @@ export default function App() {
         path: activeLanding.path,
         jsonLd: landingJsonLd(activeLanding, config.siteUrl),
       }
+    : route.name === 'order' && orderProduct
+    ? {
+        title: `Order ${orderProduct.title} (COD) | A & S Toys`,
+        description: `Cash on delivery for ${orderProduct.title}, quantity 1, at the catalog price. Delivery ${deliveryFeeLabel()} unless the order reaches ${freeDeliveryLabel()}.`,
+        path: orderPath(orderProduct.slug),
+      }
+    : route.name === 'return-policy'
+      ? {
+          title: RETURN_POLICY_TITLE,
+          description: RETURN_POLICY_DESCRIPTION,
+          path: RETURN_POLICY_PATH,
+          jsonLd: returnPolicyJsonLd(config.siteUrl),
+        }
     : route.name === 'product' && activeProduct
     ? {
         title: productTitle(activeProduct),
@@ -229,6 +249,8 @@ export default function App() {
               path: '/',
             };
 
+  const onOrderPage = route.name === 'order';
+  const onProductPage = route.name === 'product' && Boolean(activeProduct);
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const cartSubtotal = cartItems.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
@@ -239,8 +261,8 @@ export default function App() {
     <div className="min-h-screen min-w-0 bg-[#F6F3EC] text-[#182232] flex flex-col font-body antialiased selection:bg-[#182232] selection:text-white">
       
       {/* Toast Notification */}
-      {toastMessage && (
-        <div className="fixed bottom-20 left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-[6px] bg-[#182232] px-5 py-2.5 text-xs font-headline font-bold text-white shadow-[0px_3px_0px_#182232] animate-in fade-in slide-in-from-bottom-3 duration-200 sm:text-sm">
+        {toastMessage && (
+        <div className={`fixed left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-[6px] bg-[#182232] px-5 py-2.5 text-xs font-headline font-bold text-white shadow-[0px_3px_0px_#182232] animate-in fade-in slide-in-from-bottom-3 duration-200 sm:text-sm ${onProductPage ? 'bottom-48' : 'bottom-20'}`}>
           <Check className="w-4 h-4 text-[#E84A27] stroke-2" />
           <span className="min-w-0">{toastMessage}</span>
           <button
@@ -432,8 +454,45 @@ export default function App() {
             onBack={() => navigate(categoryPath(activeProduct.category))}
             onOpenProduct={(slug) => navigate(`/products/${slug}`)}
             onOpenGuide={(path) => navigate(path)}
+            onOrder={() => navigate(orderPath(activeProduct.slug))}
             isAdded={recentlyAddedId === activeProduct.id}
           />
+        )}
+
+        {route.name === 'order' && orderProduct && orderProduct.inStock && orderProduct.stock > 0 && !isCheckoutOpen && (
+          <div className="wide:pt-24" id="order-page">
+            <CheckoutModal
+              variant="page"
+              isOpen
+              cartItems={[{ product: orderProduct, quantity: 1 }]}
+              onClose={() => navigate(`/products/${orderProduct.slug}`)}
+              onOrderPlaced={(order) => handleOrderPlaced(order, 'page')}
+            />
+          </div>
+        )}
+
+        {route.name === 'order' && orderProduct && (!orderProduct.inStock || orderProduct.stock <= 0) && (
+          <div className="max-w-3xl mx-auto px-4 py-16 text-center wide:pt-24">
+            <h1 className="font-headline text-2xl font-bold">{orderProduct.title} is out of stock</h1>
+            <button type="button" onClick={() => navigate(`/products/${orderProduct.slug}`)} className="btn-primary mt-6 cursor-pointer">
+              Back to the toy
+            </button>
+          </div>
+        )}
+
+        {route.name === 'order' && !orderProduct && (
+          <div className="max-w-3xl mx-auto px-4 py-16 text-center">
+            <h1 className="font-headline text-2xl font-bold">This toy is not in the catalog</h1>
+            <button type="button" onClick={() => navigate('/shop')} className="btn-primary mt-6 cursor-pointer">
+              Browse toys
+            </button>
+          </div>
+        )}
+
+        {route.name === 'return-policy' && (
+          <div className="wide:pt-24">
+            <ReturnPolicyView onOpenContact={() => navigate('/contact')} />
+          </div>
         )}
 
         {route.name === 'product' && !activeProduct && (
@@ -474,8 +533,8 @@ export default function App() {
       />
 
       {/* Floating Bottom Sticky Cart Bar (Mobile/Tablet) */}
-      {totalCartCount > 0 && !isCartOpen && !isCheckoutOpen && (
-        <div className="fixed bottom-4 left-4 right-4 md:hidden z-40">
+      {totalCartCount > 0 && !isCartOpen && !isCheckoutOpen && !onOrderPage && (
+        <div className={`fixed left-4 right-4 md:hidden z-40 ${onProductPage ? 'bottom-[calc(5.75rem+env(safe-area-inset-bottom,0px))]' : 'bottom-4'}`}>
           <button
             onClick={() => setIsCartOpen(true)}
             className="w-full bg-[#E84A27] text-[#F6F3EC] p-3.5 rounded-[6px] shadow-[0px_3px_0px_#182232] flex items-center justify-between font-headline font-bold text-sm border-[1.5px] border-[#182232] active:translate-y-[2px] active:shadow-[0px_1px_0px_#182232] transition-all"
@@ -495,17 +554,19 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating WhatsApp Live Help Widget */}
-      <div className="fixed bottom-5 right-5 z-30 hidden sm:block">
+      {/* Compact WhatsApp on every page except a product page, where the order bar carries it. */}
+      {!onProductPage && !onOrderPage && (
+      <div className={`fixed right-4 z-30 sm:right-5 ${totalCartCount > 0 ? 'bottom-24 md:bottom-5' : 'bottom-5'}`}>
         <WhatsAppLink
           message={WHATSAPP_HELP_MESSAGE}
-          className="bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3.5 rounded-[6px] shadow-[0px_3px_0px_#182232] flex items-center gap-2 font-headline font-bold text-xs transition-all border-[1.5px] border-[#182232]"
+          className="bg-[#25D366] hover:bg-[#1EBE5D] text-white px-3 py-3 sm:px-4 sm:py-3.5 rounded-[6px] shadow-[0px_3px_0px_#182232] flex items-center gap-2 font-headline font-bold text-xs transition-all border-[1.5px] border-[#182232]"
           id="floating-whatsapp-widget"
         >
           <MessageCircle className="w-5 h-5 fill-current shrink-0" />
-          <span>WhatsApp</span>
+          <span className="hidden sm:inline">WhatsApp</span>
         </WhatsAppLink>
       </div>
+      )}
 
       {/* Cart Drawer */}
       <CartDrawer
