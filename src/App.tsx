@@ -19,6 +19,7 @@ import { OrderSuccessModal } from './components/OrderSuccessModal';
 import { OrderTrackerModal } from './components/OrderTrackerModal';
 import { AboutView } from './components/AboutView';
 import { ContactView } from './components/ContactView';
+import { ReturnPolicyView } from './components/ReturnPolicyView';
 import { StoryTeaser } from './components/StoryTeaser';
 import { CATEGORIES, PRODUCTS } from './data/products';
 import { CartItem, Product, Order } from './types';
@@ -33,6 +34,8 @@ import {
   CONTACT_TITLE,
   HOME_DESCRIPTION,
   HOME_TITLE,
+  RETURN_POLICY_DESCRIPTION,
+  RETURN_POLICY_TITLE,
   SHOP_DESCRIPTION,
   SHOP_TITLE,
   aboutPageJsonLd,
@@ -40,6 +43,7 @@ import {
   categoryPageJsonLd,
   categoryTitle,
   contactJsonLd,
+  returnPolicyJsonLd,
   productDescription,
   productJsonLd,
   productTitle,
@@ -207,7 +211,7 @@ export default function App() {
             title: ABOUT_TITLE,
             description: ABOUT_DESCRIPTION,
             path: '/about',
-            jsonLd: aboutPageJsonLd(),
+            jsonLd: aboutPageJsonLd(config.siteUrl),
           }
         : route.name === 'contact'
           ? {
@@ -215,6 +219,13 @@ export default function App() {
               description: CONTACT_DESCRIPTION,
               path: '/contact',
               jsonLd: contactJsonLd(config.siteUrl),
+            }
+        : route.name === 'return-policy'
+          ? {
+              title: RETURN_POLICY_TITLE,
+              description: RETURN_POLICY_DESCRIPTION,
+              path: '/return-policy',
+              jsonLd: returnPolicyJsonLd(config.siteUrl),
             }
         : route.name === 'shop'
           ? {
@@ -422,6 +433,12 @@ export default function App() {
         {route.name === 'contact' && (
           <div className="wide:pt-24">
             <ContactView />
+          </div>
+        )}
+
+        {route.name === 'return-policy' && (
+          <div className="wide:pt-24">
+            <ReturnPolicyView onOpen={(path) => navigate(path)} />
           </div>
         )}
 

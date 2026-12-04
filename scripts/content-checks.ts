@@ -109,6 +109,26 @@ function sameSiteSlashPath(value: string): string | null {
   return path.endsWith('/') ? path : null;
 }
 
+const TODO_PLACEHOLDERS = [
+  'TODO: delivery charges',
+  'TODO: courier',
+  'TODO: 7-day exchange policy',
+];
+
+/** Prerendered pages must state the real delivery and exchange notes, not TODO fallbacks. */
+export function assertNoTodoPlaceholders(distDir: string): void {
+  const hits: string[] = [];
+  for (const file of walk(distDir).filter((entry) => entry.endsWith('.html'))) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const phrase of TODO_PLACEHOLDERS) {
+      if (text.includes(phrase)) hits.push(`${path.relative(distDir, file)}: ${phrase}`);
+    }
+  }
+  if (hits.length) {
+    throw new Error(`TODO placeholder in prerendered HTML:\n${hits.join('\n')}`);
+  }
+}
+
 /**
  * Prerendered HTML must not link to or declare a same-site URL with a trailing
  * slash. Root https://usmanitoys.com/ is allowed.

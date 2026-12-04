@@ -36,6 +36,10 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^$ https://usmanitoys.com/ [R=301,L]
 
+  # Browser request for /index.html. THE_REQUEST ignores the internal index rewrite below.
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://usmanitoys.com/ [R=301,L]
+
   RewriteRule ^index\.html$ - [L]
 
   # No-slash directory URL -> that directory's index.html. [END] stops the

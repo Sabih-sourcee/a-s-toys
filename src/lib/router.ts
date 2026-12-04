@@ -6,6 +6,7 @@ export type AppRoute =
   | { name: 'shop' }
   | { name: 'about' }
   | { name: 'contact' }
+  | { name: 'return-policy' }
   | { name: 'category'; slug: string }
   | { name: 'product'; slug: string }
   | { name: 'landing'; path: string }
@@ -23,6 +24,7 @@ export function parseRoute(pathname: string): AppRoute {
   if (path === '/shop') return { name: 'shop' };
   if (path === '/about') return { name: 'about' };
   if (path === '/contact') return { name: 'contact' };
+  if (path === '/return-policy') return { name: 'return-policy' };
   const landing = LANDINGS.find((page) => page.path === path);
   if (landing) return { name: 'landing', path: landing.path };
   const category = path.match(/^\/category\/([^/]+)$/);

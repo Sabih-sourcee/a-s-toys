@@ -34,11 +34,11 @@ export const HOME_FAQS = [
   {
     question: 'What does delivery cost?',
     answer:
-      'A delivery charge applies. Delivery is free when the order total reaches Rs 3,500. The courier named by the shop is TCS/Leopards.',
+      'Delivery is Rs 250. Delivery is free when the order total reaches Rs 3,500. The courier named by the shop is TCS/Leopards.',
   },
   {
     question: 'How long does delivery take?',
-    answer: 'The homepage states delivery across Pakistan in 2-5 days.',
+    answer: 'Delivery across Pakistan takes 2-5 days.',
   },
   {
     question: 'Can I pay cash on delivery?',
@@ -46,7 +46,7 @@ export const HOME_FAQS = [
   },
   {
     question: 'What is the return policy?',
-    answer: `The exchange note is a ${config.exchangePolicy}.`,
+    answer: 'A & S Toys offers a 7-day replacement for transit damage.',
   },
   {
     question: 'What is the price range?',
