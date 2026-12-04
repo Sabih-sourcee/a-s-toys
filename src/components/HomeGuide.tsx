@@ -16,6 +16,11 @@ export const HomeGuide: React.FC = () => {
         <p>
           {SHOP.returns} Call {SHOP.phone}. WhatsApp {SHOP.whatsapp}. {SHOP.email}.
         </p>
+        <p>
+          <a href="/return-policy" className="font-headline font-bold text-[#0F3D9C] hover:text-[#E84A27]">
+            Return policy
+          </a>
+        </p>
       </div>
 
       <h2 className="font-headline text-lg font-bold text-[#182232] mt-8">Questions</h2>

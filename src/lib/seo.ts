@@ -1,4 +1,4 @@
-import { HOME_FAQS, ORDER_STEPS } from '../data/homeFaq';
+import { HOME_FAQS, ORDER_STEPS, SHOP } from '../data/homeFaq';
 import { config, officialProfiles } from '../config';
 import { PRODUCTS } from '../data/products';
 import { rupees } from './money';
@@ -9,10 +9,7 @@ export const BRAND = 'A & S Toys';
 const lowestCatalogPrice = Math.min(...PRODUCTS.map((product) => product.price));
 const highestCatalogPrice = Math.max(...PRODUCTS.map((product) => product.price));
 
-export function productTitle(product: Pick<Product, 'title' | 'price' | 'slug'>): string {
-  if (product.slug === 'karaoke-speaker-set') {
-    return `Kids Mic and Speaker Price in Pakistan - ${rupees(product.price)} | Cash on Delivery`;
-  }
+export function productTitle(product: Pick<Product, 'title' | 'price'>): string {
   return `${product.title} | ${rupees(product.price)} | Price in Pakistan | Cash on Delivery`;
 }
 
@@ -37,7 +34,7 @@ const CATEGORY_SHELF: Record<string, { name: string; blurb: string }> = {
   },
   vehicles: {
     name: 'Vehicles',
-    blurb: 'Off-road jeep, construction trucks, a light-up car set, and an RC flying helicopter.',
+    blurb: 'Off-road jeep, construction trucks, light-up car set, and RC flying helicopter.',
   },
   'bubble-water': {
     name: 'Bubble & Water',
@@ -67,12 +64,20 @@ function shelfFor(slug: string): { name: string; blurb: string } {
 
 /** First clause of the category title, also used as the H1. */
 export function categoryHeading(slug: string): string {
-  return `${shelfFor(slug).name} Price in Pakistan from ${rupees(cheapestInCategory(slug))}`;
+  const from = rupees(cheapestInCategory(slug));
+  if (slug === 'building-blocks') return `Building Block Sets from ${from}`;
+  return `${shelfFor(slug).name} Price in Pakistan from ${from}`;
 }
 
 export function categoryTitle(slug: string): string {
   if (slug === 'bubble-water') {
     return `Water Bubble Toy & Bubble Gun Price in Pakistan from ${rupees(cheapestInCategory(slug))} | Cash on Delivery | ${BRAND}`;
+  }
+  if (slug === 'building-blocks') {
+    const carry = PRODUCTS.find((product) => product.slug === 'building-blocks-play-set');
+    const bag = PRODUCTS.find((product) => product.slug === 'big-building-blocks-bag');
+    if (!carry || !bag) throw new Error('Missing building block products');
+    return `Building Block Sets | Carry Case ${rupees(carry.price)} and Mesh Bag ${rupees(bag.price)} | ${BRAND}`;
   }
   return `${categoryHeading(slug)} | Cash on Delivery | ${BRAND}`;
 }
@@ -88,7 +93,7 @@ export const ABOUT_DESCRIPTION =
 
 export const HOME_TITLE = `A & S Toys | Toys Online in Karachi & Pakistan from ${rupees(lowestCatalogPrice)} | Cash on Delivery`;
 export const HOME_DESCRIPTION =
-  `A & S Toys serves Karachi and delivers across Pakistan. Order toys online from ${rupees(lowestCatalogPrice)} with cash on delivery or WhatsApp, in 2-5 days. No walk-in address is listed.`;
+  `A & S Toys serves Karachi and delivers across Pakistan. Order toys online from ${rupees(lowestCatalogPrice)} with cash on delivery, in 2-5 days. No walk-in address is listed.`;
 
 export const SHOP_TITLE = `All Toys Price in Pakistan from ${rupees(lowestCatalogPrice)} | Cash on Delivery | ${BRAND}`;
 export const SHOP_DESCRIPTION =
@@ -97,8 +102,13 @@ export const SHOP_H1 = `All Toys Price in Pakistan from ${rupees(lowestCatalogPr
 
 export const CONTACT_TITLE = 'Contact and Wholesale | A & S Toys Pakistan';
 export const CONTACT_DESCRIPTION =
-  'A & S Toys serves Karachi and delivers across Pakistan. Website orders are cash on delivery, and you can order on WhatsApp. Wholesale inquiries welcome. No walk-in address is listed.';
+  'A & S Toys serves Karachi and delivers across Pakistan. Order by cash on delivery or WhatsApp. Wholesale inquiries welcome. No walk-in address is listed.';
 export const CONTACT_H1 = 'Wholesale & brand inquiries';
+
+export const RETURN_POLICY_H1 = 'Return policy';
+export const RETURN_POLICY_TITLE = `Return Policy | ${config.exchangePolicy} | ${BRAND}`;
+export const RETURN_POLICY_DESCRIPTION =
+  `${BRAND} offers a ${config.exchangePolicy}. Delivery is ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, across Pakistan in ${SHOP.deliveryTime}.`;
 
 /**
  * What each photo shows, in image order. Details only; the product name is added in productPhotoAlt.
@@ -278,7 +288,7 @@ function isoUtcDate(now: Date, yearsAhead = 0): string {
   return date.toISOString().slice(0, 10);
 }
 
-function merchantReturnPolicy() {
+function merchantReturnPolicy(siteUrl: string) {
   return {
     '@type': 'MerchantReturnPolicy',
     applicableCountry: 'PK',
@@ -286,6 +296,8 @@ function merchantReturnPolicy() {
     merchantReturnDays: 7,
     returnMethod: 'https://schema.org/ReturnByMail',
     returnFees: 'https://schema.org/FreeReturn',
+    merchantReturnLink: absolutePageUrl(siteUrl, '/return-policy'),
+    description: '7-day replacement for transit damage',
   };
 }
 
@@ -343,7 +355,7 @@ export function productJsonLd(product: Product, siteUrl: string) {
         ? 'https://schema.org/InStock'
         : 'https://schema.org/OutOfStock',
       shippingDetails: offerShippingDetails(),
-      hasMerchantReturnPolicy: merchantReturnPolicy(),
+      hasMerchantReturnPolicy: merchantReturnPolicy(siteUrl),
       seller: { '@id': organizationId(siteUrl) },
     },
   };
@@ -391,7 +403,7 @@ export function organizationJsonLd(siteUrl: string) {
     ],
     disambiguatingDescription:
       'Pakistani toy shop based in Karachi that sells its own A & S toys at usmanitoys.com',
-    hasMerchantReturnPolicy: merchantReturnPolicy(),
+    hasMerchantReturnPolicy: merchantReturnPolicy(siteUrl),
   };
   if (config.googleBusinessProfileUrl) store.hasMap = config.googleBusinessProfileUrl;
   if (sameAs.length) store.sameAs = sameAs;
@@ -520,6 +532,23 @@ export function homeJsonLd(_siteUrl: string) {
 }
 
 /** FAQ and order steps live on /about, so this schema is only emitted there. */
-export function aboutPageJsonLd() {
-  return [faqPageJsonLd(), howToOrderJsonLd()];
+export function aboutPageJsonLd(siteUrl: string) {
+  return [
+    breadcrumbJsonLd(siteUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about' },
+    ]),
+    faqPageJsonLd(),
+    howToOrderJsonLd(),
+  ];
+}
+
+/** Home > Return policy. The window stays a 7-day replacement for transit damage. */
+export function returnPolicyJsonLd(siteUrl: string) {
+  return [
+    breadcrumbJsonLd(siteUrl, [
+      { name: 'Home', path: '/' },
+      { name: RETURN_POLICY_H1, path: '/return-policy' },
+    ]),
+  ];
 }
