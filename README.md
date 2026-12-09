@@ -26,7 +26,9 @@ New orders email **bookspower218@gmail.com**. That address is set in `google-app
 
 ## Add products
 
-Edit `src/data/products.ts` only. The schema is in the comment at the top of that file. After adding products, run `npm run build` so `/products/:slug`, `/category/:slug`, and `sitemap.xml` are regenerated.
+Edit products in `content/products.json`, or in the form at `/admin` after the GitHub login is set up. Price and landing pages are `content/landings.json`. `src/data/products.ts` reads the product file and adds the shared order notes. After a content change, run `npm run build` so `/products/:slug`, `/category/:slug`, `sitemap.xml`, and `merchant-feed.tsv` are regenerated. A save in `/admin` commits to `main`, and the Hostinger workflow builds from that push.
+
+Keep a sentence that names one of our products on its catalog price. The build checks that.
 
 ## Product photos
 
@@ -62,17 +64,23 @@ Open http://localhost:3000 . Product URLs such as `/products/building-blocks-pla
 
 The site is a static build. Do not start a Node server for it.
 
+A push to `main` runs `.github/workflows/deploy-hostinger.yml`: `npm ci`, `npm run build`, then upload of `dist/` to Hostinger `public_html` over FTP. The workflow reads `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD` from the repository Actions secrets. It does not use `dangerous-clean-slate`, and it excludes `merchant-feed.tsv` so that file is neither uploaded nor deleted.
+
+`npm run build` writes `dist/merchant-feed.tsv` from the product catalog. That copy is not what this workflow puts on the server.
+
+`dist/` also contains `index.html`, `assets/`, prerendered `products/`, `category/`, `shop/`, `about/`, `admin/`, `sitemap.xml`, `robots.txt`, and `.htaccess`.
+
+To upload by hand:
+
 ```bash
 npm install
 npm run build
 ```
 
-`dist/` contains `index.html`, `assets/`, prerendered `products/`, `category/`, `shop/`, `about/`, `sitemap.xml`, `robots.txt`, and `.htaccess`.
-
 1. hPanel → Websites → usmanitoys.com → File Manager.
 2. Open `public_html` (the domain document root).
-3. Upload the **contents** of `dist/`, including hidden `.htaccess`.
-4. `.htaccess` sends unknown paths to `index.html`, so a direct open of a client route still loads the React app. Prerendered routes also have HTML content for search engines.
+3. Upload the **contents** of `dist/`, including hidden `.htaccess`. Leave the server `merchant-feed.tsv` in place unless you mean to replace it with `dist/merchant-feed.tsv`.
+4. `.htaccess` sends `/admin` to the content form. Prerendered routes have HTML for search engines. `/contact` still falls through to the app shell.
 
 Uploading replaces the live site. Confirm the Sheet URL and WhatsApp number in `.env` before the build you upload.
 
