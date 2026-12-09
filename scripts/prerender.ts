@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { assertBrandCopy, assertLandingPrices, assertNoTodoPlaceholders, assertNoTrailingSlash } from './content-checks';
+import { assertBrandCopy, assertLandingPrices, assertNoTodoPlaceholders, assertNoTrailingSlash, assertWavePricePages } from './content-checks';
 import { loadEnv } from 'vite';
 import { LANDINGS, categoryGuideLinks, guidesForProduct, landingJsonLd, landingProducts, pricesCheckedLabel, shopGuideLinks } from '../src/data/landings';
+import { POPULAR_PRICE_PATHS } from '../src/data/wave2';
 import { categorySummaries, findProduct, rupees } from '../src/lib/money';
 import { ABOUT_FEATURED_SLUGS, CATEGORIES, PRODUCTS, relatedProducts } from '../src/data/products';
 import { config } from '../src/config';
@@ -149,6 +150,11 @@ const aboutFacts = `<section><h2>About A &amp; S Toys</h2><p>${esc(SHOP.brand)} 
 const aboutFaqs = HOME_FAQS.map((faq) => `<details><summary>${esc(faq.question)}</summary><p>${esc(faq.answer)}</p></details>`).join('');
 const aboutOrder = `<h2>How to order from A &amp; S Toys</h2><ol>${ORDER_STEPS.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>`;
 const toyGuides = `<h2>Toy guides</h2><ul>${LANDINGS.filter((page) => page.path !== '/toys-for-kids-pakistan').map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>`;
+const popularPriceGuides = `<h2>Popular price guides</h2><ul>${POPULAR_PRICE_PATHS.map((guidePath) => {
+  const page = LANDINGS.find((item) => item.path === guidePath);
+  if (!page) throw new Error(`Missing popular guide ${guidePath}`);
+  return `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`;
+}).join('')}</ul>`;
 
 const aboutFeatured = ABOUT_FEATURED_SLUGS.map((slug) => {
   const product = PRODUCTS.find((item) => item.slug === slug);
@@ -168,7 +174,7 @@ writePage('/', render({
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   urlPath: '/',
-  body: `<main><h1>${esc(HOME_TITLE)}</h1><p>A &amp; S Toys serves Karachi and delivers across Pakistan. Order with cash on delivery or on WhatsApp. No walk-in address is listed.</p><p>${esc(HOME_DESCRIPTION)}</p><p><a href="/about">About &amp; FAQ</a></p><p><a href="/kids-mic-speaker-price-pakistan">Kids mic and speaker price in Pakistan</a></p><p><a href="/toys-for-kids-pakistan">See the full range we sell in Pakistan</a></p><h2>Toy guides</h2><ul>${LANDINGS.map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>${trust}</main>`,
+  body: `<main><h1>${esc(HOME_TITLE)}</h1><p>A &amp; S Toys serves Karachi and delivers across Pakistan. Order with cash on delivery or on WhatsApp. No walk-in address is listed.</p><p>${esc(HOME_DESCRIPTION)}</p><p><a href="/about">About &amp; FAQ</a></p><p><a href="/kids-mic-speaker-price-pakistan">Kids mic and speaker price in Pakistan</a></p><p><a href="/toys-for-kids-pakistan">See the full range we sell in Pakistan</a></p>${popularPriceGuides}<h2>Toy guides</h2><ul>${LANDINGS.map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>${trust}</main>`,
 }));
 
 writePage('/shop', render({
@@ -215,6 +221,13 @@ for (const category of CATEGORIES) {
   }));
 }
 
+function priceTableHtml(slugs: string[]): string {
+  return `<table><caption>A &amp; S Toys prices from the catalog</caption><thead><tr><th>Product</th><th>Price</th><th>Page</th></tr></thead><tbody>${slugs.map((slug) => {
+    const product = findProduct(slug);
+    return `<tr><td>${esc(product.title)}</td><td>${esc(rupees(product.price))}</td><td><a href="/products/${esc(product.slug)}">View</a></td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+
 function renderLandingBody(page: (typeof LANDINGS)[number]): string {
   const linked = landingProducts(page);
   const crumbs = page.breadcrumb ?? [
@@ -228,12 +241,7 @@ function renderLandingBody(page: (typeof LANDINGS)[number]): string {
     const table = section.table
       ? `<table><caption>${esc(section.table.caption)}</caption><thead><tr>${section.table.columns.map((column) => `<th>${esc(column)}</th>`).join('')}</tr></thead><tbody>${section.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
       : '';
-    const prices = section.priceTable
-      ? `<table><caption>A &amp; S Toys prices from the catalog</caption><thead><tr><th>Product</th><th>Price</th><th>Page</th></tr></thead><tbody>${section.priceTable.map((slug) => {
-        const product = findProduct(slug);
-        return `<tr><td>${esc(product.title)}</td><td>${esc(rupees(product.price))}</td><td><a href="/products/${esc(product.slug)}">View</a></td></tr>`;
-      }).join('')}</tbody></table>`
-      : '';
+    const prices = section.priceTable ? priceTableHtml(section.priceTable) : '';
     const photos = (section.productSlugs ?? []).map((slug) => {
       const product = findProduct(slug);
       return `<figure><img src="${esc(product.image)}" alt="${esc(productPhotoAlt(product, 0))}" /><figcaption><a href="/products/${esc(product.slug)}">${esc(product.title)}</a> ${esc(rupees(product.price))}</figcaption></figure>`;
@@ -246,7 +254,8 @@ function renderLandingBody(page: (typeof LANDINGS)[number]): string {
       : '';
     return `<section><h2>${esc(section.heading)}</h2>${(section.paragraphs ?? []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}${section.list ? `<ul>${section.list.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}${table}${prices}${photos}${cards}${links}</section>`;
   }).join('');
-  return `<main><nav>${crumbs.map((crumb) => `<a href="${esc(crumb.path)}">${esc(crumb.name)}</a>`).join(' / ')}</nav><h1>${esc(page.h1)}</h1>${page.intro ? `<p>${esc(page.intro)}</p>` : ''}${page.updated ? `<p>${esc(pricesCheckedLabel(page.updated))}</p>` : ''}${page.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}${sections}<h2>Questions</h2>${page.faqs.map((faq) => `<section><h3>${esc(faq.question)}</h3><p>${esc(faq.answer)}</p></section>`).join('')}${related.length ? `<h2>Related guides</h2><ul>${related.map((item) => `<li><a href="${esc(item.path)}">${esc(item.navLabel)}</a></li>`).join('')}</ul>` : ''}<h2>Toys on this page</h2><ul>${linked.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul></main>`;
+  const leadPrices = page.leadPriceTable ? priceTableHtml(page.leadPriceTable) : '';
+  return `<main><nav>${crumbs.map((crumb) => `<a href="${esc(crumb.path)}">${esc(crumb.name)}</a>`).join(' / ')}</nav><h1>${esc(page.h1)}</h1>${leadPrices}${page.intro ? `<p>${esc(page.intro)}</p>` : ''}${page.updated ? `<p>${esc(pricesCheckedLabel(page.updated))}</p>` : ''}${page.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}${sections}<h2>Questions</h2>${page.faqs.map((faq) => `<section><h3>${esc(faq.question)}</h3><p>${esc(faq.answer)}</p></section>`).join('')}${related.length ? `<h2>Related guides</h2><ul>${related.map((item) => `<li><a href="${esc(item.path)}">${esc(item.navLabel)}</a></li>`).join('')}</ul>` : ''}<h2>Toys on this page</h2><ul>${linked.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul></main>`;
 }
 
 for (const page of LANDINGS) {
@@ -385,4 +394,5 @@ assertLandingPrices();
 assertBrandCopy(dist);
 assertNoTrailingSlash(dist);
 assertNoTodoPlaceholders(dist);
+assertWavePricePages(dist);
 console.log(`Prerendered ${urls.length} routes, 404.html, sitemap.xml, robots.txt, llms.txt, .htaccess`);

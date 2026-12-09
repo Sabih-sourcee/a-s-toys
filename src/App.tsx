@@ -8,7 +8,7 @@ import { ToddlersEarlyYears } from './components/ToddlersEarlyYears';
 import { Guarantees } from './components/Guarantees';
 import { Newsletter } from './components/Newsletter';
 import { Footer } from './components/Footer';
-import { GuideLinks, LandingPage } from './components/LandingPage';
+import { GuideLinks, LandingPage, PopularPriceGuides } from './components/LandingPage';
 import { landingByPath, landingJsonLd } from './data/landings';
 import { CartDrawer } from './components/CartDrawer';
 import { ProductPage } from './components/ProductPage';
@@ -387,6 +387,8 @@ export default function App() {
                 </p>
               </div>
             </section>
+
+            <PopularPriceGuides onOpen={(path) => navigate(path)} />
 
             <GuideLinks onOpen={(path) => navigate(path)} hubOnly />
 

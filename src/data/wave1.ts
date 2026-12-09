@@ -31,8 +31,8 @@ const pillarLink = { href: '/toys-for-kids-pakistan', label: 'toys for kids in P
 export const helicopterGuide: LandingPage = {
   path: '/rc-helicopter-price-pakistan',
   navLabel: 'RC helicopter price',
-  title: `Helicopter Toy Price in Pakistan - RC Helicopter ${rupees(heli.price)} | Cash on Delivery`,
-  description: `The ${heli.title} is ${rupees(heli.price)}. Cash on delivery from A & S Toys in Karachi. Delivery across Pakistan in 2-5 days.`,
+  title: `Helicopter Toy Price in Pakistan - ${rupees(heli.price)} | A & S Toys`,
+  description: `Helicopter toy price in Pakistan: the ${heli.title} is ${rupees(heli.price)}. Cash on delivery from A & S Toys, with delivery across Pakistan.`,
   h1: 'RC Helicopter Price in Pakistan',
   kind: 'guide',
   updated: '2026-11-27',
@@ -316,8 +316,8 @@ export const kidsMicGuide: LandingPage = {
 export const priceListGuide: LandingPage = {
   path: '/toys-price-list-pakistan',
   navLabel: 'Toys price list',
-  title: `Toys Price List in Pakistan 2026 from ${rupees(lowest.price)} | A & S Toys`,
-  description: `Full A & S Toys price list from ${rupees(lowest.price)} to ${rupees(highest.price)}, plus what kitchen sets, blocks, RC toys, bubble guns and dolls usually cost in Pakistan in November 2026.`,
+  title: `Toys Price in Pakistan 2026 | From ${rupees(lowest.price)} | A & S Toys`,
+  description: `Toys price in Pakistan for 2026: the A & S Toys list runs from ${rupees(lowest.price)} to ${rupees(highest.price)}. Cash on delivery, with delivery across Pakistan.`,
   h1: 'Toys Price List in Pakistan (November 2026)',
   kind: 'collection',
   updated: UPDATED,
@@ -548,8 +548,8 @@ export const kitchenGuide: LandingPage = {
 export const blocksGuide: LandingPage = {
   path: '/building-blocks-toys-pakistan',
   navLabel: 'Building blocks price',
-  title: `Building Blocks Price in Pakistan from ${rupees(carry.price)} | Cash on Delivery | A & S Toys`,
-  description: `The ${carry.title} is ${rupees(carry.price)}. The ${bag.title} is ${rupees(bag.price)}. Cash on delivery from A & S Toys.`,
+  title: `Blocks Price in Pakistan from ${rupees(carry.price)} | A & S Toys`,
+  description: `Blocks price in Pakistan from ${rupees(carry.price)} for the carry case and ${rupees(bag.price)} for the mesh bag. Cash on delivery from A & S Toys.`,
   h1: 'Building Blocks Price in Pakistan',
   kind: 'guide',
   updated: '2026-11-27',

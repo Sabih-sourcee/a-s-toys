@@ -1,7 +1,54 @@
 import React from 'react';
 import { LANDINGS, LandingPage as Landing, landingProducts, pricesCheckedLabel } from '../data/landings';
+import { POPULAR_PRICE_PATHS } from '../data/wave2';
 import { categorySummaries, findProduct, rupees } from '../lib/money';
 import { productPhotoAlt } from '../lib/seo';
+
+function CatalogPriceTable({
+  slugs,
+  onOpenProduct,
+}: {
+  slugs: string[];
+  onOpenProduct: (slug: string) => void;
+}) {
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <table className="w-full text-sm border border-[#DCD7CC]">
+        <caption className="text-left text-xs text-[#5A6270] mb-2">A &amp; S Toys prices from the catalog</caption>
+        <thead className="bg-[#EDE8DD]">
+          <tr>
+            <th className="text-left p-2 font-headline">Product</th>
+            <th className="text-left p-2 font-headline">Price</th>
+            <th className="text-left p-2 font-headline">Page</th>
+          </tr>
+        </thead>
+        <tbody>
+          {slugs.map((slug) => {
+            const product = findProduct(slug);
+            return (
+              <tr key={slug}>
+                <td className="p-2 border-t border-[#DCD7CC]">{product.title}</td>
+                <td className="p-2 border-t border-[#DCD7CC]">{rupees(product.price)}</td>
+                <td className="p-2 border-t border-[#DCD7CC]">
+                  <a
+                    href={`/products/${product.slug}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      onOpenProduct(product.slug);
+                    }}
+                    className="font-headline font-bold text-[#0F3D9C] hover:text-[#E84A27]"
+                  >
+                    View
+                  </a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 interface LandingPageProps {
   page: Landing;
@@ -40,6 +87,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onOpenProduct, o
       <h1 className="font-headline text-3xl sm:text-4xl font-extrabold text-[#182232] tracking-[-0.03em]">
         {page.h1}
       </h1>
+      {page.leadPriceTable ? <CatalogPriceTable slugs={page.leadPriceTable} onOpenProduct={onOpenProduct} /> : null}
       {page.intro ? (
         <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#211F1C]">{page.intro}</p>
       ) : null}
@@ -88,41 +136,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onOpenProduct, o
             </div>
           ) : null}
           {section.priceTable ? (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full text-sm border border-[#DCD7CC]">
-                <caption className="text-left text-xs text-[#5A6270] mb-2">A &amp; S Toys prices from the catalog</caption>
-                <thead className="bg-[#EDE8DD]">
-                  <tr>
-                    <th className="text-left p-2 font-headline">Product</th>
-                    <th className="text-left p-2 font-headline">Price</th>
-                    <th className="text-left p-2 font-headline">Page</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {section.priceTable.map((slug) => {
-                    const product = findProduct(slug);
-                    return (
-                      <tr key={slug}>
-                        <td className="p-2 border-t border-[#DCD7CC]">{product.title}</td>
-                        <td className="p-2 border-t border-[#DCD7CC]">{rupees(product.price)}</td>
-                        <td className="p-2 border-t border-[#DCD7CC]">
-                          <a
-                            href={`/products/${product.slug}`}
-                            onClick={(event) => {
-                              event.preventDefault();
-                              onOpenProduct(product.slug);
-                            }}
-                            className="font-headline font-bold text-[#0F3D9C] hover:text-[#E84A27]"
-                          >
-                            View
-                          </a>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <CatalogPriceTable slugs={section.priceTable} onOpenProduct={onOpenProduct} />
           ) : null}
           {section.productSlugs?.map((slug) => {
             const product = findProduct(slug);
@@ -216,6 +230,35 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onOpenProduct, o
     </article>
   );
 };
+
+export function PopularPriceGuides({ onOpen }: { onOpen: (path: string) => void }) {
+  const pages = POPULAR_PRICE_PATHS.map((path) => {
+    const page = LANDINGS.find((item) => item.path === path);
+    if (!page) throw new Error(`Missing popular guide ${path}`);
+    return page;
+  });
+  return (
+    <section className="border-t border-[#DCD7CC] pt-8" id="popular-price-guides">
+      <h2 className="font-headline text-lg font-bold text-[#182232]">Popular price guides</h2>
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+        {pages.map((page) => (
+          <li key={page.path}>
+            <a
+              href={page.path}
+              onClick={(event) => {
+                event.preventDefault();
+                onOpen(page.path);
+              }}
+              className="text-[#5A6270] hover:text-[#E84A27]"
+            >
+              {page.navLabel}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export function GuideLinks({ onOpen, hubOnly = false }: { onOpen: (path: string) => void; hubOnly?: boolean }) {
   const pages = hubOnly
