@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { LANDINGS } from '../src/data/landings';
+import { LANDINGS, landingProducts } from '../src/data/landings';
 import { PRODUCTS } from '../src/data/products';
+import { POPULAR_PRICE_PATHS } from '../src/data/wave2';
+import { rupees } from '../src/lib/money';
 
 const SHOP_AMOUNTS = new Set([250, 300, 3500]);
 
@@ -126,6 +128,90 @@ export function assertNoTodoPlaceholders(distDir: string): void {
   }
   if (hits.length) {
     throw new Error(`TODO placeholder in prerendered HTML:\n${hits.join('\n')}`);
+  }
+}
+
+function decodeHtml(value: string): string {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+/** Title, meta, price, and FAQ checks for the wave of price pages. */
+export function assertWavePricePages(distDir: string): void {
+  const problems: string[] = [];
+  for (const pagePath of POPULAR_PRICE_PATHS) {
+    const page = LANDINGS.find((item) => item.path === pagePath);
+    const file = path.join(distDir, pagePath.replace(/^\//, ''), 'index.html');
+    if (!page) {
+      problems.push(`missing landing ${pagePath}`);
+      continue;
+    }
+    if (page.title.length >= 60) problems.push(`${pagePath} title length ${page.title.length}: ${page.title}`);
+    if (page.description.length >= 155) problems.push(`${pagePath} meta length ${page.description.length}: ${page.description}`);
+    if (!fs.existsSync(file)) {
+      problems.push(`missing html ${pagePath}`);
+      continue;
+    }
+    const html = fs.readFileSync(file, 'utf8');
+    if (html.includes('TODO')) problems.push(`${pagePath} TODO`);
+    if (/aggregaterating/i.test(html)) problems.push(`${pagePath} AggregateRating`);
+    if (/spider/i.test(html)) problems.push(`${pagePath} Spider`);
+    const title = decodeHtml(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+    if (title !== page.title) problems.push(`${pagePath} title mismatch: ${title}`);
+    const h1s = [...html.matchAll(/<h1>([^<]*)<\/h1>/g)].map((match) => decodeHtml(match[1]));
+    if (h1s.length !== 1 || h1s[0] !== page.h1) problems.push(`${pagePath} h1 ${JSON.stringify(h1s)}`);
+    const meta = decodeHtml(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+    if (meta !== page.description) problems.push(`${pagePath} meta mismatch: ${meta}`);
+    const canonical = `https://usmanitoys.com${pagePath}`;
+    if (!html.includes(`rel="canonical" href="${canonical}"`)) problems.push(`${pagePath} canonical`);
+    const ogTitle = decodeHtml(html.match(/<meta property="og:title" content="([^"]*)"/)?.[1] ?? '');
+    const ogDesc = decodeHtml(html.match(/<meta property="og:description" content="([^"]*)"/)?.[1] ?? '');
+    if (ogTitle !== page.title) problems.push(`${pagePath} og:title`);
+    if (ogDesc !== page.description) problems.push(`${pagePath} og:description`);
+    if (!html.includes('FAQPage')) problems.push(`${pagePath} missing FAQPage`);
+    for (const product of landingProducts(page)) {
+      if (!html.includes(rupees(product.price).replace(/&/g, '&amp;'))) {
+        problems.push(`${pagePath} missing visible price ${rupees(product.price)} for ${product.slug}`);
+      }
+    }
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    let listOrProduct = false;
+    const offerPrices = new Map<string, string>();
+    for (const match of scripts) {
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(match[1].replace(/\\u003c/g, '<'));
+      } catch (error) {
+        problems.push(`${pagePath} invalid json-ld ${String(error)}`);
+        continue;
+      }
+      const nodes = Array.isArray(parsed) ? parsed : [parsed];
+      for (const node of nodes) {
+        if (!node || typeof node !== 'object') continue;
+        const record = node as Record<string, unknown>;
+        if (record['@type'] === 'ItemList' || record['@type'] === 'Product') listOrProduct = true;
+        if (record['@type'] === 'Product') {
+          const offers = record.offers as { priceCurrency?: string; price?: string } | undefined;
+          if (offers?.priceCurrency === 'PKR' && typeof offers.price === 'string') {
+            offerPrices.set(String(record.name), offers.price);
+          }
+        }
+      }
+    }
+    if (!listOrProduct) problems.push(`${pagePath} missing ItemList or Product`);
+    for (const product of landingProducts(page)) {
+      const price = offerPrices.get(product.title);
+      if (price !== String(product.price)) {
+        problems.push(`${pagePath} offer ${product.slug} json ${price ?? 'missing'} expected ${product.price}`);
+      }
+    }
+  }
+  if (problems.length) {
+    throw new Error(`Wave price pages:\n${problems.join('\n')}`);
   }
 }
 

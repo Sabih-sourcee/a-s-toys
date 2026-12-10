@@ -5,6 +5,7 @@ import { BrandMark } from './BrandMark';
 import { ShopNumbers } from './ShopNumbers';
 import { WhatsAppLink } from './WhatsAppLink';
 import { LANDINGS } from '../data/landings';
+import { FOOTER_PRICE_PATHS, NEW_PRICE_PATHS } from '../data/wave2';
 import { categoryPath } from '../lib/router';
 import { config } from '../config';
 
@@ -58,7 +59,11 @@ export const Footer: React.FC<FooterProps> = ({
                   Return policy
                 </a>
               </li>
-              {LANDINGS.filter((page) => page.path !== '/toys-for-kids-pakistan').map((page) => (
+              {LANDINGS.filter((page) => {
+                if (page.path === '/toys-for-kids-pakistan') return false;
+                if (NEW_PRICE_PATHS.includes(page.path) && !FOOTER_PRICE_PATHS.includes(page.path)) return false;
+                return true;
+              }).map((page) => (
                 <li key={page.path}>
                   <a
                     href={page.path}

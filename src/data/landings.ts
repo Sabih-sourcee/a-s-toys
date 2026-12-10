@@ -1,8 +1,9 @@
 import { config } from '../config';
 import { PRODUCTS } from './products';
-import { deliveryFee, findProduct, freeDeliveryOver, rupees } from '../lib/money';
+import { deliveryFee, findProduct, freeDeliveryOver, pricedAtMost, rupees } from '../lib/money';
 import { absolutePageUrl, organizationId, productJsonLd } from '../lib/seo';
 import { blocksGuide, helicopterGuide, karaokeGuide, kidsMicGuide, kidsPillar, kitchenGuide, priceListGuide } from './wave1';
+import { WAVE2_PAGES } from './wave2';
 
 export interface LandingFaq {
   question: string;
@@ -43,6 +44,8 @@ export interface LandingPage {
   breadcrumb?: { name: string; path: string }[];
   /** Catalog slug. When set, the page also emits that product's Product/Offer JSON-LD. */
   offerSlug?: string;
+  /** Price table rendered under the H1, before the long body, so prices sit above the fold. */
+  leadPriceTable?: string[];
 }
 
 const bubbleSlugs = ['gatling-bubble-gun', 'battery-bubble-gun'];
@@ -153,6 +156,7 @@ const returnGiftsPage: LandingPage = {
     '/toys-cash-on-delivery-pakistan',
     '/toys-price-list-pakistan',
     '/toys-online-karachi',
+    '/birthday-gifts-for-kids-pakistan',
   ],
   intro: `Return gifts for kids in Pakistan on this page are single toys from the catalog, from ${rupees(flipPhone.price)}, with cash on delivery. There is no walk-in address and no return-gift bundle. Wholesale questions go to the contact page or WhatsApp. Check the age on the box.`,
   sections: [
@@ -339,16 +343,19 @@ const cashOnDeliveryPage: LandingPage = {
   ],
 };
 
+const from500To1000 = pricedAtMost(1000, 500).map((product) => product.slug);
+const upTo1000 = pricedAtMost(1000);
+
 const under500Page: LandingPage = {
   path: '/toys-under-500-pakistan',
-  navLabel: 'Toys under Rs 500',
-  title: 'Toys Under Rs 500 in Pakistan | Cash on Delivery | A & S Toys',
-  description: `Toys under Rs 500 at A & S Toys: flip phone ${rupees(flipPhone.price)}, dispensers ${rupees(miniDispenser.price)} and ${rupees(kitchenDispenser.price)}, fan ${rupees(handheldFan.price)}, jeep and bubble gun ${rupees(offRoadJeep.price)}. Cash on delivery.`,
-  h1: 'Toys under Rs 500 in Pakistan',
+  navLabel: 'Cheap toys in Pakistan',
+  title: `Cheap Toys in Pakistan with Price from ${rupees(flipPhone.price)} | A & S Toys`,
+  description: `Cheap toys in Pakistan with price: every A & S Toys item from ${rupees(flipPhone.price)} to ${rupees(upTo1000[upTo1000.length - 1].price)}, with photos. Cash on delivery, ${deliveryFee()} delivery, free over ${freeDeliveryOver()}.`,
+  h1: 'Cheap Toys in Pakistan with Price',
   kind: 'collection',
-  updated: '2026-11-26',
+  updated: '2026-12-09',
   paragraphs: [],
-  productSlugs: under500Slugs,
+  productSlugs: upTo1000.map((product) => product.slug),
   breadcrumb: [
     { name: 'Home', path: '/' },
     { name: 'Toys under Rs 500', path: '/toys-under-500-pakistan' },
@@ -358,7 +365,7 @@ const under500Page: LandingPage = {
     '/toys-cash-on-delivery-pakistan',
     '/toys-price-list-pakistan',
   ],
-  intro: `Six toys in the catalog are at or under Rs 500, with cash on delivery. The lowest is ${rupees(flipPhone.price)}. Delivery is ${deliveryFee()} unless the order reaches ${freeDeliveryOver()}.`,
+  intro: `Cheap toys in Pakistan with price start at ${rupees(flipPhone.price)} for the ${flipPhone.title}, with cash on delivery. This page lists every catalog toy through ${rupees(upTo1000[upTo1000.length - 1].price)}. One table is at or under Rs 500. The next runs from Rs 500 to Rs 1,000. Some other shops sell single small toys for less.`,
   sections: [
     {
       heading: 'The six toys',
@@ -366,6 +373,13 @@ const under500Page: LandingPage = {
         'Each row links to the product page. The price is the catalog price.',
       ],
       priceTable: under500Slugs,
+    },
+    {
+      heading: 'Toys from Rs 500 to Rs 1,000',
+      paragraphs: [
+        'This table is every catalog toy from Rs 500 through Rs 1,000, sorted by price. The Rs 500 toys are also in the table above.',
+      ],
+      priceTable: from500To1000,
     },
     {
       heading: 'What the photos show',
@@ -388,12 +402,20 @@ const under500Page: LandingPage = {
   ],
   faqs: [
     {
-      question: 'Which toys are at or under Rs 500?',
-      answer: `The ${flipPhone.title} is ${rupees(flipPhone.price)}. The ${miniDispenser.title} is ${rupees(miniDispenser.price)}. The ${kitchenDispenser.title} is ${rupees(kitchenDispenser.price)}. The ${handheldFan.title} is ${rupees(handheldFan.price)}. The ${offRoadJeep.title} is ${rupees(offRoadJeep.price)}. The ${batteryGun.title} is ${rupees(batteryGun.price)}.`,
+      question: 'What are the cheapest toys at A & S Toys?',
+      answer: `The ${flipPhone.title} is ${rupees(flipPhone.price)}. The Mini Water Dispenser Toy is ${rupees(miniDispenser.price)}, the Kitchen Water Dispenser Toy is ${rupees(kitchenDispenser.price)} and the Mini Handheld Fan is ${rupees(handheldFan.price)}.`,
     },
     {
-      question: 'Is delivery included in a Rs 300 toy?',
-      answer: `No. The ${flipPhone.title} is ${rupees(flipPhone.price)}. Delivery is ${deliveryFee()} unless the order reaches ${freeDeliveryOver()}.`,
+      question: 'Are these the cheapest toys in Pakistan?',
+      answer: `No. Some shops sell single small toys for less. A & S Toys sells boxed toys from ${rupees(flipPhone.price)}, with cash on delivery and photos of each pack.`,
+    },
+    {
+      question: 'Can I get free delivery on cheap toys?',
+      answer: `Delivery is ${deliveryFee()} and it is free when the order reaches ${freeDeliveryOver()}, so several cheap toys in one order can reach free delivery.`,
+    },
+    {
+      question: 'Can I pay cash on delivery?',
+      answer: 'Yes. Checkout also lists JazzCash, EasyPaisa and bank transfer.',
     },
   ],
 };
@@ -410,8 +432,8 @@ export const LANDINGS: LandingPage[] = [
   {
     path: '/toys-online-karachi',
     navLabel: 'Toys online in Karachi',
-    title: `Toys Online in Karachi from ${rupees(catalogLow)} | Cash on Delivery | A & S Toys`,
-    description: `Toys online in Karachi from ${rupees(catalogLow)} with cash on delivery from A & S Toys. Delivery across Pakistan in 2-5 days.`,
+    title: `Toy Shop Karachi Online, Toys from ${rupees(catalogLow)} | A & S Toys`,
+    description: `Toy shop Karachi online: order toys from ${rupees(catalogLow)} with cash on delivery. A & S Toys delivers across Pakistan. No walk-in address is listed.`,
     h1: 'Toys online in Karachi',
     kind: 'collection',
     updated: '2026-11-26',
@@ -454,13 +476,16 @@ export const LANDINGS: LandingPage[] = [
   },
   {
     path: '/bubble-guns-pakistan',
-    navLabel: 'Bubble guns',
-    title: `Bubble Guns in Pakistan from ${rupees(batteryGun.price)} | Cash on Delivery | A & S Toys`,
-    description: `The ${batteryGun.title} is ${rupees(batteryGun.price)}. The ${gatlingGun.title} is ${rupees(gatlingGun.price)}. Cash on delivery from A & S Toys in Karachi.`,
-    h1: 'Bubble guns in Pakistan',
+    navLabel: 'Bubble gun price',
+    title: `Bubble Gun Price in Pakistan from ${rupees(batteryGun.price)} | A & S Toys`,
+    description: `Bubble gun price in Pakistan: Battery Bubble Gun ${rupees(batteryGun.price)}, Gatling Bubble Gun ${rupees(gatlingGun.price)}. Cash on delivery, ${deliveryFee()} delivery, free over ${freeDeliveryOver()}.`,
+    h1: 'Bubble Gun Price in Pakistan',
     kind: 'collection',
-    updated: '2026-11-26',
+    updated: '2026-12-09',
     productSlugs: bubbleSlugs,
+    leadPriceTable: bubbleSlugs,
+    related: ['/water-gun-price-pakistan'],
+    intro: `The bubble gun price in Pakistan is ${rupees(batteryGun.price)} for the ${batteryGun.title}. The ${gatlingGun.title} is ${rupees(gatlingGun.price)}. The ${findProduct('water-bullet-gun').title} is ${rupees(findProduct('water-bullet-gun').price)}, not a bubble gun. Delivery is ${deliveryFee()}, and it is free over ${freeDeliveryOver()}.`,
     paragraphs: [
       'A & S Toys is the maker\u2019s own name for the guns on this page. Two bubble guns are in the A & S Toys catalog, and both are on this page. They are the A & S Gatling Bubble Gun for Kids and the A & S Battery Bubble Gun with Solution. A third toy in the Bubble and Water category, the A & S Water Bullet Gun Toy, is not a bubble gun on the record, so it is not listed here. The shop is in Karachi and ships nationwide across Pakistan. Payment on the website is cash on delivery. A delivery charge applies, and delivery is free when the order total reaches Rs 3,500. The courier named by the shop is TCS/Leopards. The exchange note is a 7-day replacement for transit damage. There is no walk-in address. Both guns are plastic. Shop prices are from Rs 300. The catalog does not give an age range, so check the box for the age grade.',
       'The A & S Gatling Bubble Gun for Kids is a multi-barrel bubble gun in a colorful window box. The record says several barrels. It does not give a number, so this page does not invent one. Photos show the box and the gun held in a hand with bubbles. That is the bubble play the photos support. The feature list is the multi-barrel gun and the colorful window box. The record does not pack a bubble-solution bottle with this gun. Do not assume a bottle is in the gatling set just because the other gun has one.',
@@ -489,13 +514,28 @@ export const LANDINGS: LandingPage[] = [
         question: 'How do I order?',
         answer: 'Order on the product page. Payment on the website is cash on delivery. A & S Toys ships nationwide from Karachi. Delivery is free when the order total reaches Rs 3,500. Prices are from Rs 300.',
       },
+      {
+        question: 'What is the bubble gun price in Pakistan?',
+        answer: `The A & S Battery Bubble Gun is ${rupees(batteryGun.price)}. The ${gatlingGun.title} is ${rupees(gatlingGun.price)}, with cash on delivery.`,
+      },
+      {
+        question: 'Is there a water gun as well?',
+        answer: `Yes, but it is not a bubble gun. The ${findProduct('water-bullet-gun').title} is ${rupees(findProduct('water-bullet-gun').price)}. See the water gun price page.`,
+      },
+      {
+        question: 'How much is delivery?',
+        answer: `Delivery is ${deliveryFee()}, and it is free when the order reaches ${freeDeliveryOver()}. The courier is TCS or Leopards, in 2-5 days.`,
+      },
     ],
   },
   returnGiftsPage,
   dinosaurPage,
   cashOnDeliveryPage,
   under500Page,
+  ...WAVE2_PAGES,
 ];
+
+const BIRTHDAY_GIFTS = '/birthday-gifts-for-kids-pakistan';
 
 const CATEGORY_GUIDES: Record<string, string[]> = {
   'building-blocks': ['/building-blocks-toys-pakistan'],
@@ -503,14 +543,24 @@ const CATEGORY_GUIDES: Record<string, string[]> = {
     '/water-dispenser-toys-pakistan',
     '/kitchen-set-toys-pakistan',
     '/return-gifts-for-kids-pakistan',
+    '/baby-doll-toy-price-pakistan',
+    '/toy-mobile-phone-price-pakistan',
   ],
-  'dolls-figures': ['/dinosaur-toys-pakistan'],
-  vehicles: ['/rc-helicopter-price-pakistan'],
-  'bubble-water': ['/bubble-guns-pakistan', '/return-gifts-for-kids-pakistan'],
+  'dolls-figures': ['/dinosaur-toys-pakistan', '/baby-doll-toy-price-pakistan'],
+  vehicles: ['/rc-helicopter-price-pakistan', '/toy-cars-price-pakistan'],
+  'bubble-water': [
+    '/bubble-guns-pakistan',
+    '/water-gun-price-pakistan',
+    '/return-gifts-for-kids-pakistan',
+  ],
   'gadgets-music': [
     '/kids-karaoke-mic-speaker-price-pakistan',
     '/kids-mic-speaker-price-pakistan',
     '/return-gifts-for-kids-pakistan',
+    '/mini-handheld-fan-price-pakistan',
+    '/toy-mobile-phone-price-pakistan',
+    '/web-shooter-toy-price-pakistan',
+    '/dancing-cactus-toy-price-pakistan',
   ],
   games: ['/toys-price-list-pakistan'],
 };
@@ -521,6 +571,15 @@ const SHOP_GUIDES = [
   '/toys-cash-on-delivery-pakistan',
   '/toys-under-500-pakistan',
   '/toys-for-kids-pakistan',
+  '/water-gun-price-pakistan',
+  '/toy-cars-price-pakistan',
+  '/mini-handheld-fan-price-pakistan',
+  '/dancing-cactus-toy-price-pakistan',
+  '/toy-mobile-phone-price-pakistan',
+  '/baby-doll-toy-price-pakistan',
+  BIRTHDAY_GIFTS,
+  '/web-shooter-toy-price-pakistan',
+  '/bubble-guns-pakistan',
 ];
 
 function linksFor(paths: string[]): { href: string; label: string }[] {
@@ -532,7 +591,9 @@ function linksFor(paths: string[]): { href: string; label: string }[] {
 }
 
 export function categoryGuideLinks(slug: string): { href: string; label: string }[] {
-  return linksFor(CATEGORY_GUIDES[slug] ?? []);
+  const paths = [...(CATEGORY_GUIDES[slug] ?? [])];
+  if (!paths.includes(BIRTHDAY_GIFTS)) paths.push(BIRTHDAY_GIFTS);
+  return linksFor(paths);
 }
 
 export function shopGuideLinks(): { href: string; label: string }[] {
@@ -616,9 +677,12 @@ export function landingJsonLd(page: LandingPage, siteUrl: string) {
       mainEntityOfPage: pageUrl,
     });
   }
-  if (page.offerSlug) {
-    const offered = findProduct(page.offerSlug);
-    const [productNode] = productJsonLd(offered, siteUrl);
+  const offerSlugs = [...new Set([
+    ...page.productSlugs,
+    ...(page.offerSlug ? [page.offerSlug] : []),
+  ])];
+  for (const slug of offerSlugs) {
+    const [productNode] = productJsonLd(findProduct(slug), siteUrl);
     if (productNode) nodes.push(productNode);
   }
   return nodes;
