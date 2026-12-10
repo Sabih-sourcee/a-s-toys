@@ -3,7 +3,6 @@ import path from 'node:path';
 import { assertBrandCopy, assertLandingPrices, assertNoTodoPlaceholders, assertNoTrailingSlash, assertWavePricePages } from './content-checks';
 import { loadEnv } from 'vite';
 import { LANDINGS, categoryGuideLinks, guidesForProduct, landingJsonLd, landingProducts, pricesCheckedLabel, shopGuideLinks } from '../src/data/landings';
-import { POPULAR_PRICE_PATHS } from '../src/data/wave2';
 import { categorySummaries, findProduct, rupees } from '../src/lib/money';
 import { ABOUT_FEATURED_SLUGS, CATEGORIES, PRODUCTS, relatedProducts } from '../src/data/products';
 import { config } from '../src/config';
@@ -150,11 +149,7 @@ const aboutFacts = `<section><h2>About A &amp; S Toys</h2><p>${esc(SHOP.brand)} 
 const aboutFaqs = HOME_FAQS.map((faq) => `<details><summary>${esc(faq.question)}</summary><p>${esc(faq.answer)}</p></details>`).join('');
 const aboutOrder = `<h2>How to order from A &amp; S Toys</h2><ol>${ORDER_STEPS.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>`;
 const toyGuides = `<h2>Toy guides</h2><ul>${LANDINGS.filter((page) => page.path !== '/toys-for-kids-pakistan').map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>`;
-const popularPriceGuides = `<h2>Popular price guides</h2><ul>${POPULAR_PRICE_PATHS.map((guidePath) => {
-  const page = LANDINGS.find((item) => item.path === guidePath);
-  if (!page) throw new Error(`Missing popular guide ${guidePath}`);
-  return `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`;
-}).join('')}</ul>`;
+const homeGuideLinks = LANDINGS.filter((page) => page.path !== '/kids-mic-speaker-price-pakistan' && page.path !== '/toys-for-kids-pakistan');
 
 const aboutFeatured = ABOUT_FEATURED_SLUGS.map((slug) => {
   const product = PRODUCTS.find((item) => item.slug === slug);
@@ -162,19 +157,23 @@ const aboutFeatured = ABOUT_FEATURED_SLUGS.map((slug) => {
   return product;
 });
 
-const trust = `<ul>
-  <li>Call: <a href="tel:${esc(phoneTel)}">${esc(phone)}</a></li>
-  <li>WhatsApp: <a href="${esc(whatsappUrl)}">${esc(whatsappPhone)}</a></li>${address ? `\n  <li>Address: ${esc(address)}</li>` : ''}
+const trustFacts = `${address ? `\n  <li>Address: ${esc(address)}</li>` : ''}
   <li>7-day exchange: ${esc(exchangePolicy)}</li>
   <li>Delivery charges: ${esc(deliveryCharges)}</li>
-  <li>Courier: ${esc(courier)}</li>
+  <li>Courier: ${esc(courier)}</li>`;
+const trust = `<ul>
+  <li>Call: <a href="tel:${esc(phoneTel)}">${esc(phone)}</a></li>
+  <li>WhatsApp: <a href="${esc(whatsappUrl)}">${esc(whatsappPhone)}</a></li>${trustFacts}
+</ul>`;
+const homeTrust = `<ul>
+  <li>Call: <a href="tel:${esc(phoneTel)}">${esc(phone)}</a></li>${trustFacts}
 </ul>`;
 
 writePage('/', render({
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   urlPath: '/',
-  body: `<main><h1>${esc(HOME_TITLE)}</h1><ul><li>Cash on delivery across Pakistan</li><li><a href="${esc(whatsappUrl)}">WhatsApp ${esc(whatsappPhone)}</a></li><li>Karachi based</li></ul><p>${esc(HOME_DESCRIPTION)}</p><p><a href="/about">About &amp; FAQ</a></p><p><a href="/kids-mic-speaker-price-pakistan">Kids mic and speaker price in Pakistan</a></p><p><a href="/toys-for-kids-pakistan">See the full range we sell in Pakistan</a></p><p>Price guides and picks for parents in Pakistan</p>${popularPriceGuides}<h2>Toy guides</h2><ul>${LANDINGS.map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>${trust}</main>`,
+  body: `<main><h1>${esc(HOME_TITLE)}</h1><ul><li>Cash on delivery across Pakistan</li><li><a href="${esc(whatsappUrl)}">WhatsApp ${esc(whatsappPhone)}</a></li><li>Karachi based</li></ul><p>${esc(HOME_DESCRIPTION)}</p><p><a href="/about">About &amp; FAQ</a></p><p><a href="/kids-mic-speaker-price-pakistan">Kids mic and speaker price in Pakistan</a></p><p><a href="/toys-for-kids-pakistan">See the full range we sell in Pakistan</a></p><p>Price guides and picks for parents in Pakistan</p><h2>Toy guides</h2><ul>${homeGuideLinks.map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>${homeTrust}</main>`,
 }));
 
 writePage('/shop', render({

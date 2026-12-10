@@ -48,7 +48,7 @@ const bandC = [kitchen.slug, turtle.slug];
 
 export const waterGunPage: LandingPage = {
   path: '/water-gun-price-pakistan',
-  navLabel: 'water gun price in pakistan',
+  navLabel: 'Water gun price',
   title: `Water Gun Price in Pakistan from ${rupees(water.price)} | A & S Toys`,
   description: `Water gun price in Pakistan: the A & S Water Bullet Gun is ${rupees(water.price)}. Bubble guns from ${rupees(battery.price)}. Cash on delivery, ${deliveryFee()} delivery, free over ${freeDeliveryOver()}.`,
   h1: 'Water Gun Price in Pakistan',
@@ -83,7 +83,7 @@ export const waterGunPage: LandingPage = {
       links: [
         { href: `/products/${gatling.slug}`, label: gatling.title },
         { href: `/products/${battery.slug}`, label: battery.title },
-        { href: '/bubble-guns-pakistan', label: 'bubble gun price in pakistan' },
+        { href: '/bubble-guns-pakistan', label: 'Bubble gun price' },
       ],
     },
     deliverySection(),
@@ -110,7 +110,7 @@ export const waterGunPage: LandingPage = {
 
 export const toyCarsPage: LandingPage = {
   path: '/toy-cars-price-pakistan',
-  navLabel: 'toy car price in pakistan',
+  navLabel: 'Toy car price',
   title: `Toy Car Price in Pakistan from ${rupees(jeep.price)} | A & S Toys`,
   description: `Toy car and truck prices in Pakistan: friction jeep ${rupees(jeep.price)}, light and music car set ${rupees(car.price)}, construction trucks ${rupees(trucks.price)}. Cash on delivery.`,
   h1: 'Toy Cars and Trucks Price in Pakistan',
@@ -169,7 +169,7 @@ export const toyCarsPage: LandingPage = {
 
 export const fanPage: LandingPage = {
   path: '/mini-handheld-fan-price-pakistan',
-  navLabel: 'mini fan price in pakistan',
+  navLabel: 'Mini fan price',
   title: `Mini Handheld Fan Price in Pakistan - ${rupees(fan.price)} | A & S Toys`,
   description: `The ${fan.title} is ${rupees(fan.price)}. Small fan you hold in your hand. Cash on delivery, delivery across Pakistan, free over ${freeDeliveryOver()}.`,
   h1: 'Mini Handheld Fan Price in Pakistan',
@@ -234,7 +234,7 @@ export const fanPage: LandingPage = {
 
 export const cactusPage: LandingPage = {
   path: '/dancing-cactus-toy-price-pakistan',
-  navLabel: 'dancing cactus toy price in pakistan',
+  navLabel: 'Dancing cactus toy price',
   title: `Dancing Cactus Toy Price in Pakistan ${rupees(cactus.price)} | A & S Toys`,
   description: `The ${cactus.title} is ${rupees(cactus.price)}. Cactus toy with a small remote in the box. Cash on delivery across Pakistan.`,
   h1: 'Dancing Cactus Toy Price in Pakistan',
@@ -300,7 +300,7 @@ export const cactusPage: LandingPage = {
 
 export const phonePage: LandingPage = {
   path: '/toy-mobile-phone-price-pakistan',
-  navLabel: 'toy mobile price in pakistan',
+  navLabel: 'Toy mobile price',
   title: `Toy Mobile Phone Price in Pakistan - ${rupees(phone.price)} | A & S Toys`,
   description: `The ${phone.title} is ${rupees(phone.price)}. A pretend flip phone that folds open. Cash on delivery, delivery across Pakistan.`,
   h1: 'Toy Mobile Phone Price in Pakistan',
@@ -368,7 +368,7 @@ export const phonePage: LandingPage = {
 
 export const dollPage: LandingPage = {
   path: '/baby-doll-toy-price-pakistan',
-  navLabel: 'baby doll price in pakistan',
+  navLabel: 'Baby doll price',
   title: `Baby Doll Toy Price in Pakistan - ${rupees(doll.price)} | A & S Toys`,
   description: `The ${doll.title} is ${rupees(doll.price)}. Baby doll in a crawling pose, with a bottle and toy phone pictured. Cash on delivery in Pakistan.`,
   h1: 'Baby Doll Toy Price in Pakistan',
@@ -433,7 +433,7 @@ export const dollPage: LandingPage = {
 
 export const birthdayPage: LandingPage = {
   path: '/birthday-gifts-for-kids-pakistan',
-  navLabel: 'birthday gift for kids in pakistan',
+  navLabel: 'Birthday gifts for kids',
   title: `Birthday Gift for Kids in Pakistan from ${rupees(phone.price)} | A & S Toys`,
   description: `Birthday gift toys for kids in Pakistan by budget: from ${rupees(phone.price)} to ${rupees(turtle.price)}. Cash on delivery, delivery to any city, free over ${freeDeliveryOver()}.`,
   h1: 'Birthday Gifts for Kids in Pakistan',
@@ -494,7 +494,7 @@ export const birthdayPage: LandingPage = {
 
 export const webShooterPage: LandingPage = {
   path: '/web-shooter-toy-price-pakistan',
-  navLabel: 'web shooter toy price in pakistan',
+  navLabel: 'Web shooter toy price',
   title: `Web Shooter Toy Price in Pakistan - ${rupees(web.price)} | A & S Toys`,
   description: `The ${web.title} is ${rupees(web.price)}. A glove and wrist launcher in one box. Cash on delivery across Pakistan.`,
   h1: 'Web Shooter Toy Price in Pakistan',

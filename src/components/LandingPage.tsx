@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowRight, Banknote, MapPin, MessageCircle } from 'lucide-react';
 import { LANDINGS, LandingPage as Landing, landingProducts, pricesCheckedLabel } from '../data/landings';
-import { POPULAR_PRICE_PATHS } from '../data/wave2';
 import { categorySummaries, findProduct, rupees } from '../lib/money';
 import { productPhotoAlt } from '../lib/seo';
 import { config } from '../config';
@@ -239,14 +238,6 @@ const FEATURED_GUIDES = [
   { href: '/toys-for-kids-pakistan', label: 'See the full range we sell in Pakistan' },
 ] as const;
 
-function pagesForPaths(paths: readonly string[]) {
-  return paths.map((path) => {
-    const page = LANDINGS.find((item) => item.path === path);
-    if (!page) throw new Error(`Missing guide ${path}`);
-    return page;
-  });
-}
-
 function GuideChip({
   href,
   label,
@@ -289,7 +280,8 @@ const TRUST_BADGE =
   'flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border-[1.5px] border-[#182232] bg-[#EDE8DD] text-[#E84A27]';
 
 export function HomeSeoBlock({ onOpen }: { onOpen: (path: string) => void }) {
-  const popular = pagesForPaths(POPULAR_PRICE_PATHS);
+  const featuredHrefs = new Set<string>(FEATURED_GUIDES.map((guide) => guide.href));
+  const guidePages = LANDINGS.filter((page) => !featuredHrefs.has(page.path));
   return (
     <section className="bg-[#F6F3EC]" id="prefooter-seo">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14">
@@ -342,12 +334,7 @@ export function HomeSeoBlock({ onOpen }: { onOpen: (path: string) => void }) {
                 </li>
               ))}
             </ul>
-            <GuideChipGrid pages={LANDINGS} onOpen={onOpen} />
-          </div>
-
-          <div className="mt-8 border-t border-[#182232]/15 pt-8" id="popular-price-guides">
-            <h2 className="font-headline text-lg font-bold text-[#182232]">Popular price guides</h2>
-            <GuideChipGrid pages={popular} onOpen={onOpen} />
+            <GuideChipGrid pages={guidePages} onOpen={onOpen} />
           </div>
         </div>
       </div>

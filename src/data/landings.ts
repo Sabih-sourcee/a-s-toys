@@ -348,7 +348,7 @@ const upTo1000 = pricedAtMost(1000);
 
 const under500Page: LandingPage = {
   path: '/toys-under-500-pakistan',
-  navLabel: 'cheap toys in pakistan with price',
+  navLabel: 'Cheap toys in Pakistan',
   title: `Cheap Toys in Pakistan with Price from ${rupees(flipPhone.price)} | A & S Toys`,
   description: `Cheap toys in Pakistan with price: every A & S Toys item from ${rupees(flipPhone.price)} to ${rupees(upTo1000[upTo1000.length - 1].price)}, with photos. Cash on delivery, ${deliveryFee()} delivery, free over ${freeDeliveryOver()}.`,
   h1: 'Cheap Toys in Pakistan with Price',
@@ -476,7 +476,7 @@ export const LANDINGS: LandingPage[] = [
   },
   {
     path: '/bubble-guns-pakistan',
-    navLabel: 'bubble gun price in pakistan',
+    navLabel: 'Bubble gun price',
     title: `Bubble Gun Price in Pakistan from ${rupees(batteryGun.price)} | A & S Toys`,
     description: `Bubble gun price in Pakistan: Battery Bubble Gun ${rupees(batteryGun.price)}, Gatling Bubble Gun ${rupees(gatlingGun.price)}. Cash on delivery, ${deliveryFee()} delivery, free over ${freeDeliveryOver()}.`,
     h1: 'Bubble Gun Price in Pakistan',
