@@ -4,8 +4,7 @@ import { CATEGORIES } from '../data/products';
 import { BrandMark } from './BrandMark';
 import { ShopNumbers } from './ShopNumbers';
 import { WhatsAppLink } from './WhatsAppLink';
-import { LANDINGS } from '../data/landings';
-import { FOOTER_PRICE_PATHS, NEW_PRICE_PATHS } from '../data/wave2';
+import { FOOTER_PRICE_PATHS, LANDINGS, NEW_PRICE_PATHS } from '../data/landings';
 import { categoryPath } from '../lib/router';
 import { config } from '../config';
 

@@ -80,7 +80,7 @@ src/
 ├── App.tsx
 ├── index.css
 ├── types.ts
-├── data/products.ts
+├── data/products.ts          # reads content/products.json
 └── components/
     ├── BrandMark.tsx, WaveDivider.tsx
     ├── Navbar.tsx, Footer.tsx, Hero.tsx
@@ -113,7 +113,7 @@ src/
 
 1. Start here + brand PDF before grepping the whole tree.
 2. Preserve Poppins / Deep Blue / ivory / sentence-case voice.
-3. Catalog in `src/data/products.ts`; types in `src/types.ts`.
+3. Catalog in `content/products.json` (loaded by `src/data/products.ts`). Price pages in `content/landings.json`. Types in `src/types.ts`.
 4. New home sections → `src/components/` + wire in `App.tsx`.
 5. Do not introduce black page canvas or ALL CAPS headlines.
 

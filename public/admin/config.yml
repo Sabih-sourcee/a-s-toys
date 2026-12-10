@@ -1,0 +1,260 @@
+# Decap CMS for A & S Toys. Editorial workflow is off: saves commit to main.
+# GitHub will not finish OAuth on a static host. Replace base_url with the
+# origin of an OAuth proxy you run. Do not put a client id or client secret here.
+backend:
+  name: github
+  repo: Sabih-sourcee/a-s-toys
+  branch: main
+  base_url: https://as-toys-decap-oauth.vercel.app
+  auth_endpoint: auth
+  site_domain: usmanitoys.com
+
+local_backend: true
+publish_mode: simple
+
+site_url: https://usmanitoys.com
+display_url: https://usmanitoys.com
+logo_url: /images/logo.png
+media_folder: public/images/products
+public_folder: /images/products
+
+editor:
+  preview: false
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    files:
+      - name: catalog
+        label: Products
+        file: content/products.json
+        description: Name, price, image, description, and slug. A save commits this file to main. The shared order notes, stock, and the standard price questions are added when the site builds.
+        fields:
+          - name: products
+            label: Products
+            label_singular: Product
+            widget: list
+            summary: "{{fields.title}} — {{fields.slug}} — Rs {{fields.price}}"
+            collapsed: true
+            fields:
+              - label: Name
+                name: title
+                widget: string
+              - label: Slug
+                name: slug
+                widget: string
+                hint: "Public URL is /products/<slug>. Changing the slug changes that URL."
+              - label: Price (PKR)
+                name: price
+                widget: number
+                value_type: int
+                min: 0
+                hint: "Whole rupees. Landing pages that name this toy keep their own sentences. Update those sentences when this price changes, or the build check fails."
+              - label: Image
+                name: image
+                widget: image
+              - label: Gallery images
+                name: galleryImages
+                widget: list
+                required: false
+                field: { label: Image, name: image, widget: image }
+              - label: Short description
+                name: shortDescription
+                widget: text
+              - label: Description
+                name: fullDescription
+                widget: text
+                hint: "The shared Karachi delivery note is added after this text on the product page."
+              - label: Id
+                name: id
+                widget: string
+                hint: "Unique id, for example ast-023. Also used in the merchant feed."
+              - label: Category
+                name: category
+                widget: select
+                options:
+                  - { label: "A & S Building Blocks", value: "building-blocks" }
+                  - { label: "A & S Pretend Play", value: "pretend-play" }
+                  - { label: "Dolls & Figures", value: "dolls-figures" }
+                  - { label: "Vehicles", value: "vehicles" }
+                  - { label: "Bubble & Water", value: "bubble-water" }
+                  - { label: "Gadgets & Music", value: "gadgets-music" }
+                  - { label: "Games", value: "games" }
+              - label: Category name
+                name: categoryName
+                widget: string
+                hint: "Label shown on the product. Keep it aligned with the category."
+              - label: Features
+                name: features
+                widget: list
+                required: false
+                field: { label: Feature, name: feature, widget: string }
+              - label: Previous name
+                name: oldName
+                widget: string
+                required: false
+              - label: Photo alt detail
+                name: altDetail
+                widget: string
+                required: false
+              - label: Lead
+                name: lead
+                widget: text
+                required: false
+              - label: Extra questions
+                name: faqs
+                widget: list
+                required: false
+                summary: "{{fields.question}}"
+                fields:
+                  - { label: Question, name: question, widget: string }
+                  - { label: Answer, name: answer, widget: text }
+
+  - name: landings
+    label: Price and landing pages
+    label_singular: Page
+    files:
+      - name: pages
+        label: Price and landing pages
+        file: content/landings.json
+        description: Guides and price pages. Path is the public URL. Keep prices in a sentence equal to the catalog price of any product that sentence names.
+        fields:
+          - name: pages
+            label: Pages
+            label_singular: Page
+            widget: list
+            summary: "{{fields.path}} — {{fields.navLabel}}"
+            collapsed: true
+            fields:
+              - label: Path
+                name: path
+                widget: string
+                hint: "Public URL, with a leading slash and no trailing slash. Example: /toys-price-list-pakistan"
+              - label: Nav label
+                name: navLabel
+                widget: string
+              - label: Title
+                name: title
+                widget: string
+              - label: Meta description
+                name: description
+                widget: text
+              - label: Heading
+                name: h1
+                widget: string
+              - label: Kind
+                name: kind
+                widget: select
+                required: false
+                options: ["collection", "guide"]
+              - label: Intro
+                name: intro
+                widget: text
+                required: false
+              - label: Prices checked
+                name: updated
+                widget: string
+                required: false
+                hint: "Date as YYYY-MM-DD. Shown as Prices checked, and used as dateModified."
+              - label: Paragraphs
+                name: paragraphs
+                widget: list
+                required: false
+                field: { label: Paragraph, name: paragraph, widget: text }
+              - label: Product slugs
+                name: productSlugs
+                widget: list
+                required: false
+                hint: "Catalog slugs, in the order they should appear."
+                field: { label: Slug, name: slug, widget: string }
+              - label: Price table under the heading
+                name: leadPriceTable
+                widget: list
+                required: false
+                hint: "Catalog slugs. Rendered under the heading, before the intro."
+                field: { label: Slug, name: slug, widget: string }
+              - label: Offer slug
+                name: offerSlug
+                widget: string
+                required: false
+                hint: "When set, the page also emits that product's offer data."
+              - label: Related paths
+                name: related
+                widget: list
+                required: false
+                field: { label: Path, name: path, widget: string }
+              - label: Breadcrumb
+                name: breadcrumb
+                widget: list
+                required: false
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Path, name: path, widget: string }
+              - label: Questions
+                name: faqs
+                widget: list
+                required: false
+                summary: "{{fields.question}}"
+                fields:
+                  - { label: Question, name: question, widget: string }
+                  - { label: Answer, name: answer, widget: text }
+              - label: Sections
+                name: sections
+                widget: list
+                required: false
+                summary: "{{fields.heading}}"
+                collapsed: true
+                fields:
+                  - { label: Heading, name: heading, widget: string }
+                  - label: Paragraphs
+                    name: paragraphs
+                    widget: list
+                    required: false
+                    field: { label: Paragraph, name: paragraph, widget: text }
+                  - label: List
+                    name: list
+                    widget: list
+                    required: false
+                    field: { label: Item, name: item, widget: string }
+                  - label: Product slugs
+                    name: productSlugs
+                    widget: list
+                    required: false
+                    field: { label: Slug, name: slug, widget: string }
+                  - label: Price table slugs
+                    name: priceTable
+                    widget: list
+                    required: false
+                    hint: "Rendered as Product, Price, and link from the catalog."
+                    field: { label: Slug, name: slug, widget: string }
+                  - label: Category cards
+                    name: categoryCards
+                    widget: boolean
+                    required: false
+                    default: false
+                  - label: Links
+                    name: links
+                    widget: list
+                    required: false
+                    fields:
+                      - { label: Label, name: label, widget: string }
+                      - { label: Href, name: href, widget: string }
+                  - label: Table
+                    name: table
+                    widget: object
+                    required: false
+                    fields:
+                      - { label: Caption, name: caption, widget: string }
+                      - label: Columns
+                        name: columns
+                        widget: list
+                        field: { label: Column, name: column, widget: string }
+                      - label: Rows
+                        name: rows
+                        widget: list
+                        fields:
+                          - label: Cells
+                            name: cells
+                            widget: list
+                            field: { label: Cell, name: cell, widget: string }

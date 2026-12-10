@@ -1,0 +1,48 @@
+# Push to main: install, build, upload dist/ to Hostinger public_html.
+# Secrets (repository Settings → Secrets and variables → Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Do not put those values in the repo.
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Build and upload dist
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload dist to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: public_html/
+          # false: do not wipe public_html. A true value deletes excluded files too.
+          dangerous-clean-slate: false
+          # exclude skips both upload and delete. merchant-feed.tsv stays on the server.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            merchant-feed.tsv
+            **/merchant-feed.tsv

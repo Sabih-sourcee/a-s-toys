@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { LANDINGS, landingProducts } from '../src/data/landings';
 import { PRODUCTS } from '../src/data/products';
-import { POPULAR_PRICE_PATHS } from '../src/data/wave2';
+import { POPULAR_PRICE_PATHS } from '../src/data/landings';
 import { rupees } from '../src/lib/money';
 
 const SHOP_AMOUNTS = new Set([250, 300, 3500]);
