@@ -9,12 +9,18 @@ export const BRAND = 'A & S Toys';
 const lowestCatalogPrice = Math.min(...PRODUCTS.map((product) => product.price));
 const highestCatalogPrice = Math.max(...PRODUCTS.map((product) => product.price));
 
-export function productTitle(product: Pick<Product, 'title' | 'price'>): string {
+export function productTitle(product: Pick<Product, 'title' | 'price' | 'slug'>): string {
+  if (product.slug === 'duck-slide-track') {
+    return `Duck Slide Toy Price in Pakistan - ${rupees(product.price)} | ${BRAND}`;
+  }
   return `${product.title} | ${rupees(product.price)} | Price in Pakistan | Cash on Delivery`;
 }
 
 /** Price-led sentence. Used even when a product record has no seoDescription. */
-export function productDescription(product: Pick<Product, 'title' | 'price'>): string {
+export function productDescription(product: Pick<Product, 'title' | 'price' | 'slug'>): string {
+  if (product.slug === 'duck-slide-track') {
+    return `Duck slide toy price in Pakistan: the ${product.title} is ${rupees(product.price)}. Cash on delivery from ${BRAND}, with delivery across Pakistan.`;
+  }
   return `${product.title} is ${rupees(product.price)}. Cash on delivery from ${BRAND} in Karachi, with delivery across Pakistan in 2-5 days.`;
 }
 

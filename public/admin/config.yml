@@ -168,6 +168,12 @@ collections:
                 required: false
                 hint: "Catalog slugs, in the order they should appear."
                 field: { label: Slug, name: slug, widget: string }
+              - label: Price table under the heading
+                name: leadPriceTable
+                widget: list
+                required: false
+                hint: "Catalog slugs. Rendered under the heading, before the intro."
+                field: { label: Slug, name: slug, widget: string }
               - label: Offer slug
                 name: offerSlug
                 widget: string

@@ -366,8 +366,8 @@
     {
       "path": "/toys-price-list-pakistan",
       "navLabel": "Toys price list",
-      "title": "Toys Price List in Pakistan 2026 from Rs 300 | A & S Toys",
-      "description": "Full A & S Toys price list from Rs 300 to Rs 2,300, plus what kitchen sets, blocks, RC toys, bubble guns and dolls usually cost in Pakistan in November 2026.",
+      "title": "Toys Price in Pakistan 2026 | From Rs 300 | A & S Toys",
+      "description": "Toys price in Pakistan for 2026: the A & S Toys list runs from Rs 300 to Rs 2,300. Cash on delivery, with delivery across Pakistan.",
       "h1": "Toys Price List in Pakistan (November 2026)",
       "kind": "collection",
       "updated": "2026-11-04",
@@ -668,8 +668,8 @@
     {
       "path": "/rc-helicopter-price-pakistan",
       "navLabel": "RC helicopter price",
-      "title": "Helicopter Toy Price in Pakistan - RC Helicopter Rs 960 | Cash on Delivery",
-      "description": "The A & S RC Flying Helicopter Toy is Rs 960. Cash on delivery from A & S Toys in Karachi. Delivery across Pakistan in 2-5 days.",
+      "title": "Helicopter Toy Price in Pakistan - Rs 960 | A & S Toys",
+      "description": "Helicopter toy price in Pakistan: the A & S RC Flying Helicopter Toy is Rs 960. Cash on delivery from A & S Toys, with delivery across Pakistan.",
       "h1": "RC Helicopter Price in Pakistan",
       "kind": "guide",
       "updated": "2026-11-27",
@@ -1276,8 +1276,8 @@
     {
       "path": "/building-blocks-toys-pakistan",
       "navLabel": "Building blocks price",
-      "title": "Building Blocks Price in Pakistan from Rs 600 | Cash on Delivery | A & S Toys",
-      "description": "The A & S Building Blocks Set with Carry Case is Rs 600. The A & S Big Building Blocks Set in Mesh Bag is Rs 1,200. Cash on delivery from A & S Toys.",
+      "title": "Blocks Price in Pakistan from Rs 600 | A & S Toys",
+      "description": "Blocks price in Pakistan from Rs 600 for the carry case and Rs 1,200 for the mesh bag. Cash on delivery from A & S Toys.",
       "h1": "Building Blocks Price in Pakistan",
       "kind": "guide",
       "updated": "2026-11-27",
@@ -1443,8 +1443,8 @@
     {
       "path": "/toys-online-karachi",
       "navLabel": "Toys online in Karachi",
-      "title": "Toys Online in Karachi from Rs 300 | Cash on Delivery | A & S Toys",
-      "description": "Toys online in Karachi from Rs 300 with cash on delivery from A & S Toys. Delivery across Pakistan in 2-5 days.",
+      "title": "Toy Shop Karachi Online, Toys from Rs 300 | A & S Toys",
+      "description": "Toy shop Karachi online: order toys from Rs 300 with cash on delivery. A & S Toys delivers across Pakistan. No walk-in address is listed.",
       "h1": "Toys online in Karachi",
       "kind": "collection",
       "updated": "2026-11-26",
@@ -1510,16 +1510,24 @@
     },
     {
       "path": "/bubble-guns-pakistan",
-      "navLabel": "Bubble guns",
-      "title": "Bubble Guns in Pakistan from Rs 500 | Cash on Delivery | A & S Toys",
-      "description": "The A & S Battery Bubble Gun with Solution is Rs 500. The A & S Gatling Bubble Gun for Kids is Rs 550. Cash on delivery from A & S Toys in Karachi.",
-      "h1": "Bubble guns in Pakistan",
+      "navLabel": "Bubble gun price",
+      "title": "Bubble Gun Price in Pakistan from Rs 500 | A & S Toys",
+      "description": "Bubble gun price in Pakistan: Battery Bubble Gun Rs 500, Gatling Bubble Gun Rs 550. Cash on delivery, Rs 250 delivery, free over Rs 3,500.",
+      "h1": "Bubble Gun Price in Pakistan",
       "kind": "collection",
-      "updated": "2026-11-26",
+      "updated": "2026-12-09",
       "productSlugs": [
         "gatling-bubble-gun",
         "battery-bubble-gun"
       ],
+      "leadPriceTable": [
+        "gatling-bubble-gun",
+        "battery-bubble-gun"
+      ],
+      "related": [
+        "/water-gun-price-pakistan"
+      ],
+      "intro": "The bubble gun price in Pakistan is Rs 500 for the A & S Battery Bubble Gun with Solution. The A & S Gatling Bubble Gun for Kids is Rs 550. The A & S Water Bullet Gun Toy is Rs 750, not a bubble gun. Delivery is Rs 250, and it is free over Rs 3,500.",
       "paragraphs": [
         "A & S Toys is the maker’s own name for the guns on this page. Two bubble guns are in the A & S Toys catalog, and both are on this page. They are the A & S Gatling Bubble Gun for Kids and the A & S Battery Bubble Gun with Solution. A third toy in the Bubble and Water category, the A & S Water Bullet Gun Toy, is not a bubble gun on the record, so it is not listed here. The shop is in Karachi and ships nationwide across Pakistan. Payment on the website is cash on delivery. A delivery charge applies, and delivery is free when the order total reaches Rs 3,500. The courier named by the shop is TCS/Leopards. The exchange note is a 7-day replacement for transit damage. There is no walk-in address. Both guns are plastic. Shop prices are from Rs 300. The catalog does not give an age range, so check the box for the age grade.",
         "The A & S Gatling Bubble Gun for Kids is a multi-barrel bubble gun in a colorful window box. The record says several barrels. It does not give a number, so this page does not invent one. Photos show the box and the gun held in a hand with bubbles. That is the bubble play the photos support. The feature list is the multi-barrel gun and the colorful window box. The record does not pack a bubble-solution bottle with this gun. Do not assume a bottle is in the gatling set just because the other gun has one.",
@@ -1547,6 +1555,18 @@
         {
           "question": "How do I order?",
           "answer": "Order on the product page. Payment on the website is cash on delivery. A & S Toys ships nationwide from Karachi. Delivery is free when the order total reaches Rs 3,500. Prices are from Rs 300."
+        },
+        {
+          "question": "What is the bubble gun price in Pakistan?",
+          "answer": "The A & S Battery Bubble Gun is Rs 500. The A & S Gatling Bubble Gun for Kids is Rs 550, with cash on delivery."
+        },
+        {
+          "question": "Is there a water gun as well?",
+          "answer": "Yes, but it is not a bubble gun. The A & S Water Bullet Gun Toy is Rs 750. See the water gun price page."
+        },
+        {
+          "question": "How much is delivery?",
+          "answer": "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days."
         }
       ]
     },
@@ -1586,7 +1606,8 @@
         "/toys-under-500-pakistan",
         "/toys-cash-on-delivery-pakistan",
         "/toys-price-list-pakistan",
-        "/toys-online-karachi"
+        "/toys-online-karachi",
+        "/birthday-gifts-for-kids-pakistan"
       ],
       "intro": "Return gifts for kids in Pakistan on this page are single toys from the catalog, from Rs 300, with cash on delivery. There is no walk-in address and no return-gift bundle. Wholesale questions go to the contact page or WhatsApp. Check the age on the box.",
       "sections": [
@@ -1875,20 +1896,29 @@
     },
     {
       "path": "/toys-under-500-pakistan",
-      "navLabel": "Toys under Rs 500",
-      "title": "Toys Under Rs 500 in Pakistan | Cash on Delivery | A & S Toys",
-      "description": "Toys under Rs 500 at A & S Toys: flip phone Rs 300, dispensers Rs 380 and Rs 390, fan Rs 440, jeep and bubble gun Rs 500. Cash on delivery.",
-      "h1": "Toys under Rs 500 in Pakistan",
+      "navLabel": "Cheap toys in Pakistan",
+      "title": "Cheap Toys in Pakistan with Price from Rs 300 | A & S Toys",
+      "description": "Cheap toys in Pakistan with price: every A & S Toys item from Rs 300 to Rs 1,000, with photos. Cash on delivery, Rs 250 delivery, free over Rs 3,500.",
+      "h1": "Cheap Toys in Pakistan with Price",
       "kind": "collection",
-      "updated": "2026-11-26",
+      "updated": "2026-12-09",
       "paragraphs": [],
       "productSlugs": [
         "toy-flip-phone",
         "mini-water-dispenser-toy",
         "kitchen-water-dispenser",
         "mini-handheld-fan",
+        "battery-bubble-gun",
         "friction-off-road-vehicle",
-        "battery-bubble-gun"
+        "gatling-bubble-gun",
+        "animal-water-dispenser",
+        "building-blocks-play-set",
+        "web-shooter-glove-set",
+        "dinosaur-figure-set",
+        "water-bullet-gun",
+        "light-music-car-set",
+        "rc-flying-helicopter-toy",
+        "friction-construction-trucks"
       ],
       "breadcrumb": [
         {
@@ -1905,7 +1935,7 @@
         "/toys-cash-on-delivery-pakistan",
         "/toys-price-list-pakistan"
       ],
-      "intro": "Six toys in the catalog are at or under Rs 500, with cash on delivery. The lowest is Rs 300. Delivery is Rs 250 unless the order reaches Rs 3,500.",
+      "intro": "Cheap toys in Pakistan with price start at Rs 300 for the A & S Toy Flip Phone for Kids, with cash on delivery. This page lists every catalog toy through Rs 1,000. One table is at or under Rs 500. The next runs from Rs 500 to Rs 1,000. Some other shops sell single small toys for less.",
       "sections": [
         {
           "heading": "The six toys",
@@ -1919,6 +1949,25 @@
             "mini-handheld-fan",
             "friction-off-road-vehicle",
             "battery-bubble-gun"
+          ]
+        },
+        {
+          "heading": "Toys from Rs 500 to Rs 1,000",
+          "paragraphs": [
+            "This table is every catalog toy from Rs 500 through Rs 1,000, sorted by price. The Rs 500 toys are also in the table above."
+          ],
+          "priceTable": [
+            "battery-bubble-gun",
+            "friction-off-road-vehicle",
+            "gatling-bubble-gun",
+            "animal-water-dispenser",
+            "building-blocks-play-set",
+            "web-shooter-glove-set",
+            "dinosaur-figure-set",
+            "water-bullet-gun",
+            "light-music-car-set",
+            "rc-flying-helicopter-toy",
+            "friction-construction-trucks"
           ]
         },
         {
@@ -1942,12 +1991,860 @@
       ],
       "faqs": [
         {
-          "question": "Which toys are at or under Rs 500?",
-          "answer": "The A & S Toy Flip Phone for Kids is Rs 300. The A & S Mini Water Dispenser Toy is Rs 380. The A & S Kitchen Water Dispenser Toy is Rs 390. The A & S Mini Handheld Fan for Kids is Rs 440. The A & S Friction Off-Road Jeep Toy is Rs 500. The A & S Battery Bubble Gun with Solution is Rs 500."
+          "question": "What are the cheapest toys at A & S Toys?",
+          "answer": "The A & S Toy Flip Phone for Kids is Rs 300. The Mini Water Dispenser Toy is Rs 380, the Kitchen Water Dispenser Toy is Rs 390 and the Mini Handheld Fan is Rs 440."
         },
         {
-          "question": "Is delivery included in a Rs 300 toy?",
-          "answer": "No. The A & S Toy Flip Phone for Kids is Rs 300. Delivery is Rs 250 unless the order reaches Rs 3,500."
+          "question": "Are these the cheapest toys in Pakistan?",
+          "answer": "No. Some shops sell single small toys for less. A & S Toys sells boxed toys from Rs 300, with cash on delivery and photos of each pack."
+        },
+        {
+          "question": "Can I get free delivery on cheap toys?",
+          "answer": "Delivery is Rs 250 and it is free when the order reaches Rs 3,500, so several cheap toys in one order can reach free delivery."
+        },
+        {
+          "question": "Can I pay cash on delivery?",
+          "answer": "Yes. Checkout also lists JazzCash, EasyPaisa and bank transfer."
+        }
+      ]
+    },
+    {
+      "path": "/water-gun-price-pakistan",
+      "navLabel": "Water gun price",
+      "title": "Water Gun Price in Pakistan from Rs 750 | A & S Toys",
+      "description": "Water gun price in Pakistan: the A & S Water Bullet Gun is Rs 750. Bubble guns from Rs 500. Cash on delivery, Rs 250 delivery, free over Rs 3,500.",
+      "h1": "Water Gun Price in Pakistan",
+      "kind": "guide",
+      "updated": "2026-12-09",
+      "paragraphs": [],
+      "productSlugs": [
+        "water-bullet-gun",
+        "gatling-bubble-gun",
+        "battery-bubble-gun"
+      ],
+      "offerSlug": "water-bullet-gun",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Bubble & Water",
+          "path": "/category/bubble-water"
+        },
+        {
+          "name": "Water gun price",
+          "path": "/water-gun-price-pakistan"
+        }
+      ],
+      "related": [
+        "/bubble-guns-pakistan",
+        "/toys-under-500-pakistan",
+        "/birthday-gifts-for-kids-pakistan"
+      ],
+      "intro": "The water gun price in Pakistan for the A & S Water Bullet Gun Toy is Rs 750, with cash on delivery. The Gatling Bubble Gun is Rs 550 if you want bubbles. The Battery Bubble Gun is Rs 500. This page lists those three catalog prices. You pay the rider when the parcel arrives. There is no walk-in shop.",
+      "sections": [
+        {
+          "heading": "Price",
+          "paragraphs": [
+            "The A & S Water Bullet Gun Toy is Rs 750.",
+            "The listing calls it a water bullet gun. It is not a bubble gun."
+          ],
+          "priceTable": [
+            "water-bullet-gun",
+            "gatling-bubble-gun",
+            "battery-bubble-gun"
+          ]
+        },
+        {
+          "heading": "Water bullet gun or bubble gun",
+          "paragraphs": [
+            "The A & S Gatling Bubble Gun for Kids is Rs 550.",
+            "The A & S Battery Bubble Gun with Solution is Rs 500.",
+            "Pick a bubble gun if you want bubbles. Pick the water bullet gun if that is the name on the box you want."
+          ],
+          "links": [
+            {
+              "href": "/products/gatling-bubble-gun",
+              "label": "A & S Gatling Bubble Gun for Kids"
+            },
+            {
+              "href": "/products/battery-bubble-gun",
+              "label": "A & S Battery Bubble Gun with Solution"
+            },
+            {
+              "href": "/bubble-guns-pakistan",
+              "label": "Bubble gun price"
+            }
+          ]
+        },
+        {
+          "heading": "Delivery and cash on delivery",
+          "paragraphs": [
+            "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days.",
+            "If a toy is damaged in transit, the shop note is a 7-day replacement for transit damage. You can pay by cash on delivery, JazzCash, EasyPaisa, or bank transfer."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the water gun price in Pakistan at A & S Toys?",
+          "answer": "The A & S Water Bullet Gun Toy is Rs 750. You can pay cash on delivery."
+        },
+        {
+          "question": "Is the water bullet gun a bubble gun?",
+          "answer": "No. The listing calls it a water bullet gun. If you want bubbles, see the Gatling Bubble Gun (Rs 550) or the Battery Bubble Gun (Rs 500)."
+        },
+        {
+          "question": "How much water does it hold?",
+          "answer": "The listing does not state a water capacity or a pellet count. Message WhatsApp 0314 3814591 and we will check the pack before you order."
+        },
+        {
+          "question": "How much is delivery?",
+          "answer": "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days."
+        }
+      ]
+    },
+    {
+      "path": "/toy-cars-price-pakistan",
+      "navLabel": "Toy car price",
+      "title": "Toy Car Price in Pakistan from Rs 500 | A & S Toys",
+      "description": "Toy car and truck prices in Pakistan: friction jeep Rs 500, light and music car set Rs 950, construction trucks Rs 1,000. Cash on delivery.",
+      "h1": "Toy Cars and Trucks Price in Pakistan",
+      "kind": "guide",
+      "updated": "2026-12-09",
+      "paragraphs": [],
+      "productSlugs": [
+        "friction-off-road-vehicle",
+        "light-music-car-set",
+        "friction-construction-trucks"
+      ],
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Vehicles",
+          "path": "/category/vehicles"
+        },
+        {
+          "name": "Toy car price",
+          "path": "/toy-cars-price-pakistan"
+        }
+      ],
+      "related": [
+        "/toys-under-500-pakistan",
+        "/rc-helicopter-price-pakistan",
+        "/birthday-gifts-for-kids-pakistan"
+      ],
+      "intro": "The toy car price in Pakistan is Rs 500 for the A & S Friction Off-Road Jeep Toy, with cash on delivery. The A & S Light & Music Car Toy Set is Rs 950. The A & S Friction Construction Trucks Toy Set is Rs 1,000. Single friction cars from other shops can cost less than Rs 500.",
+      "sections": [
+        {
+          "heading": "Price",
+          "paragraphs": [
+            "The A & S Friction Off-Road Jeep Toy is Rs 500.",
+            "The A & S Light & Music Car Toy Set is Rs 950.",
+            "The A & S Friction Construction Trucks Toy Set is Rs 1,000.",
+            "Single friction cars from other shops can cost less than Rs 500. This table is only the A & S Toys catalog."
+          ],
+          "priceTable": [
+            "friction-off-road-vehicle",
+            "light-music-car-set",
+            "friction-construction-trucks"
+          ]
+        },
+        {
+          "heading": "What the listings say",
+          "paragraphs": [
+            "The Off-Road Jeep and the Construction Trucks are sold as friction toys for push play. The listing for the Jeep does not list a motor or a remote.",
+            "The car set pack shows lights and music. The listing does not state how many cars are in the box.",
+            "The truck set is construction toy trucks in a window box. The listing does not state how many trucks are in the box.",
+            "Message WhatsApp 0314 3814591 and we will check the pack before you order."
+          ]
+        },
+        {
+          "heading": "Delivery and cash on delivery",
+          "paragraphs": [
+            "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days.",
+            "If a toy is damaged in transit, the shop note is a 7-day replacement for transit damage. You can pay by cash on delivery, JazzCash, EasyPaisa, or bank transfer."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the toy car price in Pakistan at A & S Toys?",
+          "answer": "Toy vehicles start at Rs 500 for the Friction Off-Road Jeep Toy. The Light & Music Car Toy Set is Rs 950 and the Friction Construction Trucks Toy Set is Rs 1,000."
+        },
+        {
+          "question": "Which of these are friction toys?",
+          "answer": "The Off-Road Jeep and the Construction Trucks are sold as friction toys for push play. The listing for the Jeep does not list a motor or remote."
+        },
+        {
+          "question": "How many cars or trucks are in each box?",
+          "answer": "The listing does not state the count for the car set or the truck set. Message WhatsApp 0314 3814591 before you order if you need the number."
+        },
+        {
+          "question": "How much is delivery?",
+          "answer": "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days."
+        }
+      ]
+    },
+    {
+      "path": "/mini-handheld-fan-price-pakistan",
+      "navLabel": "Mini fan price",
+      "title": "Mini Handheld Fan Price in Pakistan - Rs 440 | A & S Toys",
+      "description": "The A & S Mini Handheld Fan for Kids is Rs 440. Small fan you hold in your hand. Cash on delivery, delivery across Pakistan, free over Rs 3,500.",
+      "h1": "Mini Handheld Fan Price in Pakistan",
+      "kind": "guide",
+      "updated": "2026-12-09",
+      "paragraphs": [],
+      "productSlugs": [
+        "mini-handheld-fan",
+        "toy-flip-phone",
+        "web-shooter-glove-set",
+        "dancing-cactus-toy"
+      ],
+      "offerSlug": "mini-handheld-fan",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Gadgets & Music",
+          "path": "/category/gadgets-music"
+        },
+        {
+          "name": "Mini handheld fan price",
+          "path": "/mini-handheld-fan-price-pakistan"
+        }
+      ],
+      "related": [
+        "/toy-mobile-phone-price-pakistan",
+        "/web-shooter-toy-price-pakistan",
+        "/dancing-cactus-toy-price-pakistan"
+      ],
+      "intro": "The mini handheld fan price in Pakistan is Rs 440 for the A & S Mini Handheld Fan for Kids, with cash on delivery. It is a small fan you hold in your hand, packed in a blister. A & S Toys delivers it across Pakistan. The listing does not say how the fan is powered.",
+      "sections": [
+        {
+          "heading": "Price",
+          "paragraphs": [
+            "The A & S Mini Handheld Fan for Kids is Rs 440. You can pay cash on delivery."
+          ],
+          "priceTable": [
+            "mini-handheld-fan"
+          ],
+          "productSlugs": [
+            "mini-handheld-fan"
+          ]
+        },
+        {
+          "heading": "More from this category",
+          "paragraphs": [
+            "These three are other toys in Gadgets and Music.",
+            "The A & S Toy Flip Phone for Kids is Rs 300.",
+            "The A & S Web Shooter Glove Set for Kids is Rs 600.",
+            "The A & S Dancing Cactus Toy with Remote is Rs 1,100."
+          ],
+          "productSlugs": [
+            "toy-flip-phone",
+            "web-shooter-glove-set",
+            "dancing-cactus-toy"
+          ],
+          "links": [
+            {
+              "href": "/products/toy-flip-phone",
+              "label": "A & S Toy Flip Phone for Kids"
+            },
+            {
+              "href": "/products/web-shooter-glove-set",
+              "label": "A & S Web Shooter Glove Set for Kids"
+            },
+            {
+              "href": "/products/dancing-cactus-toy",
+              "label": "A & S Dancing Cactus Toy with Remote"
+            },
+            {
+              "href": "/category/gadgets-music",
+              "label": "Gadgets and Music"
+            }
+          ]
+        },
+        {
+          "heading": "Delivery and cash on delivery",
+          "paragraphs": [
+            "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days.",
+            "If a toy is damaged in transit, the shop note is a 7-day replacement for transit damage. You can pay by cash on delivery, JazzCash, EasyPaisa, or bank transfer."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the mini handheld fan price in Pakistan?",
+          "answer": "The A & S Mini Handheld Fan for Kids is Rs 440, with cash on delivery."
+        },
+        {
+          "question": "Does it run on batteries or a charger?",
+          "answer": "The listing does not say how it is powered or how strong the airflow is. Message WhatsApp 0314 3814591 and we will check the pack before you order."
+        },
+        {
+          "question": "How is it packed?",
+          "answer": "In a blister pack. The product page has photos of the front, back and side."
+        },
+        {
+          "question": "How much is delivery?",
+          "answer": "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days."
+        }
+      ]
+    },
+    {
+      "path": "/dancing-cactus-toy-price-pakistan",
+      "navLabel": "Dancing cactus toy price",
+      "title": "Dancing Cactus Toy Price in Pakistan Rs 1,100 | A & S Toys",
+      "description": "The A & S Dancing Cactus Toy with Remote is Rs 1,100. Cactus toy with a small remote in the box. Cash on delivery across Pakistan.",
+      "h1": "Dancing Cactus Toy Price in Pakistan",
+      "kind": "guide",
+      "updated": "2026-12-09",
+      "paragraphs": [],
+      "productSlugs": [
+        "dancing-cactus-toy",
+        "karaoke-speaker-set",
+        "toy-flip-phone",
+        "mini-handheld-fan"
+      ],
+      "offerSlug": "dancing-cactus-toy",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Gadgets & Music",
+          "path": "/category/gadgets-music"
+        },
+        {
+          "name": "Dancing cactus price",
+          "path": "/dancing-cactus-toy-price-pakistan"
+        }
+      ],
+      "related": [
+        "/kids-karaoke-mic-speaker-price-pakistan",
+        "/mini-handheld-fan-price-pakistan",
+        "/toy-mobile-phone-price-pakistan"
+      ],
+      "intro": "The dancing cactus toy price in Pakistan is Rs 1,100 for the A & S Dancing Cactus Toy with Remote, with cash on delivery. The box shows a cactus toy with a small remote. Other shops list a similar toy from about Rs 650 to Rs 1,299. The catalog price on this page stays Rs 1,100.",
+      "sections": [
+        {
+          "heading": "Price",
+          "paragraphs": [
+            "The A & S Dancing Cactus Toy with Remote is Rs 1,100. You can pay cash on delivery.",
+            "The box shows a small remote with the cactus."
+          ],
+          "priceTable": [
+            "dancing-cactus-toy"
+          ],
+          "productSlugs": [
+            "dancing-cactus-toy"
+          ]
+        },
+        {
+          "heading": "More from this category",
+          "paragraphs": [
+            "These three are other toys in Gadgets and Music.",
+            "The A & S Karaoke Speaker Set with 2 Mics is Rs 1,200.",
+            "The A & S Toy Flip Phone for Kids is Rs 300.",
+            "The A & S Mini Handheld Fan for Kids is Rs 440."
+          ],
+          "productSlugs": [
+            "karaoke-speaker-set",
+            "toy-flip-phone",
+            "mini-handheld-fan"
+          ],
+          "links": [
+            {
+              "href": "/products/karaoke-speaker-set",
+              "label": "A & S Karaoke Speaker Set with 2 Mics"
+            },
+            {
+              "href": "/products/toy-flip-phone",
+              "label": "A & S Toy Flip Phone for Kids"
+            },
+            {
+              "href": "/products/mini-handheld-fan",
+              "label": "A & S Mini Handheld Fan for Kids"
+            },
+            {
+              "href": "/category/gadgets-music",
+              "label": "Gadgets and Music"
+            }
+          ]
+        },
+        {
+          "heading": "Delivery and cash on delivery",
+          "paragraphs": [
+            "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days.",
+            "If a toy is damaged in transit, the shop note is a 7-day replacement for transit damage. You can pay by cash on delivery, JazzCash, EasyPaisa, or bank transfer."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the dancing cactus toy price in Pakistan?",
+          "answer": "The A & S Dancing Cactus Toy with Remote is Rs 1,100, with cash on delivery."
+        },
+        {
+          "question": "Does it come with a remote?",
+          "answer": "The box shows a small remote with the cactus. The product is listed as A & S Dancing Cactus Toy with Remote."
+        },
+        {
+          "question": "What songs does it play and what batteries does it need?",
+          "answer": "The listing does not state songs, volume or battery size. Message WhatsApp 0314 3814591 and we will check the pack before you order."
+        },
+        {
+          "question": "How much is delivery?",
+          "answer": "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days."
+        }
+      ]
+    },
+    {
+      "path": "/toy-mobile-phone-price-pakistan",
+      "navLabel": "Toy mobile price",
+      "title": "Toy Mobile Phone Price in Pakistan - Rs 300 | A & S Toys",
+      "description": "The A & S Toy Flip Phone for Kids is Rs 300. A pretend flip phone that folds open. Cash on delivery, delivery across Pakistan.",
+      "h1": "Toy Mobile Phone Price in Pakistan",
+      "kind": "guide",
+      "updated": "2026-12-09",
+      "paragraphs": [],
+      "productSlugs": [
+        "toy-flip-phone",
+        "mini-handheld-fan",
+        "web-shooter-glove-set",
+        "dancing-cactus-toy",
+        "karaoke-speaker-set"
+      ],
+      "offerSlug": "toy-flip-phone",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Gadgets & Music",
+          "path": "/category/gadgets-music"
+        },
+        {
+          "name": "Toy mobile price",
+          "path": "/toy-mobile-phone-price-pakistan"
+        }
+      ],
+      "related": [
+        "/mini-handheld-fan-price-pakistan",
+        "/web-shooter-toy-price-pakistan",
+        "/toys-under-500-pakistan"
+      ],
+      "intro": "The toy mobile phone price in Pakistan is Rs 300 for the A & S Toy Flip Phone for Kids, with cash on delivery. It is a pretend flip phone that folds open. It does not make real calls. A & S Toys delivers the phone across Pakistan. The listing does not name any sounds or a battery size.",
+      "sections": [
+        {
+          "heading": "Price",
+          "paragraphs": [
+            "The A & S Toy Flip Phone for Kids is Rs 300. You can pay cash on delivery.",
+            "It is a pretend flip-style phone. It does not make real calls."
+          ],
+          "priceTable": [
+            "toy-flip-phone"
+          ],
+          "productSlugs": [
+            "toy-flip-phone"
+          ]
+        },
+        {
+          "heading": "More from this category",
+          "paragraphs": [
+            "These are the other toys in Gadgets and Music.",
+            "The A & S Mini Handheld Fan for Kids is Rs 440.",
+            "The A & S Web Shooter Glove Set for Kids is Rs 600.",
+            "The A & S Dancing Cactus Toy with Remote is Rs 1,100.",
+            "The A & S Karaoke Speaker Set with 2 Mics is Rs 1,200."
+          ],
+          "productSlugs": [
+            "mini-handheld-fan",
+            "web-shooter-glove-set",
+            "dancing-cactus-toy",
+            "karaoke-speaker-set"
+          ],
+          "links": [
+            {
+              "href": "/products/mini-handheld-fan",
+              "label": "A & S Mini Handheld Fan for Kids"
+            },
+            {
+              "href": "/products/web-shooter-glove-set",
+              "label": "A & S Web Shooter Glove Set for Kids"
+            },
+            {
+              "href": "/products/dancing-cactus-toy",
+              "label": "A & S Dancing Cactus Toy with Remote"
+            },
+            {
+              "href": "/products/karaoke-speaker-set",
+              "label": "A & S Karaoke Speaker Set with 2 Mics"
+            },
+            {
+              "href": "/category/gadgets-music",
+              "label": "Gadgets and Music"
+            }
+          ]
+        },
+        {
+          "heading": "Delivery and cash on delivery",
+          "paragraphs": [
+            "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days.",
+            "If a toy is damaged in transit, the shop note is a 7-day replacement for transit damage. You can pay by cash on delivery, JazzCash, EasyPaisa, or bank transfer."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the toy mobile phone price in Pakistan?",
+          "answer": "The A & S Toy Flip Phone for Kids is Rs 300, with cash on delivery."
+        },
+        {
+          "question": "Does it make real calls?",
+          "answer": "No. It is a pretend flip-style phone."
+        },
+        {
+          "question": "What sounds does it make?",
+          "answer": "The listing does not name any sounds or a battery size. Message WhatsApp 0314 3814591 and we will check the pack before you order."
+        },
+        {
+          "question": "How much is delivery?",
+          "answer": "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days."
+        }
+      ]
+    },
+    {
+      "path": "/baby-doll-toy-price-pakistan",
+      "navLabel": "Baby doll price",
+      "title": "Baby Doll Toy Price in Pakistan - Rs 1,200 | A & S Toys",
+      "description": "The A & S Crawling Baby Doll Toy is Rs 1,200. Baby doll in a crawling pose, with a bottle and toy phone pictured. Cash on delivery in Pakistan.",
+      "h1": "Baby Doll Toy Price in Pakistan",
+      "kind": "guide",
+      "updated": "2026-12-09",
+      "paragraphs": [],
+      "productSlugs": [
+        "crawling-baby-doll",
+        "dinosaur-figure-set",
+        "duck-slide-track",
+        "toy-flip-phone"
+      ],
+      "offerSlug": "crawling-baby-doll",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Dolls & Figures",
+          "path": "/category/dolls-figures"
+        },
+        {
+          "name": "Baby doll price",
+          "path": "/baby-doll-toy-price-pakistan"
+        }
+      ],
+      "related": [
+        "/dinosaur-toys-pakistan",
+        "/toy-mobile-phone-price-pakistan",
+        "/birthday-gifts-for-kids-pakistan"
+      ],
+      "intro": "The baby doll toy price in Pakistan is Rs 1,200 for the A & S Crawling Baby Doll Toy, with cash on delivery. The open pack shows the baby doll, a bottle, and a small toy phone, in a pink window box. The doll is shown in a crawling pose.",
+      "sections": [
+        {
+          "heading": "Price",
+          "paragraphs": [
+            "The A & S Crawling Baby Doll Toy is Rs 1,200. You can pay cash on delivery."
+          ],
+          "priceTable": [
+            "crawling-baby-doll"
+          ],
+          "productSlugs": [
+            "crawling-baby-doll"
+          ]
+        },
+        {
+          "heading": "Dolls & Figures",
+          "paragraphs": [
+            "The Dolls and Figures shelf has two other toys.",
+            "The A & S Dinosaur Figure Set for Kids is Rs 700.",
+            "The A & S Duck Slide Track Toy is Rs 1,100.",
+            "The pack pictures a small toy phone. That phone is not a separate catalog toy. The A & S Toy Flip Phone for Kids is a separate pretend phone at Rs 300."
+          ],
+          "productSlugs": [
+            "dinosaur-figure-set",
+            "duck-slide-track",
+            "toy-flip-phone"
+          ],
+          "links": [
+            {
+              "href": "/products/dinosaur-figure-set",
+              "label": "A & S Dinosaur Figure Set for Kids"
+            },
+            {
+              "href": "/products/duck-slide-track",
+              "label": "A & S Duck Slide Track Toy"
+            },
+            {
+              "href": "/products/toy-flip-phone",
+              "label": "A & S Toy Flip Phone for Kids"
+            },
+            {
+              "href": "/category/dolls-figures",
+              "label": "Dolls and Figures"
+            }
+          ]
+        },
+        {
+          "heading": "Delivery and cash on delivery",
+          "paragraphs": [
+            "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days.",
+            "If a toy is damaged in transit, the shop note is a 7-day replacement for transit damage. You can pay by cash on delivery, JazzCash, EasyPaisa, or bank transfer."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the baby doll toy price in Pakistan?",
+          "answer": "The A & S Crawling Baby Doll Toy is Rs 1,200, with cash on delivery."
+        },
+        {
+          "question": "What comes in the pack?",
+          "answer": "The open pack shows the baby doll, a bottle and a small toy phone, in a pink window box."
+        },
+        {
+          "question": "Does the doll crawl by itself or make sounds?",
+          "answer": "The listing does not say that the doll crawls on its own or makes a sound. It is shown in a crawling pose. Message WhatsApp 0314 3814591 if you want the pack checked first."
+        },
+        {
+          "question": "How much is delivery?",
+          "answer": "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days."
+        }
+      ]
+    },
+    {
+      "path": "/birthday-gifts-for-kids-pakistan",
+      "navLabel": "Birthday gifts for kids",
+      "title": "Birthday Gift for Kids in Pakistan from Rs 300 | A & S Toys",
+      "description": "Birthday gift toys for kids in Pakistan by budget: from Rs 300 to Rs 2,300. Cash on delivery, delivery to any city, free over Rs 3,500.",
+      "h1": "Birthday Gifts for Kids in Pakistan",
+      "kind": "guide",
+      "updated": "2026-12-09",
+      "paragraphs": [],
+      "productSlugs": [
+        "toy-flip-phone",
+        "mini-water-dispenser-toy",
+        "kitchen-water-dispenser",
+        "mini-handheld-fan",
+        "friction-off-road-vehicle",
+        "battery-bubble-gun",
+        "dinosaur-figure-set",
+        "rc-flying-helicopter-toy",
+        "light-music-car-set",
+        "dancing-cactus-toy",
+        "karaoke-speaker-set",
+        "crawling-baby-doll",
+        "kitchen-play-set",
+        "hungry-turtle-game"
+      ],
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Birthday gifts",
+          "path": "/birthday-gifts-for-kids-pakistan"
+        }
+      ],
+      "related": [
+        "/return-gifts-for-kids-pakistan",
+        "/toys-under-500-pakistan",
+        "/toys-price-list-pakistan"
+      ],
+      "intro": "A birthday gift for kids in Pakistan starts at Rs 300 for the A & S Toy Flip Phone for Kids. The A & S Hungry Turtle Game for Kids is Rs 2,300. Delivery goes to any city in Pakistan. It costs Rs 250, and it is free over Rs 3,500, with cash on delivery.",
+      "sections": [
+        {
+          "heading": "Under Rs 600",
+          "paragraphs": [
+            "These are boxed toys under Rs 600. The price beside each name is the catalog price."
+          ],
+          "priceTable": [
+            "toy-flip-phone",
+            "mini-water-dispenser-toy",
+            "kitchen-water-dispenser",
+            "mini-handheld-fan",
+            "friction-off-road-vehicle",
+            "battery-bubble-gun"
+          ]
+        },
+        {
+          "heading": "Rs 600 to Rs 1,200",
+          "paragraphs": [
+            "These toys sit in the middle of the catalog, from the dinosaur set through the baby doll."
+          ],
+          "priceTable": [
+            "dinosaur-figure-set",
+            "rc-flying-helicopter-toy",
+            "light-music-car-set",
+            "dancing-cactus-toy",
+            "karaoke-speaker-set",
+            "crawling-baby-doll"
+          ]
+        },
+        {
+          "heading": "Over Rs 1,200",
+          "paragraphs": [
+            "The A & S Kitchen Set for Kids with Stove & Oven is Rs 1,400.",
+            "The A & S Hungry Turtle Game for Kids is Rs 2,300."
+          ],
+          "priceTable": [
+            "kitchen-play-set",
+            "hungry-turtle-game"
+          ]
+        },
+        {
+          "heading": "Delivery and cash on delivery",
+          "paragraphs": [
+            "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days.",
+            "If a toy is damaged in transit, the shop note is a 7-day replacement for transit damage. You can pay by cash on delivery, JazzCash, EasyPaisa, or bank transfer."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is a good birthday gift toy under Rs 1,000?",
+          "answer": "From the A & S Toys range: the Dinosaur Figure Set (Rs 700), the RC Flying Helicopter Toy (Rs 960), the Light & Music Car Toy Set (Rs 950) or the Toy Flip Phone (Rs 300)."
+        },
+        {
+          "question": "Can you deliver a gift to another city?",
+          "answer": "Yes. A & S Toys delivers across Pakistan. Put the receiver's address at checkout. Delivery is Rs 250 and free when the order reaches Rs 3,500, in 2-5 days."
+        },
+        {
+          "question": "Can I pay cash on delivery for a gift?",
+          "answer": "Yes. Checkout also lists JazzCash, EasyPaisa and bank transfer."
+        },
+        {
+          "question": "What if the toy is damaged in transit?",
+          "answer": "The shop note is a 7-day replacement for transit damage. Send photos on WhatsApp 0314 3814591."
+        }
+      ]
+    },
+    {
+      "path": "/web-shooter-toy-price-pakistan",
+      "navLabel": "Web shooter toy price",
+      "title": "Web Shooter Toy Price in Pakistan - Rs 600 | A & S Toys",
+      "description": "The A & S Web Shooter Glove Set for Kids is Rs 600. A glove and wrist launcher in one box. Cash on delivery across Pakistan.",
+      "h1": "Web Shooter Toy Price in Pakistan",
+      "kind": "guide",
+      "updated": "2026-12-09",
+      "paragraphs": [],
+      "productSlugs": [
+        "web-shooter-glove-set",
+        "toy-flip-phone",
+        "mini-handheld-fan",
+        "dancing-cactus-toy"
+      ],
+      "offerSlug": "web-shooter-glove-set",
+      "breadcrumb": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Gadgets & Music",
+          "path": "/category/gadgets-music"
+        },
+        {
+          "name": "Web shooter price",
+          "path": "/web-shooter-toy-price-pakistan"
+        }
+      ],
+      "related": [
+        "/mini-handheld-fan-price-pakistan",
+        "/toy-mobile-phone-price-pakistan",
+        "/dancing-cactus-toy-price-pakistan"
+      ],
+      "intro": "The web shooter toy price in Pakistan is Rs 600 for the A & S Web Shooter Glove Set for Kids, with cash on delivery. The box is a glove and a wrist launcher packed together. The box shows the glove on a hand. A & S Toys does not claim any licence for this set.",
+      "sections": [
+        {
+          "heading": "Price",
+          "paragraphs": [
+            "The A & S Web Shooter Glove Set for Kids is Rs 600. You can pay cash on delivery.",
+            "A glove and a wrist launcher are packed together. The box shows the glove on a hand."
+          ],
+          "priceTable": [
+            "web-shooter-glove-set"
+          ],
+          "productSlugs": [
+            "web-shooter-glove-set"
+          ]
+        },
+        {
+          "heading": "More from this category",
+          "paragraphs": [
+            "These three are other toys in Gadgets and Music.",
+            "The A & S Toy Flip Phone for Kids is Rs 300.",
+            "The A & S Mini Handheld Fan for Kids is Rs 440.",
+            "The A & S Dancing Cactus Toy with Remote is Rs 1,100."
+          ],
+          "productSlugs": [
+            "toy-flip-phone",
+            "mini-handheld-fan",
+            "dancing-cactus-toy"
+          ],
+          "links": [
+            {
+              "href": "/products/toy-flip-phone",
+              "label": "A & S Toy Flip Phone for Kids"
+            },
+            {
+              "href": "/products/mini-handheld-fan",
+              "label": "A & S Mini Handheld Fan for Kids"
+            },
+            {
+              "href": "/products/dancing-cactus-toy",
+              "label": "A & S Dancing Cactus Toy with Remote"
+            },
+            {
+              "href": "/category/gadgets-music",
+              "label": "Gadgets and Music"
+            }
+          ]
+        },
+        {
+          "heading": "Delivery and cash on delivery",
+          "paragraphs": [
+            "Delivery is Rs 250, and it is free when the order reaches Rs 3,500. The courier is TCS or Leopards, in 2-5 days.",
+            "If a toy is damaged in transit, the shop note is a 7-day replacement for transit damage. You can pay by cash on delivery, JazzCash, EasyPaisa, or bank transfer."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the web shooter toy price in Pakistan?",
+          "answer": "The A & S Web Shooter Glove Set for Kids is Rs 600, with cash on delivery."
+        },
+        {
+          "question": "What is in the box?",
+          "answer": "A glove and a wrist launcher packed together. The box shows the glove on a hand."
+        },
+        {
+          "question": "What does the launcher shoot and does it need batteries?",
+          "answer": "The listing does not say what it shoots or whether it needs batteries. Message WhatsApp 0314 3814591 and we will check the pack before you order."
+        },
+        {
+          "question": "Is it sold as a licensed character product?",
+          "answer": "We do not claim any licence. It is sold as the A & S Web Shooter Glove Set for Kids."
         }
       ]
     }

@@ -42,6 +42,8 @@ export interface LandingPage {
   breadcrumb?: { name: string; path: string }[];
   /** Catalog slug. When set, the page also emits that product's Product/Offer JSON-LD. */
   offerSlug?: string;
+  /** Price table rendered under the H1, before the long body, so prices sit above the fold. */
+  leadPriceTable?: string[];
 }
 
 type CmsRow = string[] | { cells?: string[] };
@@ -93,6 +95,7 @@ function loadLandings(): LandingPage[] {
       paragraphs: page.paragraphs ?? [],
       faqs: page.faqs ?? [],
       productSlugs: page.productSlugs ?? [],
+      leadPriceTable: filled(page.leadPriceTable),
       sections: page.sections?.map(normalizeSection),
     };
   });
@@ -101,20 +104,66 @@ function loadLandings(): LandingPage[] {
 /** Price and guide pages. Editors change content/landings.json (or /admin). */
 export const LANDINGS: LandingPage[] = loadLandings();
 
+/** Price pages checked in the build. Same set as the December 2026 guides. */
+export const POPULAR_PRICE_PATHS = [
+  '/water-gun-price-pakistan',
+  '/toy-cars-price-pakistan',
+  '/mini-handheld-fan-price-pakistan',
+  '/toys-under-500-pakistan',
+  '/dancing-cactus-toy-price-pakistan',
+  '/toy-mobile-phone-price-pakistan',
+  '/baby-doll-toy-price-pakistan',
+  '/birthday-gifts-for-kids-pakistan',
+  '/web-shooter-toy-price-pakistan',
+  '/bubble-guns-pakistan',
+];
+
+/** Guides added in the December 2026 price wave. */
+export const NEW_PRICE_PATHS = [
+  '/water-gun-price-pakistan',
+  '/toy-cars-price-pakistan',
+  '/mini-handheld-fan-price-pakistan',
+  '/dancing-cactus-toy-price-pakistan',
+  '/toy-mobile-phone-price-pakistan',
+  '/baby-doll-toy-price-pakistan',
+  '/birthday-gifts-for-kids-pakistan',
+  '/web-shooter-toy-price-pakistan',
+];
+
+/** Footer keeps the older guides and adds four of the new price pages. */
+export const FOOTER_PRICE_PATHS = [
+  '/water-gun-price-pakistan',
+  '/toy-cars-price-pakistan',
+  '/birthday-gifts-for-kids-pakistan',
+  '/dancing-cactus-toy-price-pakistan',
+];
+
+const BIRTHDAY_GIFTS = '/birthday-gifts-for-kids-pakistan';
+
 const CATEGORY_GUIDES: Record<string, string[]> = {
   'building-blocks': ['/building-blocks-toys-pakistan'],
   'pretend-play': [
     '/water-dispenser-toys-pakistan',
     '/kitchen-set-toys-pakistan',
     '/return-gifts-for-kids-pakistan',
+    '/baby-doll-toy-price-pakistan',
+    '/toy-mobile-phone-price-pakistan',
   ],
-  'dolls-figures': ['/dinosaur-toys-pakistan'],
-  vehicles: ['/rc-helicopter-price-pakistan'],
-  'bubble-water': ['/bubble-guns-pakistan', '/return-gifts-for-kids-pakistan'],
+  'dolls-figures': ['/dinosaur-toys-pakistan', '/baby-doll-toy-price-pakistan'],
+  vehicles: ['/rc-helicopter-price-pakistan', '/toy-cars-price-pakistan'],
+  'bubble-water': [
+    '/bubble-guns-pakistan',
+    '/water-gun-price-pakistan',
+    '/return-gifts-for-kids-pakistan',
+  ],
   'gadgets-music': [
     '/kids-karaoke-mic-speaker-price-pakistan',
     '/kids-mic-speaker-price-pakistan',
     '/return-gifts-for-kids-pakistan',
+    '/mini-handheld-fan-price-pakistan',
+    '/toy-mobile-phone-price-pakistan',
+    '/web-shooter-toy-price-pakistan',
+    '/dancing-cactus-toy-price-pakistan',
   ],
   games: ['/toys-price-list-pakistan'],
 };
@@ -125,6 +174,15 @@ const SHOP_GUIDES = [
   '/toys-cash-on-delivery-pakistan',
   '/toys-under-500-pakistan',
   '/toys-for-kids-pakistan',
+  '/water-gun-price-pakistan',
+  '/toy-cars-price-pakistan',
+  '/mini-handheld-fan-price-pakistan',
+  '/dancing-cactus-toy-price-pakistan',
+  '/toy-mobile-phone-price-pakistan',
+  '/baby-doll-toy-price-pakistan',
+  BIRTHDAY_GIFTS,
+  '/web-shooter-toy-price-pakistan',
+  '/bubble-guns-pakistan',
 ];
 
 function linksFor(paths: string[]): { href: string; label: string }[] {
@@ -136,7 +194,9 @@ function linksFor(paths: string[]): { href: string; label: string }[] {
 }
 
 export function categoryGuideLinks(slug: string): { href: string; label: string }[] {
-  return linksFor(CATEGORY_GUIDES[slug] ?? []);
+  const paths = [...(CATEGORY_GUIDES[slug] ?? [])];
+  if (!paths.includes(BIRTHDAY_GIFTS)) paths.push(BIRTHDAY_GIFTS);
+  return linksFor(paths);
 }
 
 export function shopGuideLinks(): { href: string; label: string }[] {
@@ -220,9 +280,12 @@ export function landingJsonLd(page: LandingPage, siteUrl: string) {
       mainEntityOfPage: pageUrl,
     });
   }
-  if (page.offerSlug) {
-    const offered = findProduct(page.offerSlug);
-    const [productNode] = productJsonLd(offered, siteUrl);
+  const offerSlugs = [...new Set([
+    ...page.productSlugs,
+    ...(page.offerSlug ? [page.offerSlug] : []),
+  ])];
+  for (const slug of offerSlugs) {
+    const [productNode] = productJsonLd(findProduct(slug), siteUrl);
     if (productNode) nodes.push(productNode);
   }
   return nodes;

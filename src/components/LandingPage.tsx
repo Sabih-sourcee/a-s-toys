@@ -1,7 +1,56 @@
 import React from 'react';
+import { ArrowRight, Banknote, MapPin, MessageCircle } from 'lucide-react';
 import { LANDINGS, LandingPage as Landing, landingProducts, pricesCheckedLabel } from '../data/landings';
 import { categorySummaries, findProduct, rupees } from '../lib/money';
 import { productPhotoAlt } from '../lib/seo';
+import { config } from '../config';
+import { WhatsAppLink } from './WhatsAppLink';
+
+function CatalogPriceTable({
+  slugs,
+  onOpenProduct,
+}: {
+  slugs: string[];
+  onOpenProduct: (slug: string) => void;
+}) {
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <table className="w-full text-sm border border-[#DCD7CC]">
+        <caption className="text-left text-xs text-[#5A6270] mb-2">A &amp; S Toys prices from the catalog</caption>
+        <thead className="bg-[#EDE8DD]">
+          <tr>
+            <th className="text-left p-2 font-headline">Product</th>
+            <th className="text-left p-2 font-headline">Price</th>
+            <th className="text-left p-2 font-headline">Page</th>
+          </tr>
+        </thead>
+        <tbody>
+          {slugs.map((slug) => {
+            const product = findProduct(slug);
+            return (
+              <tr key={slug}>
+                <td className="p-2 border-t border-[#DCD7CC]">{product.title}</td>
+                <td className="p-2 border-t border-[#DCD7CC]">{rupees(product.price)}</td>
+                <td className="p-2 border-t border-[#DCD7CC]">
+                  <a
+                    href={`/products/${product.slug}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      onOpenProduct(product.slug);
+                    }}
+                    className="font-headline font-bold text-[#0F3D9C] hover:text-[#E84A27]"
+                  >
+                    View
+                  </a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 interface LandingPageProps {
   page: Landing;
@@ -40,6 +89,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onOpenProduct, o
       <h1 className="font-headline text-3xl sm:text-4xl font-extrabold text-[#182232] tracking-[-0.03em]">
         {page.h1}
       </h1>
+      {page.leadPriceTable ? <CatalogPriceTable slugs={page.leadPriceTable} onOpenProduct={onOpenProduct} /> : null}
       {page.intro ? (
         <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#211F1C]">{page.intro}</p>
       ) : null}
@@ -88,41 +138,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onOpenProduct, o
             </div>
           ) : null}
           {section.priceTable ? (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full text-sm border border-[#DCD7CC]">
-                <caption className="text-left text-xs text-[#5A6270] mb-2">A &amp; S Toys prices from the catalog</caption>
-                <thead className="bg-[#EDE8DD]">
-                  <tr>
-                    <th className="text-left p-2 font-headline">Product</th>
-                    <th className="text-left p-2 font-headline">Price</th>
-                    <th className="text-left p-2 font-headline">Page</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {section.priceTable.map((slug) => {
-                    const product = findProduct(slug);
-                    return (
-                      <tr key={slug}>
-                        <td className="p-2 border-t border-[#DCD7CC]">{product.title}</td>
-                        <td className="p-2 border-t border-[#DCD7CC]">{rupees(product.price)}</td>
-                        <td className="p-2 border-t border-[#DCD7CC]">
-                          <a
-                            href={`/products/${product.slug}`}
-                            onClick={(event) => {
-                              event.preventDefault();
-                              onOpenProduct(product.slug);
-                            }}
-                            className="font-headline font-bold text-[#0F3D9C] hover:text-[#E84A27]"
-                          >
-                            View
-                          </a>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <CatalogPriceTable slugs={section.priceTable} onOpenProduct={onOpenProduct} />
           ) : null}
           {section.productSlugs?.map((slug) => {
             const product = findProduct(slug);
@@ -216,6 +232,115 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onOpenProduct, o
     </article>
   );
 };
+
+const FEATURED_GUIDES = [
+  { href: '/kids-mic-speaker-price-pakistan', label: 'Kids mic and speaker price in Pakistan' },
+  { href: '/toys-for-kids-pakistan', label: 'See the full range we sell in Pakistan' },
+] as const;
+
+function GuideChip({
+  href,
+  label,
+  onOpen,
+}: {
+  href: string;
+  label: string;
+  onOpen: (path: string) => void;
+}) {
+  return (
+    <a
+      href={href}
+      onClick={(event) => openLink(event, href, onOpen)}
+      className="flex h-full min-h-[44px] cursor-pointer items-center rounded-[6px] border-[1.5px] border-[#182232] bg-[#EDE8DD] px-3 py-2 font-headline text-sm font-bold leading-snug text-[#182232] break-words hover:text-[#E84A27]"
+    >
+      {label}
+    </a>
+  );
+}
+
+function GuideChipGrid({
+  pages,
+  onOpen,
+}: {
+  pages: { path: string; navLabel: string }[];
+  onOpen: (path: string) => void;
+}) {
+  return (
+    <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      {pages.map((page) => (
+        <li key={page.path} className="min-w-0">
+          <GuideChip href={page.path} label={page.navLabel} onOpen={onOpen} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const TRUST_BADGE =
+  'flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border-[1.5px] border-[#182232] bg-[#EDE8DD] text-[#E84A27]';
+
+export function HomeSeoBlock({ onOpen }: { onOpen: (path: string) => void }) {
+  const featuredHrefs = new Set<string>(FEATURED_GUIDES.map((guide) => guide.href));
+  const guidePages = LANDINGS.filter((page) => !featuredHrefs.has(page.path));
+  return (
+    <section className="bg-[#F6F3EC]" id="prefooter-seo">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14">
+        <div className="min-w-0 border-[1.5px] border-[#182232] rounded-[6px] p-6 sm:p-10 shadow-[0px_3px_0px_#182232]">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+            <li className="flex min-w-0 items-center gap-3">
+              <span className={TRUST_BADGE}>
+                <Banknote aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+              </span>
+              <span className="min-w-0 font-headline text-sm font-bold leading-snug text-[#182232]">
+                Cash on delivery across Pakistan
+              </span>
+            </li>
+            <li className="flex min-w-0 items-center gap-3">
+              <WhatsAppLink className="group flex w-full min-w-0 items-center gap-3">
+                <span className={TRUST_BADGE}>
+                  <MessageCircle aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+                </span>
+                <span className="min-w-0 font-headline text-sm font-bold leading-snug text-[#182232] group-hover:text-[#E84A27]">
+                  WhatsApp {config.whatsappPhone}
+                </span>
+              </WhatsAppLink>
+            </li>
+            <li className="flex min-w-0 items-center gap-3">
+              <span className={TRUST_BADGE}>
+                <MapPin aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+              </span>
+              <span className="min-w-0 font-headline text-sm font-bold leading-snug text-[#182232]">Karachi based</span>
+            </li>
+          </ul>
+
+          <div className="mt-8 border-t border-[#182232]/15 pt-8" id="toy-guides">
+            <h2 className="font-headline text-[20px] sm:text-[24px] font-extrabold text-[#182232] tracking-[-0.03em]">
+              Toy guides
+            </h2>
+            <p className="font-body text-sm text-[#5A6270] mt-1.5 leading-relaxed">
+              Price guides and picks for parents in Pakistan
+            </p>
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {FEATURED_GUIDES.map((guide) => (
+                <li key={guide.href} className="min-w-0">
+                  <a
+                    href={guide.href}
+                    onClick={(event) => openLink(event, guide.href, onOpen)}
+                    className="btn-secondary flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm"
+                  >
+                    <span className="min-w-0 break-words">{guide.label}</span>
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <GuideChipGrid pages={guidePages} onOpen={onOpen} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function GuideLinks({ onOpen, hubOnly = false }: { onOpen: (path: string) => void; hubOnly?: boolean }) {
   const pages = hubOnly
