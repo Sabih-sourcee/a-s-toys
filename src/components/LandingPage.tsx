@@ -1,8 +1,11 @@
 import React from 'react';
+import { ArrowRight, Banknote, MapPin, MessageCircle } from 'lucide-react';
 import { LANDINGS, LandingPage as Landing, landingProducts, pricesCheckedLabel } from '../data/landings';
 import { POPULAR_PRICE_PATHS } from '../data/wave2';
 import { categorySummaries, findProduct, rupees } from '../lib/money';
 import { productPhotoAlt } from '../lib/seo';
+import { config } from '../config';
+import { WhatsAppLink } from './WhatsAppLink';
 
 function CatalogPriceTable({
   slugs,
@@ -231,31 +234,123 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onOpenProduct, o
   );
 };
 
-export function PopularPriceGuides({ onOpen }: { onOpen: (path: string) => void }) {
-  const pages = POPULAR_PRICE_PATHS.map((path) => {
+const FEATURED_GUIDES = [
+  { href: '/kids-mic-speaker-price-pakistan', label: 'Kids mic and speaker price in Pakistan' },
+  { href: '/toys-for-kids-pakistan', label: 'See the full range we sell in Pakistan' },
+] as const;
+
+function pagesForPaths(paths: readonly string[]) {
+  return paths.map((path) => {
     const page = LANDINGS.find((item) => item.path === path);
-    if (!page) throw new Error(`Missing popular guide ${path}`);
+    if (!page) throw new Error(`Missing guide ${path}`);
     return page;
   });
+}
+
+function GuideChip({
+  href,
+  label,
+  onOpen,
+}: {
+  href: string;
+  label: string;
+  onOpen: (path: string) => void;
+}) {
   return (
-    <section className="border-t border-[#DCD7CC] pt-8" id="popular-price-guides">
-      <h2 className="font-headline text-lg font-bold text-[#182232]">Popular price guides</h2>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-        {pages.map((page) => (
-          <li key={page.path}>
-            <a
-              href={page.path}
-              onClick={(event) => {
-                event.preventDefault();
-                onOpen(page.path);
-              }}
-              className="text-[#5A6270] hover:text-[#E84A27]"
-            >
-              {page.navLabel}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <a
+      href={href}
+      onClick={(event) => openLink(event, href, onOpen)}
+      className="flex h-full min-h-[44px] cursor-pointer items-center rounded-[6px] border-[1.5px] border-[#182232] bg-[#EDE8DD] px-3 py-2 font-headline text-sm font-bold leading-snug text-[#182232] break-words hover:text-[#E84A27]"
+    >
+      {label}
+    </a>
+  );
+}
+
+function GuideChipGrid({
+  pages,
+  onOpen,
+}: {
+  pages: { path: string; navLabel: string }[];
+  onOpen: (path: string) => void;
+}) {
+  return (
+    <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      {pages.map((page) => (
+        <li key={page.path} className="min-w-0">
+          <GuideChip href={page.path} label={page.navLabel} onOpen={onOpen} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const TRUST_BADGE =
+  'flex h-10 w-10 shrink-0 items-center justify-center rounded-[6px] border-[1.5px] border-[#182232] bg-[#EDE8DD] text-[#E84A27]';
+
+export function HomeSeoBlock({ onOpen }: { onOpen: (path: string) => void }) {
+  const popular = pagesForPaths(POPULAR_PRICE_PATHS);
+  return (
+    <section className="bg-[#F6F3EC]" id="prefooter-seo">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14">
+        <div className="min-w-0 border-[1.5px] border-[#182232] rounded-[6px] p-6 sm:p-10 shadow-[0px_3px_0px_#182232]">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+            <li className="flex min-w-0 items-center gap-3">
+              <span className={TRUST_BADGE}>
+                <Banknote aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+              </span>
+              <span className="min-w-0 font-headline text-sm font-bold leading-snug text-[#182232]">
+                Cash on delivery across Pakistan
+              </span>
+            </li>
+            <li className="flex min-w-0 items-center gap-3">
+              <WhatsAppLink className="group flex w-full min-w-0 items-center gap-3">
+                <span className={TRUST_BADGE}>
+                  <MessageCircle aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+                </span>
+                <span className="min-w-0 font-headline text-sm font-bold leading-snug text-[#182232] group-hover:text-[#E84A27]">
+                  WhatsApp {config.whatsappPhone}
+                </span>
+              </WhatsAppLink>
+            </li>
+            <li className="flex min-w-0 items-center gap-3">
+              <span className={TRUST_BADGE}>
+                <MapPin aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+              </span>
+              <span className="min-w-0 font-headline text-sm font-bold leading-snug text-[#182232]">Karachi based</span>
+            </li>
+          </ul>
+
+          <div className="mt-8 border-t border-[#182232]/15 pt-8" id="toy-guides">
+            <h2 className="font-headline text-[20px] sm:text-[24px] font-extrabold text-[#182232] tracking-[-0.03em]">
+              Toy guides
+            </h2>
+            <p className="font-body text-sm text-[#5A6270] mt-1.5 leading-relaxed">
+              Price guides and picks for parents in Pakistan
+            </p>
+            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {FEATURED_GUIDES.map((guide) => (
+                <li key={guide.href} className="min-w-0">
+                  <a
+                    href={guide.href}
+                    onClick={(event) => openLink(event, guide.href, onOpen)}
+                    className="btn-secondary flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm"
+                  >
+                    <span className="min-w-0 break-words">{guide.label}</span>
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <GuideChipGrid pages={LANDINGS} onOpen={onOpen} />
+          </div>
+
+          <div className="mt-8 border-t border-[#182232]/15 pt-8" id="popular-price-guides">
+            <h2 className="font-headline text-lg font-bold text-[#182232]">Popular price guides</h2>
+            <GuideChipGrid pages={popular} onOpen={onOpen} />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

@@ -8,7 +8,7 @@ import { ToddlersEarlyYears } from './components/ToddlersEarlyYears';
 import { Guarantees } from './components/Guarantees';
 import { Newsletter } from './components/Newsletter';
 import { Footer } from './components/Footer';
-import { GuideLinks, LandingPage, PopularPriceGuides } from './components/LandingPage';
+import { HomeSeoBlock, LandingPage } from './components/LandingPage';
 import { landingByPath, landingJsonLd } from './data/landings';
 import { CartDrawer } from './components/CartDrawer';
 import { ProductPage } from './components/ProductPage';
@@ -370,27 +370,7 @@ export default function App() {
               onShopClick={() => navigateToShop('all')}
             />
 
-            <section className="bg-[#F6F3EC] border-t border-[#DCD7CC]">
-              <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-3">
-                <p className="text-sm leading-relaxed text-[#211F1C]">
-                  A &amp; S Toys serves Karachi and delivers across Pakistan. Order with cash on delivery or on WhatsApp. No walk-in address is listed.
-                </p>
-                <p className="text-sm text-[#211F1C]">
-                  <a href="/kids-mic-speaker-price-pakistan" onClick={(event) => { event.preventDefault(); navigate('/kids-mic-speaker-price-pakistan'); }} className="font-headline font-bold text-[#0F3D9C] hover:text-[#E84A27]">
-                    Kids mic and speaker price in Pakistan
-                  </a>
-                </p>
-                <p className="text-sm text-[#211F1C]">
-                  <a href="/toys-for-kids-pakistan" onClick={(event) => { event.preventDefault(); navigate('/toys-for-kids-pakistan'); }} className="font-headline font-bold text-[#0F3D9C] hover:text-[#E84A27]">
-                    See the full range we sell in Pakistan
-                  </a>
-                </p>
-              </div>
-            </section>
-
-            <PopularPriceGuides onOpen={(path) => navigate(path)} />
-
-            <GuideLinks onOpen={(path) => navigate(path)} hubOnly />
+            <HomeSeoBlock onOpen={(path) => navigate(path)} />
 
             <Newsletter />
           </>
