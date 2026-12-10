@@ -5,7 +5,7 @@ backend:
   name: github
   repo: Sabih-sourcee/a-s-toys
   branch: main
-  base_url: https://oauth.invalid
+  base_url: https://as-toys-decap-oauth.vercel.app
   auth_endpoint: auth
   site_domain: usmanitoys.com
 
