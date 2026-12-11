@@ -36,7 +36,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: public_html/
+          server-dir: domains/usmanitoys.com/public_html/
           # false: do not wipe public_html. A true value deletes excluded files too.
           dangerous-clean-slate: false
           # exclude skips both upload and delete. merchant-feed.tsv stays on the server.
