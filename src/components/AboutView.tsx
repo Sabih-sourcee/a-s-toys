@@ -36,7 +36,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onShopClick, onOpenProduct
             About A &amp; S Toys Shop, Karachi
           </h1>
           <p className="font-body text-base text-[#5A6270] mt-3 leading-relaxed">
-            A &amp; S Toys is a toy shop in Karachi that sells its own A &amp; S toys online and delivers them across Pakistan. There is no walk-in counter. Shop prices are from Rs 300.
+            A &amp; S Toys is an online store in Karachi that sells its own A &amp; S toys and delivers them to your door across Pakistan. Shop prices are from Rs 300.
           </p>
           <div className="mt-6 text-left text-sm leading-relaxed text-[#211F1C]">
             <h2 className="font-headline text-lg font-bold text-[#182232]">Who we are</h2>

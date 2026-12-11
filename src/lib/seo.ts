@@ -99,7 +99,7 @@ export const ABOUT_DESCRIPTION =
 
 export const HOME_TITLE = `A & S Toys | Toys Online in Karachi & Pakistan from ${rupees(lowestCatalogPrice)} | Cash on Delivery`;
 export const HOME_DESCRIPTION =
-  `A & S Toys serves Karachi and delivers across Pakistan. Order toys online from ${rupees(lowestCatalogPrice)} with cash on delivery, in 2-5 days. No walk-in address is listed.`;
+  `A & S Toys is an online store in Karachi with home delivery across Pakistan. Order toys from ${rupees(lowestCatalogPrice)} with cash on delivery, in 2-5 days.`;
 
 export const SHOP_TITLE = `All Toys Price in Pakistan from ${rupees(lowestCatalogPrice)} | Cash on Delivery | ${BRAND}`;
 export const SHOP_DESCRIPTION =
@@ -108,7 +108,7 @@ export const SHOP_H1 = `All Toys Price in Pakistan from ${rupees(lowestCatalogPr
 
 export const CONTACT_TITLE = 'Contact and Wholesale | A & S Toys Pakistan';
 export const CONTACT_DESCRIPTION =
-  'A & S Toys serves Karachi and delivers across Pakistan. Order by cash on delivery or WhatsApp. Wholesale inquiries welcome. No walk-in address is listed.';
+  'A & S Toys is an online store in Karachi with home delivery across Pakistan. Order by cash on delivery or WhatsApp. Wholesale inquiries welcome.';
 export const CONTACT_H1 = 'Wholesale & brand inquiries';
 
 export const RETURN_POLICY_H1 = 'Return policy';
@@ -383,7 +383,7 @@ export function organizationId(siteUrl: string): string {
   return `${siteUrl.replace(/\/+$/, '')}/#organization`;
 }
 
-/** One linked graph for every page. OnlineStore, not LocalBusiness. No street address. */
+/** One linked graph for every page. OnlineStore, not LocalBusiness. PostalAddress is city and country only. */
 export function organizationJsonLd(siteUrl: string) {
   const origin = siteUrl.replace(/\/+$/, '');
   const id = organizationId(siteUrl);
@@ -497,7 +497,7 @@ export function shopJsonLd(siteUrl: string, products: { title: string; slug: str
   ];
 }
 
-/** Home > Contact. No street address and no LocalBusiness. */
+/** Home > Contact. OnlineStore only. PostalAddress is city and country only. */
 export function contactJsonLd(siteUrl: string) {
   return [
     breadcrumbJsonLd(siteUrl, [
