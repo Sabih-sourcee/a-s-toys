@@ -27,7 +27,7 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick }) => {
           Precision play. Built to last.
         </h1>
         <p className="mt-4 font-body text-sm sm:text-base text-[#F6F3EC]/90 max-w-xl leading-relaxed">
-          Serving Karachi, with cash on delivery and WhatsApp ordering. Play sets, vehicles, and pretend-play toys, delivered across Pakistan. No walk-in address is listed.
+          Online store with home delivery across Pakistan. Serving Karachi, with cash on delivery and WhatsApp ordering for play sets, vehicles, and pretend-play toys.
         </p>
 
         <button

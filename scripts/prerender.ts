@@ -121,7 +121,7 @@ function render(opts: { title: string; description: string; urlPath: string; bod
 
   html = html.replace('</head>', `    ${head}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${opts.body}</div>`);
-  const noscript = `<noscript><p>${esc(SHOP.brand)} is a toy shop in ${esc(SHOP.city)}, ${esc(SHOP.country)}. ${esc(SHOP.noWalkIn)} Call ${esc(SHOP.phone)}. WhatsApp ${esc(SHOP.whatsapp)}. Email ${esc(SHOP.email)}. ${esc(SHOP.returns)} Delivery is free over ${esc(SHOP.freeOver)}. Courier: ${esc(SHOP.courier)}.</p><ul>${PRODUCTS.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul></noscript>`;
+  const noscript = `<noscript><p>${esc(SHOP.brand)} is a toy shop in ${esc(SHOP.city)}, ${esc(SHOP.country)}. ${esc(SHOP.deliveryNote)} Call ${esc(SHOP.phone)}. WhatsApp ${esc(SHOP.whatsapp)}. Email ${esc(SHOP.email)}. ${esc(SHOP.returns)} Delivery is free over ${esc(SHOP.freeOver)}. Courier: ${esc(SHOP.courier)}.</p><ul>${PRODUCTS.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul></noscript>`;
   html = html.replace('</body>', `  ${noscript}\n  </body>`);
   return html;
 }
@@ -145,7 +145,7 @@ function namedLinks(items: { href: string; name: string }[]): string {
 }
 
 const catalogIndex = `<section><h2>All toys</h2><p>Categories</p><ul>${CATEGORIES.map((category) => `<li><a href="/category/${esc(category.slug)}">${esc(category.name)}</a></li>`).join('')}</ul><p>Products</p><ul>${PRODUCTS.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul></section>`;
-const aboutFacts = `<section><h2>About A &amp; S Toys</h2><p>${esc(SHOP.brand)} is a ${esc(SHOP.city)} toy shop. ${esc(SHOP.noWalkIn)} Prices from ${esc(SHOP.priceFrom)}.</p><p>Delivery is ${esc(SHOP.deliveryFee)}, free over ${esc(SHOP.freeOver)}, in ${esc(SHOP.deliveryTime)}, via ${esc(SHOP.courier)}. ${esc(SHOP.payment)}</p><p>${esc(SHOP.returns)} Call ${esc(SHOP.phone)}. WhatsApp ${esc(SHOP.whatsapp)}. ${esc(SHOP.email)}.</p><p><a href="/return-policy">Return policy</a></p></section>`;
+const aboutFacts = `<section><h2>About A &amp; S Toys</h2><p>${esc(SHOP.brand)} is a ${esc(SHOP.city)} toy shop. ${esc(SHOP.deliveryNote)} Prices from ${esc(SHOP.priceFrom)}.</p><p>Delivery is ${esc(SHOP.deliveryFee)}, free over ${esc(SHOP.freeOver)}, in ${esc(SHOP.deliveryTime)}, via ${esc(SHOP.courier)}. ${esc(SHOP.payment)}</p><p>${esc(SHOP.returns)} Call ${esc(SHOP.phone)}. WhatsApp ${esc(SHOP.whatsapp)}. ${esc(SHOP.email)}.</p><p><a href="/return-policy">Return policy</a></p></section>`;
 const aboutFaqs = HOME_FAQS.map((faq) => `<details><summary>${esc(faq.question)}</summary><p>${esc(faq.answer)}</p></details>`).join('');
 const aboutOrder = `<h2>How to order from A &amp; S Toys</h2><ol>${ORDER_STEPS.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>`;
 const toyGuides = `<h2>Toy guides</h2><ul>${LANDINGS.filter((page) => page.path !== '/toys-for-kids-pakistan').map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>`;
@@ -189,7 +189,7 @@ writePage('/about', render({
   description: ABOUT_DESCRIPTION,
   urlPath: '/about',
   jsonLd: aboutPageJsonLd(siteUrl),
-  body: `<main><nav><a href="/">Home</a> / <a href="/about">About</a></nav><h1>About A &amp; S Toys Shop, Karachi</h1><p>A &amp; S Toys is a toy shop in Karachi that sells its own A &amp; S toys online and delivers them across Pakistan. There is no walk-in counter. Shop prices are from Rs 300.</p><h2>Who we are</h2><p>A &amp; S Toys is a toy shop in Karachi. It sells its own A &amp; S toys online at usmanitoys.com.</p>${officialProfiles().length ? `<h2>Official profiles</h2><ul>${officialProfiles().map((profile) => `<li><a href="${esc(profile.url)}">${esc(profile.label)}</a></li>`).join('')}</ul>` : ''}<p><a href="/shop">Shop toys from Rs 300</a></p><p><a href="/shop">Shop all toys</a></p><ul>${aboutFeatured.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul>${aboutFacts}<h2>Questions</h2>${aboutFaqs}${aboutOrder}${toyGuides}${catalogIndex}${trust}</main>`,
+  body: `<main><nav><a href="/">Home</a> / <a href="/about">About</a></nav><h1>About A &amp; S Toys Shop, Karachi</h1><p>A &amp; S Toys is an online store in Karachi that sells its own A &amp; S toys and delivers them to your door across Pakistan. Shop prices are from Rs 300.</p><h2>Who we are</h2><p>A &amp; S Toys is a toy shop in Karachi. It sells its own A &amp; S toys online at usmanitoys.com.</p>${officialProfiles().length ? `<h2>Official profiles</h2><ul>${officialProfiles().map((profile) => `<li><a href="${esc(profile.url)}">${esc(profile.label)}</a></li>`).join('')}</ul>` : ''}<p><a href="/shop">Shop toys from Rs 300</a></p><p><a href="/shop">Shop all toys</a></p><ul>${aboutFeatured.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul>${aboutFacts}<h2>Questions</h2>${aboutFaqs}${aboutOrder}${toyGuides}${catalogIndex}${trust}</main>`,
 }));
 
 writePage('/contact', render({
@@ -197,7 +197,7 @@ writePage('/contact', render({
   description: CONTACT_DESCRIPTION,
   urlPath: '/contact',
   jsonLd: contactJsonLd(siteUrl),
-  body: `<main><nav><a href="/">Home</a> / <a href="/contact">Contact</a></nav><h1>${esc(CONTACT_H1)}</h1><p>We have been sourcing toys for wholesalers for more than 10 years. Tell us what you need and we will get back to you.</p><p>A &amp; S Toys serves Karachi and delivers across Pakistan. Website orders are cash on delivery, and you can order on WhatsApp. No walk-in address is listed.</p><p>Email <a href="mailto:${esc(config.email)}">${esc(config.email)}</a>. Call <a href="tel:${esc(phoneTel)}">${esc(phone)}</a>. WhatsApp <a href="${esc(whatsappUrl)}">${esc(whatsappPhone)}</a>.</p><p><a href="/shop">Shop all toys</a></p></main>`,
+  body: `<main><nav><a href="/">Home</a> / <a href="/contact">Contact</a></nav><h1>${esc(CONTACT_H1)}</h1><p>We have been sourcing toys for wholesalers for more than 10 years. Tell us what you need and we will get back to you.</p><p>A &amp; S Toys is an online store based in Karachi, with home delivery across Pakistan. Website orders are cash on delivery, and you can order on WhatsApp.</p><p>Email <a href="mailto:${esc(config.email)}">${esc(config.email)}</a>. Call <a href="tel:${esc(phoneTel)}">${esc(phone)}</a>. WhatsApp <a href="${esc(whatsappUrl)}">${esc(whatsappPhone)}</a>.</p><p><a href="/shop">Shop all toys</a></p></main>`,
 }));
 
 writePage('/return-policy', render({
@@ -205,7 +205,7 @@ writePage('/return-policy', render({
   description: RETURN_POLICY_DESCRIPTION,
   urlPath: '/return-policy',
   jsonLd: returnPolicyJsonLd(siteUrl),
-  body: `<main><nav><a href="/">Home</a> / <a href="/return-policy">${esc(RETURN_POLICY_H1)}</a></nav><h1>${esc(RETURN_POLICY_H1)}</h1><p>A &amp; S Toys offers a ${esc(config.exchangePolicy)}.</p><p>${esc(SHOP.noWalkIn)}</p><p><a href="/about">About</a></p><p><a href="/contact">Contact</a></p></main>`,
+  body: `<main><nav><a href="/">Home</a> / <a href="/return-policy">${esc(RETURN_POLICY_H1)}</a></nav><h1>${esc(RETURN_POLICY_H1)}</h1><p>A &amp; S Toys offers a ${esc(config.exchangePolicy)}.</p><p>${esc(SHOP.deliveryNote)}</p><p><a href="/about">About</a></p><p><a href="/contact">Contact</a></p></main>`,
 }));
 
 for (const category of CATEGORIES) {
@@ -348,7 +348,7 @@ const llms = [
   `Phone: ${SHOP.phone}`,
   `WhatsApp: ${SHOP.whatsapp}`,
   `Email: ${SHOP.email}`,
-  SHOP.noWalkIn,
+  SHOP.deliveryNote,
   `Delivery: ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, ${SHOP.deliveryTime}, ${SHOP.courier}.`,
   `Payment: ${SHOP.payment}`,
   `Returns: ${SHOP.returns}`,
