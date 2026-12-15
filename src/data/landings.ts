@@ -158,7 +158,6 @@ const CATEGORY_GUIDES: Record<string, string[]> = {
   ],
   'gadgets-music': [
     '/kids-karaoke-mic-speaker-price-pakistan',
-    '/kids-mic-speaker-price-pakistan',
     '/return-gifts-for-kids-pakistan',
     '/mini-handheld-fan-price-pakistan',
     '/toy-mobile-phone-price-pakistan',

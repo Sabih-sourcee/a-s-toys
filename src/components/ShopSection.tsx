@@ -5,7 +5,7 @@ import { CATEGORIES } from '../data/products';
 import { categoryGuideLinks, shopGuideLinks } from '../data/landings';
 import { ProductCard } from './ProductCard';
 import { categoryPath } from '../lib/router';
-import { SHOP_H1, categoryHeading } from '../lib/seo';
+import { SHOP_H1, categoryFaqs, categoryHeading } from '../lib/seo';
 
 interface ShopSectionProps {
   products: Product[];
@@ -123,11 +123,17 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
                   ? categoryHeading(selectedCategory)
                   : 'Toys'}
             </h1>
-            {selectedCategory === 'bubble-water' ? (
+            {selectedCategory === 'bubble-water' || selectedCategory === 'building-blocks' ? (
               <p className="font-body text-sm sm:text-base text-[#5A6270] mt-2 max-w-2xl">
-                {CATEGORIES.find((cat) => cat.slug === 'bubble-water')?.description}
+                {CATEGORIES.find((cat) => cat.slug === selectedCategory)?.description}
               </p>
             ) : null}
+            {categoryFaqs(selectedCategory).map((faq) => (
+              <section key={faq.question} className="mt-3 max-w-2xl">
+                <h2 className="font-headline text-sm font-bold text-[#182232]">{faq.question}</h2>
+                <p className="font-body text-sm text-[#5A6270] mt-1">{faq.answer}</p>
+              </section>
+            ))}
             <p className="font-body text-sm sm:text-base text-[#5A6270] mt-2 max-w-2xl">
               A Karachi-based online toy store. Cash on delivery nationwide.
             </p>

@@ -13,6 +13,10 @@ export function productTitle(product: Pick<Product, 'title' | 'price' | 'slug'>)
   if (product.slug === 'duck-slide-track') {
     return `Duck Slide Toy Price in Pakistan - ${rupees(product.price)} | ${BRAND}`;
   }
+  if (product.slug === 'mini-water-dispenser-toy') {
+    if (product.price !== 380) throw new Error('Mini water dispenser title price drifted');
+    return 'Mini Water Dispenser Toy for Kids Rs 380 | COD';
+  }
   return `${product.title} | ${rupees(product.price)} | Price in Pakistan | Cash on Delivery`;
 }
 
@@ -20,6 +24,10 @@ export function productTitle(product: Pick<Product, 'title' | 'price' | 'slug'>)
 export function productDescription(product: Pick<Product, 'title' | 'price' | 'slug'>): string {
   if (product.slug === 'duck-slide-track') {
     return `Duck slide toy price in Pakistan: the ${product.title} is ${rupees(product.price)}. Cash on delivery from ${BRAND}, with delivery across Pakistan.`;
+  }
+  if (product.slug === 'mini-water-dispenser-toy') {
+    if (product.price !== 380) throw new Error('Mini water dispenser meta price drifted');
+    return 'A & S Mini Water Dispenser Toy for kids: Rs 380. Cash on delivery in Karachi, delivery across Pakistan in 2-5 days, 7-day replacement for transit damage.';
   }
   return `${product.title} is ${rupees(product.price)}. Cash on delivery from ${BRAND} in Karachi, with delivery across Pakistan in 2-5 days.`;
 }
@@ -77,7 +85,12 @@ export function categoryHeading(slug: string): string {
 
 export function categoryTitle(slug: string): string {
   if (slug === 'bubble-water') {
-    return `Water Bubble Toy & Bubble Gun Price in Pakistan from ${rupees(cheapestInCategory(slug))} | Cash on Delivery | ${BRAND}`;
+    if (cheapestInCategory(slug) !== 500) throw new Error('Bubble-water title price drifted');
+    return 'Water Bubble Gun Price in Pakistan from Rs 500 | COD';
+  }
+  if (slug === 'gadgets-music') {
+    if (cheapestInCategory(slug) !== 300) throw new Error('Gadgets title price drifted');
+    return 'Kids Gadgets and Music Toys from Rs 300 | COD Pakistan';
   }
   if (slug === 'building-blocks') {
     const carry = PRODUCTS.find((product) => product.slug === 'building-blocks-play-set');
@@ -88,22 +101,57 @@ export function categoryTitle(slug: string): string {
   return `${categoryHeading(slug)} | Cash on Delivery | ${BRAND}`;
 }
 
+function expectPrice(slug: string, price: number): void {
+  const product = PRODUCTS.find((item) => item.slug === slug);
+  if (!product || product.price !== price) {
+    throw new Error(`Catalog price for ${slug} is ${product?.price ?? 'missing'}, expected ${price}`);
+  }
+}
+
 export function categoryDescription(slug: string): string {
+  if (slug === 'bubble-water') {
+    expectPrice('battery-bubble-gun', 500);
+    expectPrice('gatling-bubble-gun', 550);
+    expectPrice('water-bullet-gun', 750);
+    return 'Water bubble gun and bubble gun toys from Rs 500: battery bubble gun Rs 500, gatling Rs 550, water bullet gun Rs 750. Cash on delivery, A & S Toys.';
+  }
+  if (slug === 'gadgets-music') {
+    expectPrice('toy-flip-phone', 300);
+    expectPrice('mini-handheld-fan', 440);
+    expectPrice('web-shooter-glove-set', 600);
+    expectPrice('dancing-cactus-toy', 1100);
+    expectPrice('karaoke-speaker-set', 1200);
+    return 'Toy flip phone Rs 300, mini fan Rs 440, web shooter glove Rs 600, dancing cactus Rs 1,100, karaoke set Rs 1,200. Cash on delivery, A & S Toys Karachi.';
+  }
   const shelf = shelfFor(slug);
   return `${shelf.name} in Pakistan from ${rupees(cheapestInCategory(slug))}. ${shelf.blurb} Cash on delivery from ${BRAND} in Karachi.`;
+}
+
+/** Category questions that also go into FAQPage JSON-LD. */
+export function categoryFaqs(slug: string): { question: string; answer: string }[] {
+  if (slug !== 'bubble-water') return [];
+  return [{
+    question: 'What is the water bubble gun price in Pakistan?',
+    answer: 'Battery Bubble Gun Rs 500, Gatling Bubble Gun Rs 550, Water Bullet Gun Rs 750. Cash on delivery.',
+  }];
 }
 
 export const ABOUT_TITLE = 'A & S Toys Shop Karachi | About, FAQ and Delivery in Pakistan';
 export const ABOUT_DESCRIPTION =
   `A & S Toys is a Karachi toy shop with toys from ${rupees(lowestCatalogPrice)}, cash on delivery, and delivery across Pakistan in 2-5 business days. FAQ, policies, and all toys.`;
 
-export const HOME_TITLE = `A & S Toys | Toys Online in Karachi & Pakistan from ${rupees(lowestCatalogPrice)} | Cash on Delivery`;
+if (PRODUCTS.length !== 22 || lowestCatalogPrice !== 300 || highestCatalogPrice !== 2300) {
+  throw new Error('Home and shop copy no longer match the 22-toy catalog');
+}
+
+export const HOME_TITLE = 'A & S Toys | Toys Online Karachi from Rs 300 | COD';
 export const HOME_DESCRIPTION =
-  `A & S Toys is an online store in Karachi with home delivery across Pakistan. Order toys from ${rupees(lowestCatalogPrice)} with cash on delivery, in 2-5 days.`;
+  'A & S Toys: online toy shop in Karachi. 22 toys from Rs 300, cash on delivery, 2-5 day delivery across Pakistan. Order on the site or WhatsApp.';
+export const HOME_H1 = 'A & S Toys: Toys Online in Karachi and Pakistan';
 
 export const SHOP_TITLE = `All Toys Price in Pakistan from ${rupees(lowestCatalogPrice)} | Cash on Delivery | ${BRAND}`;
 export const SHOP_DESCRIPTION =
-  `All A & S Toys prices in Pakistan, from ${rupees(lowestCatalogPrice)} to ${rupees(highestCatalogPrice)}. Cash on delivery from the Karachi shop, with delivery across Pakistan in 2-5 days.`;
+  `All A & S Toys prices in Pakistan, from ${rupees(lowestCatalogPrice)} to ${rupees(highestCatalogPrice)}. Cash on delivery, with home delivery across Pakistan in 2-5 days.`;
 export const SHOP_H1 = `All Toys Price in Pakistan from ${rupees(lowestCatalogPrice)}`;
 
 export const CONTACT_TITLE = 'Contact and Wholesale | A & S Toys Pakistan';
@@ -269,8 +317,13 @@ export function canonicalPath(path: string): string {
 }
 
 /** Absolute page URL. Root is https://host/; every other path has no trailing slash. */
+/** Canonical origin. www is folded onto the bare host. */
+export function canonicalOrigin(siteUrl: string): string {
+  return siteUrl.replace(/\/+$/, '').replace(/^(https?:\/\/)www\./i, '$1');
+}
+
 export function absolutePageUrl(siteUrl: string, path: string): string {
-  const origin = siteUrl.replace(/\/+$/, '');
+  const origin = canonicalOrigin(siteUrl);
   const canon = canonicalPath(path);
   return canon === '/' ? `${origin}/` : `${origin}${canon}`;
 }
@@ -380,12 +433,12 @@ export function productJsonLd(product: Product, siteUrl: string) {
 }
 
 export function organizationId(siteUrl: string): string {
-  return `${siteUrl.replace(/\/+$/, '')}/#organization`;
+  return `${canonicalOrigin(siteUrl)}/#organization`;
 }
 
 /** One linked graph for every page. OnlineStore, not LocalBusiness. PostalAddress is city and country only. */
 export function organizationJsonLd(siteUrl: string) {
-  const origin = siteUrl.replace(/\/+$/, '');
+  const origin = canonicalOrigin(siteUrl);
   const id = organizationId(siteUrl);
   const sameAs = officialProfiles().map((profile) => profile.url);
   const store: Record<string, unknown> = {
@@ -477,13 +530,16 @@ export function categoryPageJsonLd(
   category: { name: string; slug: string },
   products: { title: string; slug: string }[],
 ) {
-  return [
+  const nodes: Record<string, unknown>[] = [
     breadcrumbJsonLd(siteUrl, [
       { name: 'Home', path: '/' },
       { name: category.name, path: `/category/${category.slug}` },
     ]),
     categoryItemListJsonLd(siteUrl, category.name, products),
   ];
+  const faqs = categoryFaqs(category.slug);
+  if (faqs.length) nodes.push(faqPageFrom(faqs));
+  return nodes;
 }
 
 /** Home > Shop, plus every catalog product. */

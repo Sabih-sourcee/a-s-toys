@@ -22,7 +22,7 @@ function whatsappDisplay(digits: string): string {
 const whatsappNumber = env('VITE_WHATSAPP_NUMBER', WHATSAPP_NUMBER_DEFAULT).replace(/\D/g, '') || WHATSAPP_NUMBER_DEFAULT;
 
 export const config = {
-  siteUrl: env('VITE_SITE_URL', 'https://usmanitoys.com').replace(/\/$/, ''),
+  siteUrl: env('VITE_SITE_URL', 'https://usmanitoys.com').replace(/\/$/, '').replace(/^(https?:\/\/)www\./i, '$1'),
   siteName: 'A & S Toys',
   /** Digits only, country code included, no plus. Default PK WhatsApp 0314… → 92314… */
   whatsappNumber,

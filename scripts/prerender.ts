@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { assertBrandCopy, assertLandingPrices, assertNoTodoPlaceholders, assertNoTrailingSlash, assertWavePricePages } from './content-checks';
+import { assertBrandCopy, assertCtrCopy, assertLandingPrices, assertNoTodoPlaceholders, assertNoTrailingSlash, assertWavePricePages } from './content-checks';
 import { loadEnv } from 'vite';
 import { LANDINGS, categoryGuideLinks, guidesForProduct, landingJsonLd, landingProducts, pricesCheckedLabel, shopGuideLinks } from '../src/data/landings';
 import { categorySummaries, findProduct, rupees } from '../src/lib/money';
@@ -13,6 +13,7 @@ import {
   CONTACT_H1,
   CONTACT_TITLE,
   HOME_DESCRIPTION,
+  HOME_H1,
   HOME_TITLE,
   RETURN_POLICY_DESCRIPTION,
   RETURN_POLICY_H1,
@@ -24,6 +25,7 @@ import {
   aboutPageJsonLd,
   canonicalPath,
   categoryDescription,
+  categoryFaqs,
   categoryHeading,
   categoryTitle,
   categoryPageJsonLd,
@@ -40,7 +42,7 @@ import { officialProfiles } from '../src/config';
 import { HOME_FAQS, ORDER_STEPS, SHOP } from '../src/data/homeFaq';
 
 const env = loadEnv('production', process.cwd(), '');
-const siteUrl = (env.VITE_SITE_URL || 'https://usmanitoys.com').replace(/\/$/, '');
+const siteUrl = (env.VITE_SITE_URL || 'https://usmanitoys.com').replace(/\/$/, '').replace(/^(https?:\/\/)www\./i, '$1');
 const verification = env.VITE_GOOGLE_SITE_VERIFICATION || '';
 const phone = env.VITE_SHOP_PHONE || config.phone;
 const phoneTel = config.phoneTel;
@@ -149,7 +151,7 @@ const aboutFacts = `<section><h2>About A &amp; S Toys</h2><p>${esc(SHOP.brand)} 
 const aboutFaqs = HOME_FAQS.map((faq) => `<details><summary>${esc(faq.question)}</summary><p>${esc(faq.answer)}</p></details>`).join('');
 const aboutOrder = `<h2>How to order from A &amp; S Toys</h2><ol>${ORDER_STEPS.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>`;
 const toyGuides = `<h2>Toy guides</h2><ul>${LANDINGS.filter((page) => page.path !== '/toys-for-kids-pakistan').map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>`;
-const homeGuideLinks = LANDINGS.filter((page) => page.path !== '/kids-mic-speaker-price-pakistan' && page.path !== '/toys-for-kids-pakistan');
+const homeGuideLinks = LANDINGS.filter((page) => page.path !== '/kids-karaoke-mic-speaker-price-pakistan' && page.path !== '/toys-for-kids-pakistan');
 
 const aboutFeatured = ABOUT_FEATURED_SLUGS.map((slug) => {
   const product = PRODUCTS.find((item) => item.slug === slug);
@@ -173,7 +175,7 @@ writePage('/', render({
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   urlPath: '/',
-  body: `<main><h1>${esc(HOME_TITLE)}</h1><ul><li>Cash on delivery across Pakistan</li><li><a href="${esc(whatsappUrl)}">WhatsApp ${esc(whatsappPhone)}</a></li><li>Karachi based</li></ul><p>${esc(HOME_DESCRIPTION)}</p><p><a href="/about">About &amp; FAQ</a></p><p><a href="/kids-mic-speaker-price-pakistan">Kids mic and speaker price in Pakistan</a></p><p><a href="/toys-for-kids-pakistan">See the full range we sell in Pakistan</a></p><p>Price guides and picks for parents in Pakistan</p><h2>Toy guides</h2><ul>${homeGuideLinks.map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>${homeTrust}</main>`,
+  body: `<main><h1>${esc(HOME_H1)}</h1><ul><li>Cash on delivery across Pakistan</li><li><a href="${esc(whatsappUrl)}">WhatsApp ${esc(whatsappPhone)}</a></li><li>Karachi based</li></ul><p>${esc(HOME_DESCRIPTION)}</p><p><a href="/about">About &amp; FAQ</a></p><p><a href="/kids-karaoke-mic-speaker-price-pakistan">Kids mic and speaker price in Pakistan</a></p><p><a href="/toys-for-kids-pakistan">See the full range we sell in Pakistan</a></p><p>Price guides and picks for parents in Pakistan</p><h2>Toy guides</h2><ul>${homeGuideLinks.map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>${homeTrust}</main>`,
 }));
 
 writePage('/shop', render({
@@ -211,12 +213,16 @@ writePage('/return-policy', render({
 for (const category of CATEGORIES) {
   const items = PRODUCTS.filter((product) => product.category === category.slug);
   const guides = categoryGuideLinks(category.slug);
+  const faqs = categoryFaqs(category.slug);
+  const faqHtml = faqs.length
+    ? `<h2>Questions</h2>${faqs.map((faq) => `<section><h3>${esc(faq.question)}</h3><p>${esc(faq.answer)}</p></section>`).join('')}`
+    : '';
   writePage(`/category/${category.slug}`, render({
     title: categoryTitle(category.slug),
     description: categoryDescription(category.slug),
     urlPath: `/category/${category.slug}`,
     jsonLd: categoryPageJsonLd(siteUrl, category, items),
-    body: `<main><nav><a href="/">Home</a> / <a href="/category/${esc(category.slug)}">${esc(category.name)}</a></nav><h1>${esc(categoryHeading(category.slug))}</h1><p>${esc(category.description)}</p><p><a href="/toys-for-kids-pakistan">See this shelf beside the rest of the shop</a></p>${guides.length ? `<p>Guides: ${guides.map((guide) => `<a href="${esc(guide.href)}">${esc(guide.label)}</a>`).join(', ')}</p>` : ''}${productList(items)}</main>`,
+    body: `<main><nav><a href="/">Home</a> / <a href="/category/${esc(category.slug)}">${esc(category.name)}</a></nav><h1>${esc(categoryHeading(category.slug))}</h1><p>${esc(category.description)}</p><p><a href="/toys-for-kids-pakistan">See this shelf beside the rest of the shop</a></p>${guides.length ? `<p>Guides: ${guides.map((guide) => `<a href="${esc(guide.href)}">${esc(guide.label)}</a>`).join(', ')}</p>` : ''}${faqHtml}${productList(items)}</main>`,
   }));
 }
 
@@ -297,10 +303,19 @@ const notFound = render({
 }).replaceAll('content="max-image-preview:large"', 'content="noindex"');
 fs.writeFileSync(path.join(dist, '404.html'), notFound);
 
+const SITEMAP_LASTMOD: Record<string, string> = {
+  '/': '2026-12-15',
+  '/category/bubble-water': '2026-12-15',
+  '/category/gadgets-music': '2026-12-15',
+  '/category/building-blocks': '2026-12-15',
+  '/products/mini-water-dispenser-toy': '2026-12-15',
+};
+
 function imageSitemapBlock(urlPath: string, images: { src: string; title: string }[]): string {
   const loc = absolutePageUrl(siteUrl, urlPath);
+  const lastmod = SITEMAP_LASTMOD[urlPath] ? `<lastmod>${SITEMAP_LASTMOD[urlPath]}</lastmod>` : '';
   const tags = images.map((image) => `    <image:image><image:loc>${absolutePageUrl(siteUrl, image.src)}</image:loc><image:title>${esc(image.title)}</image:title></image:image>`).join('\n');
-  return `  <url><loc>${loc}</loc>\n${tags}\n  </url>`;
+  return `  <url><loc>${loc}</loc>${lastmod}\n${tags}\n  </url>`;
 }
 
 const pageUrls = urls.filter((urlPath) => !urlPath.startsWith('/products/'));
@@ -313,7 +328,8 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${pageUrls.map((urlPath) => {
   const landing = LANDINGS.find((page) => page.path === urlPath);
-  const lastmod = landing?.updated ? `<lastmod>${landing.updated}</lastmod>` : '';
+  const lastmodDate = SITEMAP_LASTMOD[urlPath] || landing?.updated || '';
+  const lastmod = lastmodDate ? `<lastmod>${lastmodDate}</lastmod>` : '';
   return `  <url><loc>${absolutePageUrl(siteUrl, urlPath)}</loc>${lastmod}</url>`;
 }).join('\n')}
 ${productUrls.join('\n')}
@@ -394,4 +410,5 @@ assertBrandCopy(dist);
 assertNoTrailingSlash(dist);
 assertNoTodoPlaceholders(dist);
 assertWavePricePages(dist);
+assertCtrCopy(dist);
 console.log(`Prerendered ${urls.length} routes, 404.html, sitemap.xml, robots.txt, llms.txt, .htaccess`);

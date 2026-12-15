@@ -131,7 +131,7 @@ export const CATEGORIES: Category[] = [
     id: 'building-blocks',
     name: 'A & S Building Blocks',
     slug: 'building-blocks',
-    description: 'Building block sets, in a carry case and a storage bag.',
+    description: 'Building blocks in Karachi: building block sets, in a carry case and a storage bag.',
     image: '/images/categories/building-blocks-cine.webp',
   },
   {
