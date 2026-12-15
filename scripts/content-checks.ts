@@ -215,6 +215,88 @@ export function assertWavePricePages(distDir: string): void {
   }
 }
 
+const CTR_PAGES = [
+  '/',
+  '/shop',
+  '/dinosaur-toys-pakistan',
+  '/rc-helicopter-price-pakistan',
+  '/water-dispenser-toys-pakistan',
+  '/kids-karaoke-mic-speaker-price-pakistan',
+  '/building-blocks-toys-pakistan',
+  '/toys-online-karachi',
+  '/category/bubble-water',
+  '/category/gadgets-music',
+  '/category/building-blocks',
+  '/products/mini-water-dispenser-toy',
+  '/toys-price-list-pakistan',
+  '/bubble-guns-pakistan',
+  '/kitchen-set-toys-pakistan',
+];
+
+/** Category shelf title was not part of this rewrite. /shop is capped. */
+const TITLE_UNCHANGED = new Set(['/category/building-blocks']);
+const META_UNCHANGED = new Set(['/category/building-blocks']);
+
+const CTR_FAQS: Record<string, string[]> = {
+  '/dinosaur-toys-pakistan': [
+    'Is this a set of dino toys or one big dinosaur?',
+    'What is a good dino toy price in Pakistan?',
+  ],
+  '/rc-helicopter-price-pakistan': ['Is there a big size RC helicopter?'],
+  '/water-dispenser-toys-pakistan': ['Which is the cheapest mini dispenser toy for kids?'],
+  '/building-blocks-toys-pakistan': ['Do you sell building blocks in Karachi?'],
+  '/toys-online-karachi': ['Is there a toy shop near me in Karachi?'],
+  '/category/bubble-water': ['What is the water bubble gun price in Pakistan?'],
+  '/kids-karaoke-mic-speaker-price-pakistan': ['What is the kids mic and speaker price in Pakistan?'],
+};
+
+/** Titles, metas, FAQPage JSON-LD, and the retired mic URL for the CTR pages. */
+export function assertCtrCopy(distDir: string): void {
+  const problems: string[] = [];
+  const rows: string[] = ['| URL | Title | Meta |', '| --- | ---: | ---: |'];
+  const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8');
+  if (sitemap.includes('/kids-mic-speaker-price-pakistan')) problems.push('sitemap still lists the mic guide');
+  if (fs.existsSync(path.join(distDir, 'kids-mic-speaker-price-pakistan', 'index.html'))) {
+    problems.push('prerender still writes the mic guide');
+  }
+  const htaccess = fs.readFileSync(path.join(distDir, '.htaccess'), 'utf8');
+  if (!htaccess.includes('RewriteRule ^kids-mic-speaker-price-pakistan/?$ https://usmanitoys.com/kids-karaoke-mic-speaker-price-pakistan [R=301,L,QSA,NE]')) {
+    problems.push('htaccess missing the mic guide 301');
+  }
+  const wwwPair = 'RewriteCond %{HTTP_HOST} ^www\\.usmanitoys\\.com(?::[0-9]+)?$ [NC]\n  RewriteRule ^(.*)$ https://usmanitoys.com/$1 [R=301,L,QSA,NE]';
+  if (!htaccess.includes(wwwPair)) {
+    problems.push('www redirect is not one rule with its own RewriteCond on the line above');
+  }
+  for (const pagePath of CTR_PAGES) {
+    const file = pagePath === '/'
+      ? path.join(distDir, 'index.html')
+      : path.join(distDir, pagePath.replace(/^\//, ''), 'index.html');
+    if (!fs.existsSync(file)) {
+      problems.push(`missing html ${pagePath}`);
+      continue;
+    }
+    const html = fs.readFileSync(file, 'utf8');
+    const title = decodeHtml(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+    const meta = decodeHtml(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+    rows.push(`| ${pagePath} | ${title.length} | ${meta.length} |`);
+    if (!TITLE_UNCHANGED.has(pagePath) && title.length > 60) problems.push(`${pagePath} title ${title.length}: ${title}`);
+    if (!META_UNCHANGED.has(pagePath) && meta.length > 155) problems.push(`${pagePath} meta ${meta.length}: ${meta}`);
+    if (/www\.usmanitoys\.com/i.test(html.match(/rel="canonical" href="([^"]+)"/)?.[1] ?? '')) {
+      problems.push(`${pagePath} www canonical`);
+    }
+    if (/www\.usmanitoys\.com/i.test(html.match(/property="og:url" content="([^"]+)"/)?.[1] ?? '')) {
+      problems.push(`${pagePath} www og:url`);
+    }
+    for (const question of CTR_FAQS[pagePath] ?? []) {
+      if (!html.includes('FAQPage') || !html.includes(question)) {
+        problems.push(`${pagePath} FAQPage missing ${question}`);
+      }
+    }
+  }
+  console.log(rows.join('\n'));
+  if (problems.length) throw new Error(`CTR copy:\n${problems.join('\n')}`);
+}
+
 /**
  * Prerendered HTML must not link to or declare a same-site URL with a trailing
  * slash. Root https://usmanitoys.com/ is allowed.

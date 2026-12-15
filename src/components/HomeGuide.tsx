@@ -8,7 +8,7 @@ export const HomeGuide: React.FC = () => {
       <h2 className="font-headline text-lg font-bold text-[#182232]">About A &amp; S Toys</h2>
       <div className="mt-3 space-y-2 max-w-3xl text-sm leading-relaxed text-[#211F1C]">
         <p>
-          {SHOP.brand} is a {SHOP.city} toy shop. {SHOP.noWalkIn} Prices from {SHOP.priceFrom}.
+          {SHOP.brand} is a {SHOP.city} toy shop. {SHOP.deliveryNote} Prices from {SHOP.priceFrom}.
         </p>
         <p>
           Delivery is {SHOP.deliveryFee}, free over {SHOP.freeOver}, in {SHOP.deliveryTime}, via {SHOP.courier}. {SHOP.payment}

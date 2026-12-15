@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { HOME_H1 } from '../lib/seo';
 
 interface HeroProps {
   onShopClick: () => void;
@@ -24,10 +25,10 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick }) => {
           A &amp; S Toys
         </p>
         <h1 className="mt-3 sm:mt-4 wide:mt-5 font-headline text-[22px] sm:text-[28px] wide:text-[40px] font-bold tracking-[-0.02em] leading-[1.15] text-[#F6F3EC] max-w-3xl">
-          Precision play. Built to last.
+          {HOME_H1}
         </h1>
         <p className="mt-4 font-body text-sm sm:text-base text-[#F6F3EC]/90 max-w-xl leading-relaxed">
-          Serving Karachi, with cash on delivery and WhatsApp ordering. Play sets, vehicles, and pretend-play toys, delivered across Pakistan. No walk-in address is listed.
+          Online store with home delivery across Pakistan. Serving Karachi, with cash on delivery and WhatsApp ordering for play sets, vehicles, and pretend-play toys.
         </p>
 
         <button

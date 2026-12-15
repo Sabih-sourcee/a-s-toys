@@ -12,25 +12,27 @@ ErrorDocument 404 /404.html
   RewriteBase /
   DirectorySlash Off
 
+  # Retired kids-mic guide. One page remains for the Rs 1,200 Karaoke Speaker Set with 2 Mics.
+  # The absolute https host folds www and http into this hop. QSA keeps the query string.
+  RewriteRule ^kids-mic-speaker-price-pakistan/?$ https://usmanitoys.com/kids-karaoke-mic-speaker-price-pakistan [R=301,L,QSA,NE]
+
   # /about/ and /about// -> https://usmanitoys.com/about
   # Also folds www and http into that same hop. Real files have no trailing slash,
   # so /images/products/a.webp is not matched here.
   RewriteCond %{REQUEST_URI} ^/(.+?)/+$
   RewriteRule ^ https://usmanitoys.com/%1 [R=301,L,NE]
 
-  # www.usmanitoys.com/about -> https://usmanitoys.com/about
+  # www host, including the homepage. ^(.*)$ matches "/" so the root cannot skip this condition.
+  # One RewriteCond applies only to this next RewriteRule.
   RewriteCond %{HTTP_HOST} ^www\.usmanitoys\.com(?::[0-9]+)?$ [NC]
-  RewriteRule ^(.+)$ https://usmanitoys.com/$1 [R=301,L,NE]
+  RewriteRule ^(.*)$ https://usmanitoys.com/$1 [R=301,L,QSA,NE]
 
   # http://usmanitoys.com/about -> https://usmanitoys.com/about
   # Skip when a proxy already terminated TLS (avoids a redirect loop).
+  # (.+) does not match the homepage, so the root has its own condition below.
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.+)$ https://usmanitoys.com/$1 [R=301,L,NE]
-
-  # Homepage is the only URL that keeps a slash.
-  RewriteCond %{HTTP_HOST} ^www\.usmanitoys\.com(?::[0-9]+)?$ [NC]
-  RewriteRule ^$ https://usmanitoys.com/ [R=301,L]
 
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https

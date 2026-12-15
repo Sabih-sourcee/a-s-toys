@@ -1,6 +1,6 @@
 import { config } from '../config';
 
-/** Facts already stated on the site. No street address is listed. */
+/** Facts already stated on the site. City only; orders go to the customer's door. */
 export const SHOP = {
   brand: 'A & S Toys',
   url: 'https://usmanitoys.com',
@@ -17,7 +17,7 @@ export const SHOP = {
   payment: 'Cash on delivery. Checkout also lists JazzCash, EasyPaisa, and bank transfer.',
   returns: config.exchangePolicy,
   priceFrom: 'Rs 300',
-  noWalkIn: 'No walk-in address is listed. Orders are delivered.',
+  deliveryNote: 'Online store with home delivery across Pakistan.',
 };
 
 export const HOME_FAQS = [
@@ -63,7 +63,7 @@ export const HOME_FAQS = [
   },
   {
     question: 'Where is A & S Toys in Karachi?',
-    answer: 'A & S Toys is a Karachi-based online shop. No walk-in address is listed. Orders are delivered across Pakistan.',
+    answer: "We're an online store based in Karachi. Order on the website or WhatsApp and we deliver to your door.",
   },
   {
     question: 'How do I contact A & S Toys?',

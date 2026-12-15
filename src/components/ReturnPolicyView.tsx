@@ -28,7 +28,7 @@ export const ReturnPolicyView: React.FC<ReturnPolicyViewProps> = ({ onOpen }) =>
       </h1>
       <div className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-[#211F1C]">
         <p>A &amp; S Toys offers a {config.exchangePolicy}.</p>
-        <p>{SHOP.noWalkIn}</p>
+        <p>{SHOP.deliveryNote}</p>
         <p>
           Read the shop facts on{' '}
           <a

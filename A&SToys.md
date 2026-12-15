@@ -8,14 +8,14 @@
 
 ## What this is
 
-Pakistan-focused **online toy store** based in Karachi, with nationwide delivery. There is no walk-in shop.
+Pakistan-focused **online toy store** based in Karachi, with home delivery across Pakistan.
 
 | | |
 |---|---|
 | **Brand** | A & S Toys Pakistan |
 | **Tagline** | Pakistan's Joy Store |
 | **Positioning** | 90+ varieties, real stock, fast delivery, fun to browse |
-| **Location** | Karachi-based online store. No street address. |
+| **Location** | Karachi-based online store with home delivery across Pakistan. |
 | **Claimed domain / email** | `astoys.pk` · `salam@astoys.pk` |
 | **Stack** | React 19 + Vite 8 + Tailwind v4 + TypeScript SPA |
 

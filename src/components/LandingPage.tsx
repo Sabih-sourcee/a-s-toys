@@ -234,7 +234,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ page, onOpenProduct, o
 };
 
 const FEATURED_GUIDES = [
-  { href: '/kids-mic-speaker-price-pakistan', label: 'Kids mic and speaker price in Pakistan' },
+  { href: '/kids-karaoke-mic-speaker-price-pakistan', label: 'Kids mic and speaker price in Pakistan' },
   { href: '/toys-for-kids-pakistan', label: 'See the full range we sell in Pakistan' },
 ] as const;
 

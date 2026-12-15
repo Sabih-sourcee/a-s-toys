@@ -29,7 +29,7 @@ export const ContactView: React.FC = () => {
               need and we will get back to you.
             </p>
             <p className="mt-4 text-sm sm:text-base text-[#5A6270] leading-relaxed">
-              A &amp; S Toys serves Karachi and delivers across Pakistan. Website orders are cash on delivery, and you can order on WhatsApp. No walk-in address is listed.
+              A &amp; S Toys is an online store based in Karachi, with home delivery across Pakistan. Website orders are cash on delivery, and you can order on WhatsApp.
             </p>
           </div>
 

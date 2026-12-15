@@ -22,7 +22,7 @@ function whatsappDisplay(digits: string): string {
 const whatsappNumber = env('VITE_WHATSAPP_NUMBER', WHATSAPP_NUMBER_DEFAULT).replace(/\D/g, '') || WHATSAPP_NUMBER_DEFAULT;
 
 export const config = {
-  siteUrl: env('VITE_SITE_URL', 'https://usmanitoys.com').replace(/\/$/, ''),
+  siteUrl: env('VITE_SITE_URL', 'https://usmanitoys.com').replace(/\/$/, '').replace(/^(https?:\/\/)www\./i, '$1'),
   siteName: 'A & S Toys',
   /** Digits only, country code included, no plus. Default PK WhatsApp 0314… → 92314… */
   whatsappNumber,
@@ -40,7 +40,7 @@ export const config = {
   phoneTel: CALL_TEL,
   /** Wholesale / brand inquiries only — not order auto-replies. */
   email: env('VITE_SHOP_EMAIL', 'atarehman@usmanitoys.com'),
-  /** Optional. Hidden wherever it is empty. There is no walk-in address. */
+  /** Optional street line for a confirmed address. Hidden wherever it is empty. Do not invent one. */
   address: env('VITE_SHOP_ADDRESS'),
   exchangePolicy: env('VITE_EXCHANGE_POLICY', '7-day replacement for transit damage'),
   /** A number such as 250. A TODO placeholder adds no fee. */
