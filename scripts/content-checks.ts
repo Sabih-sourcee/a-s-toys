@@ -233,8 +233,8 @@ const CTR_PAGES = [
   '/kitchen-set-toys-pakistan',
 ];
 
-/** Title or meta left as it was. /shop meta is new and still capped. */
-const TITLE_UNCHANGED = new Set(['/shop', '/category/building-blocks']);
+/** Category shelf title was not part of this rewrite. /shop is capped. */
+const TITLE_UNCHANGED = new Set(['/category/building-blocks']);
 const META_UNCHANGED = new Set(['/category/building-blocks']);
 
 const CTR_FAQS: Record<string, string[]> = {
@@ -263,8 +263,9 @@ export function assertCtrCopy(distDir: string): void {
   if (!htaccess.includes('RewriteRule ^kids-mic-speaker-price-pakistan/?$ https://usmanitoys.com/kids-karaoke-mic-speaker-price-pakistan [R=301,L,QSA,NE]')) {
     problems.push('htaccess missing the mic guide 301');
   }
-  if (!htaccess.includes('RewriteCond %{HTTP_HOST} ^www\\.usmanitoys\\.com(?::[0-9]+)?$ [NC]')) {
-    problems.push('htaccess missing the www host redirect');
+  const wwwPair = 'RewriteCond %{HTTP_HOST} ^www\\.usmanitoys\\.com(?::[0-9]+)?$ [NC]\n  RewriteRule ^(.*)$ https://usmanitoys.com/$1 [R=301,L,QSA,NE]';
+  if (!htaccess.includes(wwwPair)) {
+    problems.push('www redirect is not one rule with its own RewriteCond on the line above');
   }
   for (const pagePath of CTR_PAGES) {
     const file = pagePath === '/'

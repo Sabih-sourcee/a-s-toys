@@ -22,19 +22,17 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_URI} ^/(.+?)/+$
   RewriteRule ^ https://usmanitoys.com/%1 [R=301,L,NE]
 
-  # www.usmanitoys.com/about?x=1 -> https://usmanitoys.com/about?x=1
+  # www host, including the homepage. ^(.*)$ matches "/" so the root cannot skip this condition.
+  # One RewriteCond applies only to this next RewriteRule.
   RewriteCond %{HTTP_HOST} ^www\.usmanitoys\.com(?::[0-9]+)?$ [NC]
-  RewriteRule ^(.+)$ https://usmanitoys.com/$1 [R=301,L,QSA,NE]
+  RewriteRule ^(.*)$ https://usmanitoys.com/$1 [R=301,L,QSA,NE]
 
   # http://usmanitoys.com/about -> https://usmanitoys.com/about
   # Skip when a proxy already terminated TLS (avoids a redirect loop).
+  # (.+) does not match the homepage, so the root has its own condition below.
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.+)$ https://usmanitoys.com/$1 [R=301,L,NE]
-
-  # Homepage is the only URL that keeps a slash.
-  RewriteCond %{HTTP_HOST} ^www\.usmanitoys\.com(?::[0-9]+)?$ [NC]
-  RewriteRule ^$ https://usmanitoys.com/ [R=301,L,QSA]
 
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https

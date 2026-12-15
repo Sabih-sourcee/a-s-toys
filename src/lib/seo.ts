@@ -149,7 +149,8 @@ export const HOME_DESCRIPTION =
   'A & S Toys: online toy shop in Karachi. 22 toys from Rs 300, cash on delivery, 2-5 day delivery across Pakistan. Order on the site or WhatsApp.';
 export const HOME_H1 = 'A & S Toys: Toys Online in Karachi and Pakistan';
 
-export const SHOP_TITLE = `All Toys Price in Pakistan from ${rupees(lowestCatalogPrice)} | Cash on Delivery | ${BRAND}`;
+export const SHOP_TITLE = `All Toys Price in Pakistan from ${rupees(lowestCatalogPrice)} | COD, Home Delivery`;
+if (SHOP_TITLE.length > 60) throw new Error(`Shop title is ${SHOP_TITLE.length} characters`);
 export const SHOP_DESCRIPTION =
   `All A & S Toys prices in Pakistan, from ${rupees(lowestCatalogPrice)} to ${rupees(highestCatalogPrice)}. Cash on delivery, with home delivery across Pakistan in 2-5 days.`;
 export const SHOP_H1 = `All Toys Price in Pakistan from ${rupees(lowestCatalogPrice)}`;
