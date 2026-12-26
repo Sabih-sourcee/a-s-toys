@@ -24,7 +24,10 @@ import {
   aboutPageJsonLd,
   canonicalPath,
   categoryDescription,
+  categoryFaqs,
   categoryHeading,
+  categoryIntro,
+  categoryPrimaryGuide,
   categoryTitle,
   categoryPageJsonLd,
   contactJsonLd,
@@ -99,10 +102,18 @@ function render(opts: { title: string; description: string; urlPath: string; bod
     /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
     `<meta name="twitter:description" content="${esc(opts.description)}" />`
   );
+  html = html.replace(
+    /<meta property="og:image" content="[^"]*"\s*\/?>/,
+    ''
+  );
+  html = html.replace(
+    /<meta name="twitter:image" content="[^"]*"\s*\/?>/,
+    ''
+  );
 
   const image = opts.image
     ? (opts.image.startsWith('http') ? opts.image : `${siteUrl}${opts.image.startsWith('/') ? opts.image : `/${opts.image}`}`)
-    : '';
+    : `${siteUrl}/images/logo.png`;
   const head = [
     `<link rel="canonical" href="${esc(canonicalHref)}" />`,
     `<meta property="og:url" content="${esc(canonicalHref)}" />`,
@@ -111,7 +122,8 @@ function render(opts: { title: string; description: string; urlPath: string; bod
     `<meta name="twitter:description" content="${esc(opts.description)}" />`,
     `<meta name="robots" content="max-image-preview:large" />`,
     `<link rel="alternate" type="text/plain" href="${esc(absolutePageUrl(siteUrl, '/llms.txt'))}" title="llms.txt" />`,
-    image ? `<meta property="og:image" content="${esc(image)}" />` : '',
+    `<meta property="og:image" content="${esc(image)}" />`,
+    `<meta name="twitter:image" content="${esc(image)}" />`,
     verification ? `<meta name="google-site-verification" content="${esc(verification)}" />` : '',
     `<script type="application/ld+json">${JSON.stringify(organizationJsonLd(siteUrl)).replace(/</g, '\\u003c')}</script>`,
     opts.jsonLd
@@ -150,6 +162,7 @@ const aboutFaqs = HOME_FAQS.map((faq) => `<details><summary>${esc(faq.question)}
 const aboutOrder = `<h2>How to order from A &amp; S Toys</h2><ol>${ORDER_STEPS.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>`;
 const toyGuides = `<h2>Toy guides</h2><ul>${LANDINGS.filter((page) => page.path !== '/toys-for-kids-pakistan').map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>`;
 const homeGuideLinks = LANDINGS.filter((page) => page.path !== '/kids-mic-speaker-price-pakistan' && page.path !== '/toys-for-kids-pakistan');
+const homeCategoryLinks = `<h2>Shop by category</h2><p><a href="/shop">Shop all toys</a></p><ul>${CATEGORIES.map((category) => `<li><a href="/category/${esc(category.slug)}">${esc(category.name)}</a></li>`).join('')}</ul>`;
 
 const aboutFeatured = ABOUT_FEATURED_SLUGS.map((slug) => {
   const product = PRODUCTS.find((item) => item.slug === slug);
@@ -173,7 +186,7 @@ writePage('/', render({
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   urlPath: '/',
-  body: `<main><h1>${esc(HOME_TITLE)}</h1><ul><li>Cash on delivery across Pakistan</li><li><a href="${esc(whatsappUrl)}">WhatsApp ${esc(whatsappPhone)}</a></li><li>Karachi based</li></ul><p>${esc(HOME_DESCRIPTION)}</p><p><a href="/about">About &amp; FAQ</a></p><p><a href="/kids-mic-speaker-price-pakistan">Kids mic and speaker price in Pakistan</a></p><p><a href="/toys-for-kids-pakistan">See the full range we sell in Pakistan</a></p><p>Price guides and picks for parents in Pakistan</p><h2>Toy guides</h2><ul>${homeGuideLinks.map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>${homeTrust}</main>`,
+  body: `<main><h1>${esc(HOME_TITLE)}</h1><ul><li>Cash on delivery across Pakistan</li><li><a href="${esc(whatsappUrl)}">WhatsApp ${esc(whatsappPhone)}</a></li><li>Karachi based</li></ul><p>${esc(HOME_DESCRIPTION)}</p><p><a href="/shop">Shop all toys</a></p><p><a href="/about">About &amp; FAQ</a></p><p><a href="/kids-mic-speaker-price-pakistan">Kids mic and speaker price in Pakistan</a></p><p><a href="/toys-for-kids-pakistan">See the full range we sell in Pakistan</a></p>${homeCategoryLinks}<p>Price guides and picks for parents in Pakistan</p><h2>Toy guides</h2><ul><li><a href="/shop">Shop all toys</a></li>${homeGuideLinks.map((page) => `<li><a href="${esc(page.path)}">${esc(page.navLabel)}</a></li>`).join('')}</ul>${homeTrust}</main>`,
 }));
 
 writePage('/shop', render({
@@ -189,7 +202,7 @@ writePage('/about', render({
   description: ABOUT_DESCRIPTION,
   urlPath: '/about',
   jsonLd: aboutPageJsonLd(siteUrl),
-  body: `<main><nav><a href="/">Home</a> / <a href="/about">About</a></nav><h1>About A &amp; S Toys Shop, Karachi</h1><p>A &amp; S Toys is a toy shop in Karachi that sells its own A &amp; S toys online and delivers them across Pakistan. There is no walk-in counter. Shop prices are from Rs 300.</p><h2>Who we are</h2><p>A &amp; S Toys is a toy shop in Karachi. It sells its own A &amp; S toys online at usmanitoys.com.</p>${officialProfiles().length ? `<h2>Official profiles</h2><ul>${officialProfiles().map((profile) => `<li><a href="${esc(profile.url)}">${esc(profile.label)}</a></li>`).join('')}</ul>` : ''}<p><a href="/shop">Shop toys from Rs 300</a></p><p><a href="/shop">Shop all toys</a></p><ul>${aboutFeatured.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul>${aboutFacts}<h2>Questions</h2>${aboutFaqs}${aboutOrder}${toyGuides}${catalogIndex}${trust}</main>`,
+  body: `<main><nav><a href="/">Home</a> / <a href="/about">About</a></nav><h1>About A &amp; S Toys Shop, Karachi</h1><p>A &amp; S Toys is a toy shop in Karachi that sells its own A &amp; S toys online and delivers them across Pakistan. Shop prices are from Rs 300.</p><h2>Who we are</h2><p>A &amp; S Toys is a toy shop in Karachi. It sells its own A &amp; S toys online at usmanitoys.com.</p>${officialProfiles().length ? `<h2>Official profiles</h2><ul>${officialProfiles().map((profile) => `<li><a href="${esc(profile.url)}">${esc(profile.label)}</a></li>`).join('')}</ul>` : ''}<p><a href="/shop">Shop toys from Rs 300</a></p><p><a href="/shop">Shop all toys</a></p><ul>${aboutFeatured.map((product) => `<li><a href="/products/${esc(product.slug)}">${esc(product.title)}</a></li>`).join('')}</ul>${aboutFacts}<h2>Questions</h2>${aboutFaqs}${aboutOrder}${toyGuides}${catalogIndex}${trust}</main>`,
 }));
 
 writePage('/contact', render({
@@ -197,7 +210,7 @@ writePage('/contact', render({
   description: CONTACT_DESCRIPTION,
   urlPath: '/contact',
   jsonLd: contactJsonLd(siteUrl),
-  body: `<main><nav><a href="/">Home</a> / <a href="/contact">Contact</a></nav><h1>${esc(CONTACT_H1)}</h1><p>We have been sourcing toys for wholesalers for more than 10 years. Tell us what you need and we will get back to you.</p><p>A &amp; S Toys serves Karachi and delivers across Pakistan. Website orders are cash on delivery, and you can order on WhatsApp. No walk-in address is listed.</p><p>Email <a href="mailto:${esc(config.email)}">${esc(config.email)}</a>. Call <a href="tel:${esc(phoneTel)}">${esc(phone)}</a>. WhatsApp <a href="${esc(whatsappUrl)}">${esc(whatsappPhone)}</a>.</p><p><a href="/shop">Shop all toys</a></p></main>`,
+  body: `<main><nav><a href="/">Home</a> / <a href="/contact">Contact</a></nav><h1>${esc(CONTACT_H1)}</h1><p>We have been sourcing toys for wholesalers for more than 10 years. Tell us what you need and we will get back to you.</p><p>A &amp; S Toys serves Karachi and delivers across Pakistan. Website orders are cash on delivery, and you can order on WhatsApp. Orders are delivered across Pakistan.</p><p>Email <a href="mailto:${esc(config.email)}">${esc(config.email)}</a>. Call <a href="tel:${esc(phoneTel)}">${esc(phone)}</a>. WhatsApp <a href="${esc(whatsappUrl)}">${esc(whatsappPhone)}</a>.</p><p><a href="/shop">Shop all toys</a></p></main>`,
 }));
 
 writePage('/return-policy', render({
@@ -211,12 +224,17 @@ writePage('/return-policy', render({
 for (const category of CATEGORIES) {
   const items = PRODUCTS.filter((product) => product.category === category.slug);
   const guides = categoryGuideLinks(category.slug);
+  const primary = categoryPrimaryGuide(category.slug);
+  const faqs = categoryFaqs(category.slug);
+  const priceRows = items.map((product) => (
+    `<tr><td>${esc(product.title)}</td><td>${esc(rupees(product.price))}</td><td><a href="/products/${esc(product.slug)}">View</a></td></tr>`
+  )).join('');
   writePage(`/category/${category.slug}`, render({
     title: categoryTitle(category.slug),
     description: categoryDescription(category.slug),
     urlPath: `/category/${category.slug}`,
     jsonLd: categoryPageJsonLd(siteUrl, category, items),
-    body: `<main><nav><a href="/">Home</a> / <a href="/category/${esc(category.slug)}">${esc(category.name)}</a></nav><h1>${esc(categoryHeading(category.slug))}</h1><p>${esc(category.description)}</p><p><a href="/toys-for-kids-pakistan">See this shelf beside the rest of the shop</a></p>${guides.length ? `<p>Guides: ${guides.map((guide) => `<a href="${esc(guide.href)}">${esc(guide.label)}</a>`).join(', ')}</p>` : ''}${productList(items)}</main>`,
+    body: `<main><nav><a href="/">Home</a> / <a href="/category/${esc(category.slug)}">${esc(category.name)}</a></nav><h1>${esc(categoryHeading(category.slug))}</h1><p>${esc(categoryIntro(category.slug))}</p>${primary ? `<p><a href="${esc(primary.href)}">${esc(primary.label)}</a></p>` : ''}<p><a href="/toys-for-kids-pakistan">See this shelf beside the rest of the shop</a></p>${guides.length ? `<p>Guides: ${guides.map((guide) => `<a href="${esc(guide.href)}">${esc(guide.label)}</a>`).join(', ')}</p>` : ''}<table><caption>A &amp; S Toys prices from the catalog</caption><thead><tr><th>Product</th><th>Price</th><th>Page</th></tr></thead><tbody>${priceRows}</tbody></table>${productList(items)}<h2>Questions</h2>${faqs.map((faq) => `<section><h3>${esc(faq.question)}</h3><p>${esc(faq.answer)}</p></section>`).join('')}</main>`,
   }));
 }
 
@@ -308,7 +326,6 @@ const productUrls = PRODUCTS.map((product) => imageSitemapBlock(`/products/${pro
   { src: product.image, title: productPhotoAlt(product, 0) },
   ...product.galleryImages.map((src, index) => ({ src, title: productPhotoAlt(product, index + 1) })),
 ]));
-const extraUrls = ['/llms.txt', '/llms-full.txt', '/.well-known/llms.txt'];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${pageUrls.map((urlPath) => {
@@ -317,7 +334,6 @@ ${pageUrls.map((urlPath) => {
   return `  <url><loc>${absolutePageUrl(siteUrl, urlPath)}</loc>${lastmod}</url>`;
 }).join('\n')}
 ${productUrls.join('\n')}
-${extraUrls.map((urlPath) => `  <url><loc>${absolutePageUrl(siteUrl, urlPath)}</loc></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);

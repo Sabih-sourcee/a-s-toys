@@ -17,7 +17,7 @@ export const SHOP = {
   payment: 'Cash on delivery. Checkout also lists JazzCash, EasyPaisa, and bank transfer.',
   returns: config.exchangePolicy,
   priceFrom: 'Rs 300',
-  noWalkIn: 'No walk-in address is listed. Orders are delivered.',
+  noWalkIn: 'Orders are delivered across Pakistan.',
 };
 
 export const HOME_FAQS = [
@@ -63,7 +63,7 @@ export const HOME_FAQS = [
   },
   {
     question: 'Where is A & S Toys in Karachi?',
-    answer: 'A & S Toys is a Karachi-based online shop. No walk-in address is listed. Orders are delivered across Pakistan.',
+    answer: 'A & S Toys is a Karachi-based online shop. Orders are delivered across Pakistan.',
   },
   {
     question: 'How do I contact A & S Toys?',

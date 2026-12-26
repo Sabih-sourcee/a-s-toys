@@ -13,15 +13,23 @@ export function productTitle(product: Pick<Product, 'title' | 'price' | 'slug'>)
   if (product.slug === 'duck-slide-track') {
     return `Duck Slide Toy Price in Pakistan - ${rupees(product.price)} | ${BRAND}`;
   }
-  return `${product.title} | ${rupees(product.price)} | Price in Pakistan | Cash on Delivery`;
+  const name = product.title.replace(/^A & S /, '');
+  const full = `${name} Price in Pakistan - ${rupees(product.price)} | ${BRAND}`;
+  if (full.length <= 60) return full;
+  return `${name} Price - ${rupees(product.price)} | ${BRAND}`;
 }
 
-/** Price-led sentence. Used even when a product record has no seoDescription. */
-export function productDescription(product: Pick<Product, 'title' | 'price' | 'slug'>): string {
-  if (product.slug === 'duck-slide-track') {
-    return `Duck slide toy price in Pakistan: the ${product.title} is ${rupees(product.price)}. Cash on delivery from ${BRAND}, with delivery across Pakistan.`;
-  }
-  return `${product.title} is ${rupees(product.price)}. Cash on delivery from ${BRAND} in Karachi, with delivery across Pakistan in 2-5 days.`;
+/** Toy-specific sentence from shortDescription, then the catalog price and COD. */
+export function productDescription(
+  product: Pick<Product, 'title' | 'price' | 'slug' | 'shortDescription'>,
+): string {
+  const short = (product.shortDescription || product.title).trim().replace(/\.$/, '');
+  const suffix = ` ${rupees(product.price)}. Cash on delivery across Pakistan.`;
+  const full = `${short}.${suffix}`;
+  if (full.length <= 155) return full;
+  const budget = Math.max(24, 155 - suffix.length - 1);
+  const clipped = short.slice(0, budget).replace(/\s+\S*$/, '').replace(/[.,;:]$/, '');
+  return `${clipped}.${suffix}`;
 }
 
 /** Plain shelf name and the description clause. Titles must not repeat the brand. */
@@ -77,15 +85,69 @@ export function categoryHeading(slug: string): string {
 
 export function categoryTitle(slug: string): string {
   if (slug === 'bubble-water') {
-    return `Water Bubble Toy & Bubble Gun Price in Pakistan from ${rupees(cheapestInCategory(slug))} | Cash on Delivery | ${BRAND}`;
+    return `Water Bubble Gun & Bubble Guns from ${rupees(cheapestInCategory(slug))} | ${BRAND}`;
   }
   if (slug === 'building-blocks') {
-    const carry = PRODUCTS.find((product) => product.slug === 'building-blocks-play-set');
-    const bag = PRODUCTS.find((product) => product.slug === 'big-building-blocks-bag');
-    if (!carry || !bag) throw new Error('Missing building block products');
-    return `Building Block Sets | Carry Case ${rupees(carry.price)} and Mesh Bag ${rupees(bag.price)} | ${BRAND}`;
+    return `Building Blocks Price in Pakistan from ${rupees(cheapestInCategory(slug))} | ${BRAND}`;
   }
-  return `${categoryHeading(slug)} | Cash on Delivery | ${BRAND}`;
+  return `${categoryHeading(slug)} | ${BRAND}`;
+}
+
+/** 40-60 word direct answer under the category H1. Facts already on the site. */
+export function categoryIntro(slug: string): string {
+  const from = rupees(cheapestInCategory(slug));
+  const shelf = shelfFor(slug);
+  const intros: Record<string, string> = {
+    'building-blocks':
+      `Building blocks from ${BRAND} start at ${from}. This shelf has the carry-case set and the mesh-bag set. Cash on delivery is available. Delivery is ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, and takes ${SHOP.deliveryTime} across Pakistan.`,
+    'pretend-play':
+      `Pretend play toys from ${BRAND} start at ${from}. This shelf has the kitchen set and three water dispenser toys. Cash on delivery is available. Delivery is ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, and takes ${SHOP.deliveryTime} across Pakistan.`,
+    'dolls-figures':
+      `Dolls and figures from ${BRAND} start at ${from}. This shelf has dinosaur figures, a crawling baby doll, and a duck slide track. Cash on delivery is available. Delivery is ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, and takes ${SHOP.deliveryTime} across Pakistan.`,
+    vehicles:
+      `Vehicle toys from ${BRAND} start at ${from}. This shelf has the off-road jeep, construction trucks, the light-up car set, and the RC flying helicopter. Cash on delivery is available. Delivery is ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, and takes ${SHOP.deliveryTime} across Pakistan.`,
+    'bubble-water':
+      `Water bubble guns and water toys from ${BRAND} start at ${from}. This shelf has two bubble guns and a water bullet gun. Cash on delivery is available. Delivery is ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, and takes ${SHOP.deliveryTime} across Pakistan.`,
+    'gadgets-music':
+      `Gadgets and music toys from ${BRAND} start at ${from}. This shelf has the web shooter, dancing cactus, toy phone, karaoke set, and mini fan. Cash on delivery is available. Delivery is ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, and takes ${SHOP.deliveryTime} across Pakistan.`,
+    games:
+      `Games from ${BRAND} start at ${from}. This shelf has the Hungry Turtle Game, a tray with turtle pieces and yellow balls. Cash on delivery is available. Delivery is ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, and takes ${SHOP.deliveryTime} across Pakistan.`,
+  };
+  return intros[slug] ?? `${shelf.name} from ${BRAND} start at ${from}. ${shelf.blurb} Cash on delivery is available. Delivery is ${SHOP.deliveryFee}, free over ${SHOP.freeOver}, and takes ${SHOP.deliveryTime} across Pakistan.`;
+}
+
+export function categoryFaqs(slug: string): { question: string; answer: string }[] {
+  const items = PRODUCTS.filter((product) => product.category === slug)
+    .slice()
+    .sort((a, b) => a.price - b.price || a.title.localeCompare(b.title));
+  if (!items.length) throw new Error(`No products in category ${slug}`);
+  const priceList = items.map((product) => `${product.title} is ${rupees(product.price)}`).join('. ');
+  return [
+    {
+      question: `What is the ${shelfFor(slug).name.toLowerCase()} price in Pakistan?`,
+      answer: `${priceList}.`,
+    },
+    {
+      question: 'Can I pay cash on delivery?',
+      answer: `Yes. ${BRAND} offers cash on delivery. Checkout also lists JazzCash, EasyPaisa, and bank transfer.`,
+    },
+    {
+      question: 'What does delivery cost, and how long does it take?',
+      answer: `Delivery is ${SHOP.deliveryFee}. It is free when the order reaches ${SHOP.freeOver}. Delivery across Pakistan takes ${SHOP.deliveryTime}.`,
+    },
+  ];
+}
+
+/** Primary guide for overlapping topics, with the search-style anchor from the audit. */
+export function categoryPrimaryGuide(slug: string): { href: string; label: string } | null {
+  if (slug === 'building-blocks') return { href: '/building-blocks-toys-pakistan', label: 'building blocks price' };
+  if (slug === 'bubble-water') return { href: '/bubble-guns-pakistan', label: 'bubble gun price' };
+  if (slug === 'pretend-play') return { href: '/kitchen-set-toys-pakistan', label: 'kitchen set toys' };
+  if (slug === 'vehicles') return { href: '/toy-cars-price-pakistan', label: 'toy car price' };
+  if (slug === 'dolls-figures') return { href: '/dinosaur-toys-pakistan', label: 'dinosaur toys in Pakistan' };
+  if (slug === 'gadgets-music') return { href: '/kids-mic-speaker-price-pakistan', label: 'kids mic and speaker price' };
+  if (slug === 'games') return { href: '/toys-price-list-pakistan', label: 'toys price list' };
+  return null;
 }
 
 export function categoryDescription(slug: string): string {
@@ -97,9 +159,9 @@ export const ABOUT_TITLE = 'A & S Toys Shop Karachi | About, FAQ and Delivery in
 export const ABOUT_DESCRIPTION =
   `A & S Toys is a Karachi toy shop with toys from ${rupees(lowestCatalogPrice)}, cash on delivery, and delivery across Pakistan in 2-5 business days. FAQ, policies, and all toys.`;
 
-export const HOME_TITLE = `A & S Toys | Toys Online in Karachi & Pakistan from ${rupees(lowestCatalogPrice)} | Cash on Delivery`;
+export const HOME_TITLE = `A & S Toys | Toys Online in Karachi from ${rupees(lowestCatalogPrice)}, Cash on Delivery`;
 export const HOME_DESCRIPTION =
-  `A & S Toys serves Karachi and delivers across Pakistan. Order toys online from ${rupees(lowestCatalogPrice)} with cash on delivery, in 2-5 days. No walk-in address is listed.`;
+  `A & S Toys is a Karachi toy shop. Order toys online from ${rupees(lowestCatalogPrice)} with cash on delivery and delivery across Pakistan in 2-5 days.`;
 
 export const SHOP_TITLE = `All Toys Price in Pakistan from ${rupees(lowestCatalogPrice)} | Cash on Delivery | ${BRAND}`;
 export const SHOP_DESCRIPTION =
@@ -108,7 +170,7 @@ export const SHOP_H1 = `All Toys Price in Pakistan from ${rupees(lowestCatalogPr
 
 export const CONTACT_TITLE = 'Contact and Wholesale | A & S Toys Pakistan';
 export const CONTACT_DESCRIPTION =
-  'A & S Toys serves Karachi and delivers across Pakistan. Order by cash on delivery or WhatsApp. Wholesale inquiries welcome. No walk-in address is listed.';
+  'A & S Toys serves Karachi and delivers across Pakistan. Order by cash on delivery or WhatsApp. Wholesale inquiries welcome.';
 export const CONTACT_H1 = 'Wholesale & brand inquiries';
 
 export const RETURN_POLICY_H1 = 'Return policy';
@@ -349,7 +411,7 @@ export function productJsonLd(product: Product, siteUrl: string) {
     description,
     image: photos.map((src) => absoluteAsset(siteUrl, src)),
     ...(product.id ? { sku: product.id } : {}),
-    brand: { '@id': organizationId(siteUrl) },
+    brand: { '@type': 'Brand', name: 'A & S Toys' },
     offers: {
       '@type': 'Offer',
       url: absolutePageUrl(siteUrl, `/products/${product.slug}`),
@@ -471,7 +533,7 @@ function faqPageFrom(faqs: { question: string; answer: string }[]) {
   };
 }
 
-/** ItemList plus Home > category. */
+/** ItemList, Home > category, and the three shelf FAQs. */
 export function categoryPageJsonLd(
   siteUrl: string,
   category: { name: string; slug: string },
@@ -483,6 +545,7 @@ export function categoryPageJsonLd(
       { name: category.name, path: `/category/${category.slug}` },
     ]),
     categoryItemListJsonLd(siteUrl, category.name, products),
+    faqPageFrom(categoryFaqs(category.slug)),
   ];
 }
 
