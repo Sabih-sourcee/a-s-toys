@@ -5,7 +5,8 @@ import { CATEGORIES } from '../data/products';
 import { categoryGuideLinks, shopGuideLinks } from '../data/landings';
 import { ProductCard } from './ProductCard';
 import { categoryPath } from '../lib/router';
-import { SHOP_H1, categoryHeading } from '../lib/seo';
+import { rupees } from '../lib/money';
+import { SHOP_H1, categoryFaqs, categoryHeading, categoryIntro, categoryPrimaryGuide } from '../lib/seo';
 
 interface ShopSectionProps {
   products: Product[];
@@ -123,14 +124,30 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
                   ? categoryHeading(selectedCategory)
                   : 'Toys'}
             </h1>
-            {selectedCategory === 'bubble-water' ? (
+            {selectedCategory !== 'all' && CATEGORIES.some((cat) => cat.slug === selectedCategory) ? (
+              <p className="font-body text-sm sm:text-base text-[#211F1C] mt-3 max-w-2xl leading-relaxed">
+                {categoryIntro(selectedCategory)}
+              </p>
+            ) : (
               <p className="font-body text-sm sm:text-base text-[#5A6270] mt-2 max-w-2xl">
-                {CATEGORIES.find((cat) => cat.slug === 'bubble-water')?.description}
+                A Karachi-based online toy store. Cash on delivery nationwide.
+              </p>
+            )}
+            {selectedCategory !== 'all' && categoryPrimaryGuide(selectedCategory) ? (
+              <p className="font-body text-sm sm:text-base text-[#5A6270] mt-2 max-w-2xl">
+                <a
+                  href={categoryPrimaryGuide(selectedCategory)!.href}
+                  onClick={(event) => {
+                    if (!onOpenPath) return;
+                    event.preventDefault();
+                    onOpenPath(categoryPrimaryGuide(selectedCategory)!.href);
+                  }}
+                  className="text-[#0F3D9C] hover:text-[#E84A27]"
+                >
+                  {categoryPrimaryGuide(selectedCategory)!.label}
+                </a>
               </p>
             ) : null}
-            <p className="font-body text-sm sm:text-base text-[#5A6270] mt-2 max-w-2xl">
-              A Karachi-based online toy store. Cash on delivery nationwide.
-            </p>
             {selectedCategory !== 'all' ? (
               <p className="font-body text-sm sm:text-base text-[#5A6270] mt-2 max-w-2xl">
                 <a
@@ -318,6 +335,42 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
           )}
         </div>
 
+        {selectedCategory !== 'all' && CATEGORIES.some((cat) => cat.slug === selectedCategory) ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border border-[#DCD7CC]">
+              <caption className="text-left text-xs text-[#5A6270] mb-2">A &amp; S Toys prices from the catalog</caption>
+              <thead className="bg-[#EDE8DD]">
+                <tr>
+                  <th className="text-left p-2 font-headline">Product</th>
+                  <th className="text-left p-2 font-headline">Price</th>
+                  <th className="text-left p-2 font-headline">Page</th>
+                </tr>
+              </thead>
+              <tbody>
+                {products.filter((product) => product.category === selectedCategory).map((product) => (
+                  <tr key={product.slug}>
+                    <td className="p-2 border-t border-[#DCD7CC]">{product.title}</td>
+                    <td className="p-2 border-t border-[#DCD7CC]">{rupees(product.price)}</td>
+                    <td className="p-2 border-t border-[#DCD7CC]">
+                      <a
+                        href={`/products/${product.slug}`}
+                        onClick={(event) => {
+                          if (!onOpenPath) return;
+                          event.preventDefault();
+                          onOpenPath(`/products/${product.slug}`);
+                        }}
+                        className="font-headline font-bold text-[#0F3D9C] hover:text-[#E84A27]"
+                      >
+                        View
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+
         {filteredProducts.length > 0 ? (
           <div className="blueprint-grid grid-cols-2 md:grid-cols-3 wide:grid-cols-4">
             {filteredProducts.map((product) => (
@@ -348,6 +401,20 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
             </button>
           </div>
         )}
+
+        {selectedCategory !== 'all' && CATEGORIES.some((cat) => cat.slug === selectedCategory) ? (
+          <section className="mt-10">
+            <h2 className="font-headline text-2xl font-bold text-[#182232]">Questions</h2>
+            <div className="mt-4 space-y-4">
+              {categoryFaqs(selectedCategory).map((faq) => (
+                <section key={faq.question}>
+                  <h3 className="font-headline text-base font-bold text-[#182232]">{faq.question}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#211F1C]">{faq.answer}</p>
+                </section>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
     </div>
   );

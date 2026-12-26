@@ -56,8 +56,14 @@ function settingRupees(raw: string): string {
 }
 
 /** Same sentence as productDescription() in src/lib/seo.ts. */
-function catalogSeoDescription(title: string, price: number): string {
-  return `${title} is ${rs(price)}. Cash on delivery from A & S Toys in Karachi, with delivery across Pakistan in 2-5 days.`;
+function catalogSeoDescription(shortDescription: string, title: string, price: number): string {
+  const short = (shortDescription || title).trim().replace(/\.$/, '');
+  const suffix = ` ${rs(price)}. Cash on delivery across Pakistan.`;
+  const full = `${short}.${suffix}`;
+  if (full.length <= 155) return full;
+  const budget = Math.max(24, 155 - suffix.length - 1);
+  const clipped = short.slice(0, budget).replace(/\s+\S*$/, '').replace(/[.,;:]$/, '');
+  return `${clipped}.${suffix}`;
 }
 
 function standardFaqs(title: string, price: number): { question: string; answer: string }[] {
@@ -79,7 +85,7 @@ function standardFaqs(title: string, price: number): { question: string; answer:
 
 /** Facts already on the shop record. Appended so every description stays inside those facts. */
 const ORDER_NOTES =
-  'A & S Toys sells this from Karachi and ships nationwide across Pakistan. Payment on the website is cash on delivery. A delivery charge applies, and delivery is free when the order total reaches Rs 3,500. The courier named by the shop is TCS/Leopards. The exchange note is a 7-day replacement for transit damage. There is no walk-in address listed. The material on the product record is plastic. The catalog does not give an age range, a piece count, or measurements, so check the box for the age grade and do not expect those specs on this page. Shop prices are from Rs 300.';
+  'A & S Toys sells this from Karachi and ships nationwide across Pakistan. Payment on the website is cash on delivery. A delivery charge applies, and delivery is free when the order total reaches Rs 3,500. The courier named by the shop is TCS/Leopards. The exchange note is a 7-day replacement for transit damage. Orders are delivered across Pakistan. The material is plastic. Check the box for the age grade, piece count, and measurements. Shop prices are from Rs 300.';
 
 function item(input: {
   id: string;
@@ -112,7 +118,7 @@ function item(input: {
     ...fields,
     oldName,
     altDetail,
-    seoDescription: catalogSeoDescription(fields.title, fields.price),
+    seoDescription: catalogSeoDescription(fields.shortDescription, fields.title, fields.price),
     faqs: [...standardFaqs(fields.title, fields.price), ...(faqs ?? [])],
     fullDescription: `${fullDescription.trim()} ${ORDER_NOTES}`,
     stock: 10,

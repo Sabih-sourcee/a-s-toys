@@ -20,10 +20,6 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   el.content = content;
 }
 
-function removeMeta(attr: 'name' | 'property', key: string) {
-  document.head.querySelector(`meta[${attr}="${key}"]`)?.remove();
-}
-
 function absoluteImage(src: string): string {
   if (/^https?:\/\//i.test(src)) return src;
   return `${config.siteUrl}${src.startsWith('/') ? src : `/${src}`}`;
@@ -41,8 +37,9 @@ export function Seo({ title, description, path, image, jsonLd }: SeoProps) {
     upsertMeta('name', 'robots', 'max-image-preview:large');
     const pageUrl = absolutePageUrl(config.siteUrl, path);
     upsertMeta('property', 'og:url', pageUrl);
-    if (image) upsertMeta('property', 'og:image', absoluteImage(image));
-    else removeMeta('property', 'og:image');
+    const shareImage = absoluteImage(image || '/images/logo.png');
+    upsertMeta('property', 'og:image', shareImage);
+    upsertMeta('name', 'twitter:image', shareImage);
 
     let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {

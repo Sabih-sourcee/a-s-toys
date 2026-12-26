@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Banknote, MapPin, MessageCircle } from 'lucide-react';
+import { CATEGORIES } from '../data/products';
 import { LANDINGS, LandingPage as Landing, landingProducts, pricesCheckedLabel } from '../data/landings';
 import { categorySummaries, findProduct, rupees } from '../lib/money';
 import { productPhotoAlt } from '../lib/seo';
@@ -321,6 +322,16 @@ export function HomeSeoBlock({ onOpen }: { onOpen: (path: string) => void }) {
               Price guides and picks for parents in Pakistan
             </p>
             <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <li className="min-w-0">
+                <a
+                  href="/shop"
+                  onClick={(event) => openLink(event, '/shop', onOpen)}
+                  className="btn-secondary flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm"
+                >
+                  <span className="min-w-0 break-words">Shop all toys</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </a>
+              </li>
               {FEATURED_GUIDES.map((guide) => (
                 <li key={guide.href} className="min-w-0">
                   <a
@@ -330,6 +341,20 @@ export function HomeSeoBlock({ onOpen }: { onOpen: (path: string) => void }) {
                   >
                     <span className="min-w-0 break-words">{guide.label}</span>
                     <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <h3 className="font-headline text-base font-bold text-[#182232] mt-6">Shop by category</h3>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {CATEGORIES.map((category) => (
+                <li key={category.slug}>
+                  <a
+                    href={`/category/${category.slug}`}
+                    onClick={(event) => openLink(event, `/category/${category.slug}`, onOpen)}
+                    className="text-[#0F3D9C] hover:text-[#E84A27]"
+                  >
+                    {category.name}
                   </a>
                 </li>
               ))}
