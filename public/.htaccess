@@ -7,10 +7,18 @@
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# Deny dotfiles such as /.ftp-deploy-sync-state.json. Keep /.well-known/ public.
+<FilesMatch "^\.ftp-deploy-sync-state\.json$">
+  Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
   DirectorySlash Off
+
+  # Block hidden files and directories, except /.well-known/.
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
   # /about/ and /about// -> https://usmanitoys.com/about
   # Also folds www and http into that same hop. Real files have no trailing slash,
