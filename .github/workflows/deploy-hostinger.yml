@@ -36,7 +36,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: ./
+          server-dir: domains/usmanitoys.com/public_html/
           protocol: ftps
           security: loose
           # false: do not wipe public_html. A true value deletes excluded files too.
